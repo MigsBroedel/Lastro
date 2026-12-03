@@ -6,6 +6,7 @@ import httpx2
 from mcp.server.mcpserver import MCPServer
 
 from lastro.mcp_server.company_tools import register_company_tools
+from lastro.mcp_server.indicator_tools import register_indicator_tools
 from lastro.mcp_server.macro_tools import register_macro_tools
 from lastro.storage.paths import database_path
 
@@ -18,6 +19,7 @@ def create_server(http: httpx2.Client, database: Path) -> MCPServer:
     server = MCPServer("lastro", instructions=INSTRUCTIONS)
     register_macro_tools(server, http)
     register_company_tools(server, database)
+    register_indicator_tools(server, database)
     return server
 
 

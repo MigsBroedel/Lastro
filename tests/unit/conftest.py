@@ -24,6 +24,7 @@ ARCHIVES: dict[tuple[Dataset, int], dict[str, str]] = {
         "dfp_cia_aberta_DRE_con_2024.csv": "dfp_DRE_con_2024.csv",
         "dfp_cia_aberta_BPA_con_2024.csv": "dfp_BPA_con_2024.csv",
     },
+    ("DFP", 2025): {path.name: f"dfp_2025/{path.name}" for path in (FIXTURES / "dfp_2025").iterdir()},
     ("ITR", 2024): {
         "itr_cia_aberta_2024.csv": "itr_index_2024.csv",
         "itr_cia_aberta_DRE_con_2024.csv": "itr_DRE_con_2024.csv",

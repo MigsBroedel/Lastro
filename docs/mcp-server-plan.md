@@ -243,9 +243,7 @@ Names and parameters are indicative; schemas come in `docs/schemas.md`.
 **Analytics (deterministic, in code — never computed by the LLM)**
 | Tool | Purpose |
 |---|---|
-| `compute_ratios(company, periods, ratios)` | Margins, ROE, ROIC, leverage (net debt/EBITDA), liquidity; formulas published as resource |
-| `compare_companies(companies, metrics, period)` | Peer table, same definitions for all |
-| `compute_growth(company, account, periods, method)` | YoY, QoQ, CAGR, TTM |
+| `compare_companies(companies, start, end)` ✅ | Margins, ROE, net debt/EBITDA and growth for 1 to 10 companies over the same period. Replaces the planned `compute_ratios` and `compute_growth` |
 | `deflate_series(values, index, base_date)` | Nominal → real using IPCA/IGP-M from BCB |
 
 **Market (B3)**
@@ -280,7 +278,7 @@ Names and parameters are indicative; schemas come in `docs/schemas.md`.
 |---|---|---|
 | `lastro://catalog/datasets` | static | Datasets, source URLs, last ingestion, coverage period |
 | `lastro://catalog/macro-series` | static | Curated BCB series: alias, SGS code, unit, frequency |
-| `lastro://methodology/ratios` | static | Exact formula for each ratio, including CVM account mapping |
+| `lastro://methodology/indicators` ✅ | static | Exact formula for each ratio, including CVM account mapping |
 | `lastro://reference/chart-of-accounts` | static | Standard CVM account codes and meaning per layout (industrial / bank / insurer) |
 | `lastro://schema/analytical-store` | static | Table/column docs (needed by `query_sql`) |
 | `lastro://company/{cnpj}/profile` | template | Company snapshot |
@@ -331,7 +329,7 @@ Dependency direction: `mcp_server → domain → storage/connectors`. Never the 
 | **0 — Spikes** | Script per source; record real responses as fixtures; document quirks; resolve all **[verify]** | Learn the data before modeling it |
 | **1 — Walking skeleton** ✅ | stdio MCP server, logging, provenance envelope, **one tool: `get_macro_series`** (BCB) | Smallest live API → learn MCP end-to-end without ingestion complexity |
 | **2 — CVM core** ✅ | Ingestion of cadastro + DFP/ITR into DuckDB; `search_companies`, `resolve_company`, `list_filings`, `get_financial_statements` | Core value of the product |
-| **3 — Analytics** | `compute_ratios`, `compute_growth`, `compare_companies`, `deflate_series`; methodology resource | Deterministic logic, heavy unit tests |
+| **3 — Analytics** (✅ except `deflate_series`) | `compare_companies`, `deflate_series`; methodology resource | Deterministic logic, heavy unit tests |
 | **4 — B3** | COTAHIST ingestion, `get_price_history`, ticker bridge, multiples | Depends on identity from Phase 2 |
 | **5 — Receita + SQL** | CNPJ registry (subset strategy TBD), `get_cnpj_registry`, `query_sql` | Largest dataset, LGPD policy needed |
 | **6 — Resources & prompts** | Full resource catalog and prompts | Needs tools to exist first |

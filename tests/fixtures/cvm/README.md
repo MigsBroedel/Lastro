@@ -13,3 +13,12 @@ Files published 2026-11-29, retrieved 2026-12-03. Rows are unmodified (Latin-1, 
 | CELPAR (016675) | `ESCALA_MOEDA = UNIDADE` |
 | Jalles Machado (025496) | fiscal year ending in March |
 | Automob (027707), DFP 2023 | same account published with different values |
+
+`dfp_2025/`: complete annual statements for 2025, same rules.
+
+| Company (`CD_CVM`) | Case |
+|---|---|
+| Vale (004170) | leases inside the loans account |
+| Magazine Luiza (022470) | leases outside the loans account |
+| Bradesco (000906) | bank |
+| Norte Energia (025097) | individual statements only |

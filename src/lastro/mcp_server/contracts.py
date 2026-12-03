@@ -6,6 +6,8 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, PlainSerializer
 
+from lastro.domain.indicators import FigureName, IndicatorName
+
 # Exact inside Lastro; becomes a JSON number only when the response is written.
 JsonDecimal = Annotated[Decimal, PlainSerializer(float, return_type=float, when_used="json")]
 
@@ -89,3 +91,19 @@ class FinancialStatementData(BaseModel):
     period_start: dt.date | None
     period_end: dt.date
     accounts: list[AccountData]
+
+
+class CompanyIndicators(BaseModel):
+    company_id: str
+    company: str
+    basis: str
+    figures: dict[FigureName, JsonDecimal]  # BRL
+    indicators: dict[IndicatorName, JsonDecimal]
+    unavailable: dict[IndicatorName, str]  # indicator -> why it is missing
+    source_refs: list[str]  # ids in `provenance`
+
+
+class ComparisonData(BaseModel):
+    period_start: dt.date
+    period_end: dt.date
+    companies: list[CompanyIndicators]

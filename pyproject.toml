@@ -25,3 +25,6 @@ build-backend = "uv_build"
 testpaths = ["tests"]
 addopts = "-m 'not live'"
 markers = ["live: calls real external APIs"]
+
+[tool.ruff]
+line-length = 120

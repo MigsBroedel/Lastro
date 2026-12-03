@@ -1,18 +1,22 @@
 """Company and financial statement tools (CVM)."""
 
-from collections.abc import Iterator
-from contextlib import contextmanager
-from datetime import UTC, date, datetime, timedelta
+from datetime import date, datetime
 from pathlib import Path
 from typing import Annotated, Literal
 
 import duckdb
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
-from mcp_types import ToolAnnotations
 from pydantic import Field
 
 from lastro.domain.statements import Statement, as_reported, statement_at, statement_for_period
+from lastro.mcp_server.company_access import (
+    READ_ONLY,
+    CompanyArgument,
+    open_database,
+    resolve_company,
+    staleness,
+)
 from lastro.mcp_server.contracts import (
     AccountData,
     CompanyData,
@@ -37,9 +41,6 @@ ACCOUNT_GROUPS: dict[StatementName, list[str]] = {
     "value_added": ["7"],
 }
 REGISTRY_URL = "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"
-STALE_AFTER = timedelta(days=14)  # CVM updates its files weekly
-READ_ONLY = ToolAnnotations(read_only_hint=True, open_world_hint=False)
-CompanyArgument = Annotated[str, Field(description="Ticker, CNPJ, CVM code or name")]
 
 
 def register_company_tools(server: MCPServer, database: Path) -> None:
@@ -53,7 +54,7 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
 
         Tickers are known from 2018 on. A former ticker (ELET3) finds the company under its new name.
         """
-        with trace_tool_call("search_companies", query=query) as trace, _open(database) as connection:
+        with trace_tool_call("search_companies", query=query) as trace, open_database(database) as connection:
             found = cvm.find_by_identifier(connection, query) or cvm.find_by_name(
                 connection, query, include_inactive=include_inactive, limit=limit
             )
@@ -74,7 +75,7 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
                     for company in found
                 ],
                 provenance=[_registry_source(ingested_at, updated_at)],
-                warnings=_staleness(ingested_at),
+                warnings=staleness(ingested_at),
                 as_of=updated_at.date(),
                 trace_id=trace["trace_id"],
             )
@@ -88,8 +89,8 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
 
         A version above 1 means the filing was resubmitted.
         """
-        with trace_tool_call("list_filings", company=company) as trace, _open(database) as connection:
-            found = _resolve(connection, company)
+        with trace_tool_call("list_filings", company=company) as trace, open_database(database) as connection:
+            found = resolve_company(connection, company)
             filings = cvm.list_filings(connection, found, limit)
             ingested_at, updated_at = _registry_dates(connection)
             return ToolResponse(
@@ -108,7 +109,7 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
                     ],
                 ),
                 provenance=[_registry_source(ingested_at, updated_at)],
-                warnings=_staleness(ingested_at),
+                warnings=staleness(ingested_at),
                 as_of=filings[0].reference_date if filings else None,
                 trace_id=trace["trace_id"],
             )
@@ -133,13 +134,13 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
         Account codes mean different things per sector: go by the account name.
         """
         arguments = {"company": company, "statement": statement, "start": start, "end": end, "basis": basis}
-        with trace_tool_call("get_financial_statement", **arguments) as trace, _open(database) as connection:
+        with trace_tool_call("get_financial_statement", **arguments) as trace, open_database(database) as connection:
             if (start is None) != (statement == "balance_sheet"):
                 raise ToolError("balance_sheet takes only `end`; every other statement needs `start` and `end`")
             if start and start > end:
                 raise ToolError(f"start ({start}) must not be after end ({end})")
 
-            found = _resolve(connection, company)
+            found = resolve_company(connection, company)
             groups = ACCOUNT_GROUPS[statement]
             lines = cvm.statement_lines(connection, found, basis, groups)
             own_period = as_reported(lines)
@@ -151,7 +152,7 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
             trace["accounts"] = len(accounts)
             sources = [cvm.filing_source(connection, part.sample) for part in result.parts]
             conflicts = [c for part in result.parts for c in cvm.conflicting_accounts(connection, part.sample, groups)]
-            warnings = _staleness(sources[0].ingested_at) + _statement_warnings(result, conflicts)
+            warnings = staleness(sources[0].ingested_at) + _statement_warnings(result, conflicts)
             if view == "latest":
                 warnings += _restatement(result, _calculate(own_period, start, end))
 
@@ -186,28 +187,6 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
             )
 
 
-@contextmanager
-def _open(database: Path) -> Iterator[duckdb.DuckDBPyConnection]:
-    try:
-        connection = cvm.connect(database)
-    except cvm.DatabaseMissing as error:
-        raise ToolError("No CVM data yet. Ask the user to run `uv run lastro-ingest` (about 1 minute).") from error
-    with connection:
-        yield connection
-
-
-def _resolve(connection: duckdb.DuckDBPyConnection, text: str) -> Company:
-    found = cvm.find_by_identifier(connection, text)
-    for include_inactive in (False, True):
-        found = found or cvm.find_by_name(connection, text, include_inactive=include_inactive, limit=6)
-    if len(found) == 1:
-        return found[0]
-    if not found:
-        raise ToolError(f"No company matches '{text}'. Try search_companies with part of the name.")
-    options = "; ".join(f"{c.name} ({', '.join(c.tickers) or c.company_id})" for c in found)
-    raise ToolError(f"'{text}' matches several companies. Use a ticker or company_id: {options}")
-
-
 def _calculate(lines: list[StatementLine], start: date | None, end: date) -> Statement | None:
     return statement_for_period(lines, start, end) if start else statement_at(lines, end)
 
@@ -230,7 +209,9 @@ def _statement_warnings(result: Statement, conflicts: list[str]) -> list[ToolWar
         )
         message = f"Calculated from filed periods: {steps}."
         if result.omitted:
-            message += f" {result.omitted} accounts left out: the company renamed them between filings, or they are per share."
+            message += (
+                f" {result.omitted} accounts left out: the company renamed them between filings, or they are per share."
+            )
         warnings.append(ToolWarning(code="derived_value", message=message))
     if conflicts:
         message = f"Left out because CVM published several values for them: {', '.join(sorted(set(conflicts)))}"
@@ -266,11 +247,3 @@ def _registry_source(ingested_at: datetime, updated_at: datetime) -> SourceRef:
         retrieved_at=ingested_at,
         source_updated_at=updated_at,
     )
-
-
-def _staleness(ingested_at: datetime) -> list[ToolWarning]:
-    age = datetime.now(UTC) - ingested_at
-    if age < STALE_AFTER:
-        return []
-    message = f"Local CVM data is {age.days} days old. Newer filings may exist: run `uv run lastro-ingest`."
-    return [ToolWarning(code="stale_data", message=message)]

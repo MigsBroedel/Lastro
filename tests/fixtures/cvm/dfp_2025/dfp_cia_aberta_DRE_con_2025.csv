@@ -1,0 +1,219 @@
+CNPJ_CIA;DT_REFER;VERSAO;DENOM_CIA;CD_CVM;GRUPO_DFP;MOEDA;ESCALA_MOEDA;ORDEM_EXERC;DT_INI_EXERC;DT_FIM_EXERC;CD_CONTA;DS_CONTA;VL_CONTA;ST_CONTA_FIXA
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.01;Receita de Venda de Bens e/ou Serviços;206005000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.01;Receita de Venda de Bens e/ou Serviços;213595000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.02;Custo dos Bens e/ou Serviços Vendidos;-131318000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.02;Custo dos Bens e/ou Serviços Vendidos;-138887000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.03;Resultado Bruto;74687000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.03;Resultado Bruto;74708000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04;Despesas/Receitas Operacionais;-19228000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04;Despesas/Receitas Operacionais;-42739000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.01;Despesas com Vendas;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.01;Despesas com Vendas;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.02;Despesas Gerais e Administrativas;-3397000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.02;Despesas Gerais e Administrativas;-3566000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.03;Perdas pela Não Recuperabilidade de Ativos;510000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.03;Perdas pela Não Recuperabilidade de Ativos;-25147000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.04;Outras Receitas Operacionais;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.04;Outras Receitas Operacionais;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.05;Outras Despesas Operacionais;-14771000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.05;Outras Despesas Operacionais;-12856000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.05.01;Evento Brumadinho;-1530000.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.05.01;Evento Brumadinho;-2289000.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.05.02;Outras despesas operacionais;-13241000.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.05.02;Outras despesas operacionais;-10567000.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.06;Resultado de Equivalência Patrimonial;-1570000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.06;Resultado de Equivalência Patrimonial;-1170000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.05;Resultado Antes do Resultado Financeiro e dos Tributos;55459000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.05;Resultado Antes do Resultado Financeiro e dos Tributos;31969000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.06;Resultado Financeiro;-21235000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.06;Resultado Financeiro;-5276000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.06.01;Receitas Financeiras;2281000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.06.01;Receitas Financeiras;2803000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.06.02;Despesas Financeiras;-23516000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.06.02;Despesas Financeiras;-8079000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.06.02.01;Despesas financeiras;0.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.06.02.01;Despesas financeiras;0.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.06.02.02;Resultado de alienação/baixa de participação JV/coligadas;0.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.06.02.02;Resultado de alienação/baixa de participação JV/coligadas;0.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.07;Resultado Antes dos Tributos sobre o Lucro;34224000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.07;Resultado Antes dos Tributos sobre o Lucro;26693000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.08;Imposto de Renda e Contribuição Social sobre o Lucro;-3793000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.08;Imposto de Renda e Contribuição Social sobre o Lucro;-14882000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.08.01;Corrente;-10595000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.08.01;Corrente;264000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.08.02;Diferido;6802000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.08.02;Diferido;-15146000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.09;Resultado Líquido das Operações Continuadas;30431000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.09;Resultado Líquido das Operações Continuadas;11811000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.10;Resultado Líquido de Operações Descontinuadas;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.10;Resultado Líquido de Operações Descontinuadas;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.10.01;Lucro/Prejuízo Líquido das Operações Descontinuadas;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.10.01;Lucro/Prejuízo Líquido das Operações Descontinuadas;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.10.02;Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.10.02;Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.11;Lucro/Prejuízo Consolidado do Período;30431000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.11;Lucro/Prejuízo Consolidado do Período;11811000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.11.01;Atribuído a Sócios da Empresa Controladora;31592000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.11.01;Atribuído a Sócios da Empresa Controladora;13814000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.11.02;Atribuído a Sócios Não Controladores;-1161000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.11.02;Atribuído a Sócios Não Controladores;-2003000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.99;Lucro por Ação - (Reais / Ação);0.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.99;Lucro por Ação - (Reais / Ação);0.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.99.01;Lucro Básico por Ação;0.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.99.01;Lucro Básico por Ação;0.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.99.01.01;PNA;0.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.99.01.01;PNA;0.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.99.01.02;ON;7.3900000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.99.01.02;ON;3.2400000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.99.02;Lucro Diluído por Ação;0.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.99.02;Lucro Diluído por Ação;0.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.99.02.01;PNA;0.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.99.02.01;PNA;0.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.99.02.02;ON;7.3800000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.99.02.02;ON;3.2300000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.01;Receita de Venda de Bens e/ou Serviços;38038068.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.01;Receita de Venda de Bens e/ou Serviços;38703387.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.02;Custo dos Bens e/ou Serviços Vendidos;-26410812.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.02;Custo dos Bens e/ou Serviços Vendidos;-27148836.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.03;Resultado Bruto;11627256.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.03;Resultado Bruto;11554551.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04;Despesas/Receitas Operacionais;-10064824.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04;Despesas/Receitas Operacionais;-9635868.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.01;Despesas com Vendas;-7131584.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.01;Despesas com Vendas;-7375871.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.02;Despesas Gerais e Administrativas;-2707003.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.02;Despesas Gerais e Administrativas;-2677056.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.02.01;Gerais e Administrativas;-1373715.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.02.01;Gerais e Administrativas;-1392269.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.02.02;Depreciacao;-1333288.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.02.02;Depreciacao;-1284787.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.03;Perdas pela Não Recuperabilidade de Ativos;-452704.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.03;Perdas pela Não Recuperabilidade de Ativos;-455819.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.04;Outras Receitas Operacionais;78011.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.04;Outras Receitas Operacionais;745610.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.05;Outras Despesas Operacionais;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.05;Outras Despesas Operacionais;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.06;Resultado de Equivalência Patrimonial;148456.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.06;Resultado de Equivalência Patrimonial;127268.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.05;Resultado Antes do Resultado Financeiro e dos Tributos;1562432.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.05;Resultado Antes do Resultado Financeiro e dos Tributos;1918683.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.06;Resultado Financeiro;-1475048.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.06;Resultado Financeiro;-2044179.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.06.01;Receitas Financeiras;720233.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.06.01;Receitas Financeiras;775854.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.06.02;Despesas Financeiras;-2195281.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.06.02;Despesas Financeiras;-2820033.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.07;Resultado Antes dos Tributos sobre o Lucro;87384.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.07;Resultado Antes dos Tributos sobre o Lucro;-125496.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.08;Imposto de Renda e Contribuição Social sobre o Lucro;361333.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.08;Imposto de Renda e Contribuição Social sobre o Lucro;330099.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.08.01;Corrente;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.08.01;Corrente;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.08.02;Diferido;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.08.02;Diferido;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.09;Resultado Líquido das Operações Continuadas;448717.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.09;Resultado Líquido das Operações Continuadas;204603.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.10;Resultado Líquido de Operações Descontinuadas;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.10;Resultado Líquido de Operações Descontinuadas;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.10.01;Lucro/Prejuízo Líquido das Operações Descontinuadas;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.10.01;Lucro/Prejuízo Líquido das Operações Descontinuadas;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.10.02;Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.10.02;Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.11;Lucro/Prejuízo Consolidado do Período;448717.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.11;Lucro/Prejuízo Consolidado do Período;204603.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.11.01;Atribuído a Sócios da Empresa Controladora;448717.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.11.01;Atribuído a Sócios da Empresa Controladora;204603.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.11.02;Atribuído a Sócios Não Controladores;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.11.02;Atribuído a Sócios Não Controladores;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.99;Lucro por Ação - (Reais / Ação);0.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.99;Lucro por Ação - (Reais / Ação);0.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.99.01;Lucro Básico por Ação;0.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.99.01;Lucro Básico por Ação;0.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.99.01.01;ON;0.6100000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.99.01.01;ON;0.2640000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.99.02;Lucro Diluído por Ação;0.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.99.02;Lucro Diluído por Ação;0.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.99.02.01;ON;0.6100000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.99.02.01;ON;0.2640000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.01;Receitas de Intermediação Financeira;213219736.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.01;Receitas de Intermediação Financeira;270183106.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.01.01;Receita de Juros e Similares;211733717.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.01.01;Receita de Juros e Similares;267113345.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.01.02;Ganhos / (Perdas) Líquidos de Operações de Câmbio;2704502.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.01.02;Ganhos / (Perdas) Líquidos de Operações de Câmbio;3583.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.01.03;Ganhos / (Perdas) Líquidos de Ativos Financeiros ao VJORA;1031353.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.01.03;Ganhos / (Perdas) Líquidos de Ativos Financeiros ao VJORA;-99338.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.01.04;Ganhos / (Perda) Líquidos de Ativos e Passivos Financeiros ao valor justo por meio do resultado;-2249836.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.01.04;Ganhos / (Perda) Líquidos de Ativos e Passivos Financeiros ao valor justo por meio do resultado;3165516.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.02;Despesas de Intermediação Financeira;-144279153.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.02;Despesas de Intermediação Financeira;-193843753.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.02.01;Despesa de Juros e Similares;-144279153.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.02.01;Despesa de Juros e Similares;-193843753.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.03;Resultado Bruto de Intermediação Financeira;68940583.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.03;Resultado Bruto de Intermediação Financeira;76339353.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04;Outras Despesas e Receitas Operacionais;-52040069.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04;Outras Despesas e Receitas Operacionais;-55314769.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.01;Despesa de Provisão para Perda Esperada para Risco de Crédito;-27525933.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.01;Despesa de Provisão para Perda Esperada para Risco de Crédito;-29607960.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.01.01;Perda Esperada de Empréstimos e Adiantamentos;-26636777.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.01.01;Perda Esperada de Empréstimos e Adiantamentos;-28677857.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.01.02;Perda Esperada com Demais Ativos Financeiros;-889156.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.01.02;Perda Esperada com Demais Ativos Financeiros;-930103.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.02;Receitas de Prestação de Serviços;28336487.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.02;Receitas de Prestação de Serviços;31073646.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.03;Despesas com Pessoal;-22277310.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.03;Despesas com Pessoal;-24442062.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.04;Outras Despesas de Administrativas;-16582966.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.04;Outras Despesas de Administrativas;-16072374.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.05;Despesas Tributárias;-6874960.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.05;Despesas Tributárias;-8089531.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.06;Outras Receitas Operacionais;57340928.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.06;Outras Receitas Operacionais;61111265.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.06.01;Receita de seguros e previdência;57340928.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.06.01;Receita de seguros e previdência;61111265.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.07;Outras Despesas Operacionais;-65987900.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.07;Outras Despesas Operacionais;-71450380.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.07.01;Depreciação e Amortização;-6371096.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.07.01;Depreciação e Amortização;-7063267.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.07.02;Despesa de seguros e previdência;-48398668.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.07.02;Despesa de seguros e previdência;-49779922.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.07.03;Outras Receitas / (Despesas) Operacionais;-11218136.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.07.03;Outras Receitas / (Despesas) Operacionais;-14607191.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.04.08;Resultado da Equivalência Patrimonial;1531585.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.04.08;Resultado da Equivalência Patrimonial;2162627.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.05;Resultado antes dos Tributos sobre o Lucro;16900514.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.05;Resultado antes dos Tributos sobre o Lucro;21024584.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.06;Imposto de Renda e Contribuição Social sobre o Lucro;641639.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.06;Imposto de Renda e Contribuição Social sobre o Lucro;2900052.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.06.01;Corrente;-7414511.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.06.01;Corrente;-7061716.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.06.02;Diferido;8056150.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.06.02;Diferido;9961768.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.07;Lucro ou Prejuízo das Operações Continuadas;17542153.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.07;Lucro ou Prejuízo das Operações Continuadas;23924636.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.08;Resultado Líquido das Operações Descontinuadas;0.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.08;Resultado Líquido das Operações Descontinuadas;0.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.09;Lucro ou Prejuízo antes das Participações e Contribuições Estatutárias;17542153.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.09;Lucro ou Prejuízo antes das Participações e Contribuições Estatutárias;23924636.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.10;Participações nos Lucros e Contribuições Estatutárias;0.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.10;Participações nos Lucros e Contribuições Estatutárias;0.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.11;Lucro ou Prejuízo Líquido Consolidado do Período;17542153.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.11;Lucro ou Prejuízo Líquido Consolidado do Período;23924636.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.11.01;Atribuído aos Sócios da Empresa Controladora;17252900.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.11.01;Atribuído aos Sócios da Empresa Controladora;23672706.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.11.02;Atribuído aos Sócios não Controladores;289253.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.11.02;Atribuído aos Sócios não Controladores;251930.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.99;Lucro por Ação (R$/Ação);0.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.99;Lucro por Ação (R$/Ação);0.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.99.01;Lucro Básico por Ação;0.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.99.01;Lucro Básico por Ação;0.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.99.01.01;ON;1.5500000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.99.01.01;ON;2.1300000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.99.01.02;PN;1.7100000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.99.01.02;PN;2.3500000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.99.02;Lucro Diluído por Ação;0.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.99.02;Lucro Diluído por Ação;0.0000000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.99.02.01;ON;1.5500000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.99.02.01;ON;2.1300000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;3.99.02.02;PN;1.7100000000;N
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Demonstração do Resultado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;3.99.02.02;PN;2.3500000000;N

@@ -18,7 +18,9 @@ from lastro.mcp_server.server import create_server
 IPCA = (Path(__file__).parents[1] / "fixtures" / "bcb_sgs" / "ipca_433_2024.body").read_bytes()
 
 
-def call(arguments: dict[str, Any], status: int = 200, body: bytes = IPCA) -> tuple[CallToolResult, list[httpx2.Request]]:
+def call(
+    arguments: dict[str, Any], status: int = 200, body: bytes = IPCA
+) -> tuple[CallToolResult, list[httpx2.Request]]:
     requests: list[httpx2.Request] = []
 
     def handler(request: httpx2.Request) -> httpx2.Response:

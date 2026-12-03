@@ -91,7 +91,10 @@ def test_conflicting_accounts_are_named(database: Path) -> None:
         ({"company": "XPTO9", "statement": "balance_sheet", "end": "2024-12-31"}, "search_companies"),
         ({"company": "banco", "statement": "balance_sheet", "end": "2024-12-31"}, "BBAS3"),
         ({"company": "PETR4", "statement": "balance_sheet", "end": "2024-12-30"}, "Latest filed: 2024-12-31"),
-        ({"company": "PETR4", "statement": "balance_sheet", "end": "2024-12-31", "basis": "individual"}, "consolidated"),
+        (
+            {"company": "PETR4", "statement": "balance_sheet", "end": "2024-12-31", "basis": "individual"},
+            "consolidated",
+        ),
     ],
 )
 def test_errors_tell_the_model_what_to_do(database: Path, arguments: dict[str, Any], expected: str) -> None:

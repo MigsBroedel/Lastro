@@ -1,0 +1,339 @@
+CNPJ_CIA;DT_REFER;VERSAO;DENOM_CIA;CD_CVM;GRUPO_DFP;MOEDA;ESCALA_MOEDA;ORDEM_EXERC;DT_FIM_EXERC;CD_CONTA;DS_CONTA;VL_CONTA;ST_CONTA_FIXA
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1;Ativo Total;496325000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1;Ativo Total;476094000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01;Ativo Circulante;83476000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01;Ativo Circulante;100645000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.01;Caixa e Equivalentes de Caixa;30671000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.01;Caixa e Equivalentes de Caixa;40563000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02;Aplicações Financeiras;331000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02;Aplicações Financeiras;1066000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02.01;Aplicações Financeiras Avaliadas a Valor Justo através do Resultado;331000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02.01;Aplicações Financeiras Avaliadas a Valor Justo através do Resultado;1066000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02.01.01;Títulos para Negociação;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02.01.01;Títulos para Negociação;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02.01.02;Títulos Designados a Valor Justo;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02.01.02;Títulos Designados a Valor Justo;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02.01.03;Aplicações financeiras de curto prazo;331000.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02.01.03;Aplicações financeiras de curto prazo;1066000.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02.02;Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02.02;Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02.03;Aplicações Financeiras Avaliadas ao Custo Amortizado;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02.03;Aplicações Financeiras Avaliadas ao Custo Amortizado;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.03;Contas a Receber;14600000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.03;Contas a Receber;12639000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.03.01;Clientes;14600000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.03.01;Clientes;12639000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.03.02;Outras Contas a Receber;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.03.02;Outras Contas a Receber;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.04;Estoques;28513000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.04;Estoques;32666000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.05;Ativos Biológicos;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.05;Ativos Biológicos;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.06;Tributos a Recuperar;6811000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.06;Tributos a Recuperar;8280000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.06.01;Tributos Correntes a Recuperar;6811000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.06.01;Tributos Correntes a Recuperar;8280000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.07;Despesas Antecipadas;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.07;Despesas Antecipadas;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08;Outros Ativos Circulantes;2550000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08;Outros Ativos Circulantes;5431000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.01;Ativos Não-Correntes a Venda;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.01;Ativos Não-Correntes a Venda;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.02;Ativos de Operações Descontinuadas;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.02;Ativos de Operações Descontinuadas;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.03;Outros;2550000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.03;Outros;5431000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.03.01;Instrumentos financeiros derivativos;331000.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.03.01;Instrumentos financeiros derivativos;2278000.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.03.02;Outros;2219000.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.03.02;Outros;3153000.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.03.03;Depósitos judiciais;0.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.03.03;Depósitos judiciais;0.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02;Ativo Não Circulante;412849000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02;Ativo Não Circulante;375449000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01;Ativo Realizável a Longo Prazo;71992000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01;Ativo Realizável a Longo Prazo;58474000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.01;Aplicações Financeiras Avaliadas a Valor Justo através do Resultado;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.01;Aplicações Financeiras Avaliadas a Valor Justo através do Resultado;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.01.01;Títulos Designados a Valor Justo;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.01.01;Títulos Designados a Valor Justo;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.02;Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.02;Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.03;Aplicações Financeiras Avaliadas ao Custo Amortizado;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.03;Aplicações Financeiras Avaliadas ao Custo Amortizado;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.04;Contas a Receber;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.04;Contas a Receber;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.04.01;Clientes;0.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.04.01;Clientes;0.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.04.02;Outras Contas a Receber;0.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.04.02;Outras Contas a Receber;0.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.05;Estoques;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.05;Estoques;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.06;Ativos Biológicos;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.06;Ativos Biológicos;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.07;Tributos Diferidos;59080000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.07;Tributos Diferidos;44529000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.07.01;Imposto de Renda e Contribuição Social Diferidos;51050000.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.07.01;Imposto de Renda e Contribuição Social Diferidos;34761000.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.07.02;Tributos a Recuperar;8030000.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.07.02;Tributos a Recuperar;9768000.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.08;Despesas Antecipadas;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.08;Despesas Antecipadas;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.09;Créditos com Partes Relacionadas;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.09;Créditos com Partes Relacionadas;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.09.01;Créditos com Coligadas;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.09.01;Créditos com Coligadas;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.09.03;Créditos com Controladores;0.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.09.03;Créditos com Controladores;0.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.09.04;Créditos com Outras Partes Relacionadas;0.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.09.04;Créditos com Outras Partes Relacionadas;0.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10;Outros Ativos Não Circulantes;12912000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10;Outros Ativos Não Circulantes;13945000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.01;Ativos Não-Correntes a Venda;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.01;Ativos Não-Correntes a Venda;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.02;Ativos de Operações Descontinuadas;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.02;Ativos de Operações Descontinuadas;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.03;Instrumentos financeiros derivativos;91000.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.03;Instrumentos financeiros derivativos;1115000.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.04;Outros;9495000.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.04;Outros;9250000.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.05;Depósito judicial;3326000.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.05;Depósito judicial;3580000.0000000000;N
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02;Investimentos;28158000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02;Investimentos;27674000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.01;Participações Societárias;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.01;Participações Societárias;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.01.01;Participações em Coligadas;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.01.01;Participações em Coligadas;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.01.04;Participações em Controladas em Conjunto;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.01.04;Participações em Controladas em Conjunto;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.01.05;Outros Investimentos;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.01.05;Outros Investimentos;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.02;Propriedades para Investimento;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.02;Propriedades para Investimento;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.03;Imobilizado;247594000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.03;Imobilizado;240040000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.03.01;Imobilizado em Operação;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.03.01;Imobilizado em Operação;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.03.02;Direito de Uso em Arrendamento;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.03.02;Direito de Uso em Arrendamento;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.03.03;Imobilizado em Andamento;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.03.03;Imobilizado em Andamento;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04;Intangível;65105000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04;Intangível;49261000.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.01;Intangíveis;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.01;Intangíveis;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.01.01;Contrato de Concessão;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.01.01;Contrato de Concessão;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.02;Goodwill;0.0000000000;S
+33.592.510/0001-54;2025-12-31;2;VALE S.A.;004170;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.02;Goodwill;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1;Ativo Total;37311858.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1;Ativo Total;37911158.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01;Ativo Circulante;19550824.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01;Ativo Circulante;19839054.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.01;Caixa e Equivalentes de Caixa;1827197.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.01;Caixa e Equivalentes de Caixa;1575837.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02;Aplicações Financeiras;337894.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02;Aplicações Financeiras;459927.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02.01;Aplicações Financeiras Avaliadas a Valor Justo através do Resultado;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02.01;Aplicações Financeiras Avaliadas a Valor Justo através do Resultado;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02.01.01;Títulos para Negociação;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02.01.01;Títulos para Negociação;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02.01.02;Títulos Designados a Valor Justo;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02.01.02;Títulos Designados a Valor Justo;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02.02;Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02.02;Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02.03;Aplicações Financeiras Avaliadas ao Custo Amortizado;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02.03;Aplicações Financeiras Avaliadas ao Custo Amortizado;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.03;Contas a Receber;5833528.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.03;Contas a Receber;5608982.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.03.01;Clientes;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.03.01;Clientes;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.03.02;Outras Contas a Receber;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.03.02;Outras Contas a Receber;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.04;Estoques;7611132.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.04;Estoques;7181339.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.05;Ativos Biológicos;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.05;Ativos Biológicos;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.06;Tributos a Recuperar;1954246.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.06;Tributos a Recuperar;2086257.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.06.01;Tributos Correntes a Recuperar;1954246.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.06.01;Tributos Correntes a Recuperar;2086257.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.06.01.01;Tributos a recuperar;1856475.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.06.01.01;Tributos a recuperar;1926083.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.06.01.02;Imposto de renda e contribuição social a recuperar;97771.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.06.01.02;Imposto de renda e contribuição social a recuperar;160174.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.07;Despesas Antecipadas;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.07;Despesas Antecipadas;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08;Outros Ativos Circulantes;1986827.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08;Outros Ativos Circulantes;2926712.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.01;Ativos Não-Correntes a Venda;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.01;Ativos Não-Correntes a Venda;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.02;Ativos de Operações Descontinuadas;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.02;Ativos de Operações Descontinuadas;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.03;Outros;1986827.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.03;Outros;2926712.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.03.01;Partes Relacionadas;1661405.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.03.01;Partes Relacionadas;2451511.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.03.02;Outros ativos;325422.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.03.02;Outros ativos;475201.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02;Ativo Não Circulante;17761034.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02;Ativo Não Circulante;18072104.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01;Ativo Realizável a Longo Prazo;7236788.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01;Ativo Realizável a Longo Prazo;7302062.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.01;Aplicações Financeiras Avaliadas a Valor Justo através do Resultado;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.01;Aplicações Financeiras Avaliadas a Valor Justo através do Resultado;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.01.01;Títulos Designados a Valor Justo;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.01.01;Títulos Designados a Valor Justo;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.02;Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.02;Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.03;Aplicações Financeiras Avaliadas ao Custo Amortizado;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.03;Aplicações Financeiras Avaliadas ao Custo Amortizado;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.04;Contas a Receber;48553.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.04;Contas a Receber;35060.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.04.01;Clientes;0.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.04.01;Clientes;0.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.04.02;Outras Contas a Receber;0.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.04.02;Outras Contas a Receber;0.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.05;Estoques;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.05;Estoques;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.06;Ativos Biológicos;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.06;Ativos Biológicos;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.07;Tributos Diferidos;3285792.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.07;Tributos Diferidos;3664777.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.07.01;Imposto de Renda e Contribuicao Social Diferidos;0.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.07.01;Imposto de Renda e Contribuicao Social Diferidos;0.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.08;Despesas Antecipadas;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.08;Despesas Antecipadas;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.09;Créditos com Partes Relacionadas;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.09;Créditos com Partes Relacionadas;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.09.01;Créditos com Coligadas;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.09.01;Créditos com Coligadas;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.09.03;CrÃ©ditos com Controladores;0.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.09.03;CrÃ©ditos com Controladores;0.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.09.04;CrÃ©ditos com Outras Partes Relacionadas;0.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.09.04;CrÃ©ditos com Outras Partes Relacionadas;0.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.09.05;Depositos judiciais;0.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.09.05;Depositos judiciais;0.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10;Outros Ativos Não Circulantes;3902443.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10;Outros Ativos Não Circulantes;3602225.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.01;Ativos Não-Correntes a Venda;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.01;Ativos Não-Correntes a Venda;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.02;Ativos de Operações Descontinuadas;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.02;Ativos de Operações Descontinuadas;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.03;Tributos a Recuperar;1870705.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.03;Tributos a Recuperar;1450560.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.04;Outros ativos;129362.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.04;Outros ativos;106126.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.05;Depositos judiciais;1902376.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.05;Depositos judiciais;2045539.0000000000;N
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02;Investimentos;971862.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02;Investimentos;1099379.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.01;Participações Societárias;971862.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.01;Participações Societárias;1099379.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.01.01;Participações em Coligadas;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.01.01;Participações em Coligadas;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.01.04;Participações em Controladas em Conjunto;971862.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.01.04;Participações em Controladas em Conjunto;1099379.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.01.05;Outros Investimentos;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.01.05;Outros Investimentos;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.02;Propriedades para Investimento;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.02;Propriedades para Investimento;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.03;Imobilizado;5070097.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.03;Imobilizado;5115281.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.03.01;Imobilizado em Operação;1834725.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.03.01;Imobilizado em Operação;1895438.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.03.02;Direito de Uso em Arrendamento;3235372.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.03.02;Direito de Uso em Arrendamento;3219843.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.03.03;Imobilizado em Andamento;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.03.03;Imobilizado em Andamento;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04;Intangível;4482287.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04;Intangível;4555382.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.01;Intangíveis;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.01;Intangíveis;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.01.01;Contrato de Concessão;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.01.01;Contrato de Concessão;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.02;Goodwill;0.0000000000;S
+47.960.950/0001-21;2025-12-31;1;MAGAZINE LUIZA S.A.;022470;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.02;Goodwill;0.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1;Ativo Total;2069484362.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1;Ativo Total;2330327216.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01;Caixa e Equivalentes de Caixa;208023801.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01;Caixa e Equivalentes de Caixa;193516834.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.01;Caixa;19528290.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.01;Caixa;15351748.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02;Aplicações de Liquidez;188495511.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02;Aplicações de Liquidez;178165086.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02;Ativos Financeiros;1683569413.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02;Ativos Financeiros;1943217746.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01;Depósito Compulsório Banco Central;109786380.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01;Depósito Compulsório Banco Central;111379449.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02;Ativos Financeiros Avaliados ao Valor Justo através do Resultado;371883348.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02;Ativos Financeiros Avaliados ao Valor Justo através do Resultado;547789769.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.01;Títulos e Valores Mobiliários;352048363.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.01;Títulos e Valores Mobiliários;526939674.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.02;Derivativos;19834985.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.02;Derivativos;20850095.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.03;Ativos Financeiros Avaliados ao Valor Justo através de Outros Resultados Abrangentes;156292584.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.03;Ativos Financeiros Avaliados ao Valor Justo através de Outros Resultados Abrangentes;138998105.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.03.01;Títulos e Valores Mobiliários;156292584.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.03.01;Títulos e Valores Mobiliários;138998105.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04;Ativos Financeiros ao Custo Amortizado;1045607101.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04;Ativos Financeiros ao Custo Amortizado;1145050423.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.01;Aplicações em Depósitos Interfinanceiros;17972392.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.01;Aplicações em Depósitos Interfinanceiros;17155235.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.02;Aplicações no Mercado Aberto;7065395.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.02;Aplicações no Mercado Aberto;50464733.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.03;Títulos e Valores Mobiliários;266991967.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.03;Títulos e Valores Mobiliários;259546571.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.04;Operações de Crédito;714003734.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.04;Operações de Crédito;783834021.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.05;Provisão para Perdas Esperadas Associadas ao Risco de Crédito;-47803240.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.05;Provisão para Perdas Esperadas Associadas ao Risco de Crédito;-46897043.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.06;Operações de Arrendamento;6235852.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.06;Operações de Arrendamento;7634133.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.07;Provisão para Perdas Esperadas Associadas ao Risco de Crédito de Operações de Arrendamento;-54241.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.07;Provisão para Perdas Esperadas Associadas ao Risco de Crédito de Operações de Arrendamento;-114049.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.08;Outros Ativos Financeiros;81195242.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.08;Outros Ativos Financeiros;73426822.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.03;Tributos;113572719.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.03;Tributos;124122052.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.03.01;Imposto de Renda e Contribuição Social - Correntes;11764176.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.03.01;Imposto de Renda e Contribuição Social - Correntes;12884446.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.03.02;Imposto de Renda e Contribuição Social - Diferidos;101808543.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.03.02;Imposto de Renda e Contribuição Social - Diferidos;111237606.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.03.03;Outros;0.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.03.03;Outros;0.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.04;Outros Ativos;19319765.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.04;Outros Ativos;21041994.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.04.01;Ativos Não Correntes a Venda;3494950.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.04.01;Ativos Não Correntes a Venda;3757502.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.04.02;Ativos de Operações Descontinuadas;0.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.04.02;Ativos de Operações Descontinuadas;0.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.04.03;Outros;15824815.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.04.03;Outros;17284492.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.05;Investimentos;11029012.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.05;Investimentos;13283440.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.05.01;Participações em Coligadas;11029012.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.05.01;Participações em Coligadas;13283440.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.05.02;Participações em Controladas em Conjunto;0.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.05.02;Participações em Controladas em Conjunto;0.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.05.03;Propriedades para Investimento;0.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.05.03;Propriedades para Investimento;0.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.05.04;Outros Investimentos;0.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.05.04;Outros Investimentos;0.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.06;Imobilizado;10220444.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.06;Imobilizado;9405491.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.06.01;Imobilizado de Uso;10220444.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.06.01;Imobilizado de Uso;9405491.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.06.02;Direito de Uso de Arrendamento;0.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.06.02;Direito de Uso de Arrendamento;0.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.06.03;Depreciação Acumulada;0.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.06.03;Depreciação Acumulada;0.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.07;Intangível;23749208.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.07;Intangível;25739659.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.07.01;Intangíveis;23749208.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.07.01;Intangíveis;25739659.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.07.02;Goodwill;0.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.07.02;Goodwill;0.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.07.03;Amortização Acumulada;0.0000000000;S
+60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.07.03;Amortização Acumulada;0.0000000000;S

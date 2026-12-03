@@ -207,6 +207,14 @@ The code is the contract: `src/lastro/mcp_server/company_tools.py`.
 Statements with a period are calculated from whole filed periods. Detail accounts that a company renames
 between filings are left out of calculated periods; standard totals are kept.
 
+### 4.3 Phase 3 — indicators (implemented)
+
+`compare_companies`: `src/lastro/mcp_server/indicator_tools.py`. Formulas and their reasons:
+`METHODOLOGY` in `src/lastro/domain/indicators.py`, also served as `lastro://methodology/indicators`.
+
+From 2027, CPC 51 (Resolução CVM 237/2025) changes the income statement and revokes the EBITDA definition of
+Resolução CVM 156/2022. Account names in 2027 filings must be checked when the first ones arrive.
+
 ## 5. Decisions to approve
 
 | # | Question | Recommendation |
