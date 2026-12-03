@@ -1,0 +1,14 @@
+HTTP/2 200 
+date: Wed, 02 Dec 2026 21:39:44 GMT
+content-type: application/json; charset=utf-8
+content-length: 859
+correlation-id: 1dfecde9-3a4c-436e-b4a9-4b97d7a133bc
+x-content-type-options: nosniff
+cache-control: public, max-age=900
+access-control-allow-origin: *
+etag: W/"35b-tnaxNHIq7cWLJfgXtQ4fghpzitk"
+cache-control: private
+x-azure-ref: 20261202T213943Z-17d58d776b4c7gmshC1SAOta9n0000001re000000000cyde
+x-cache: CONFIG_NOCACHE
+accept-ranges: bytes
+

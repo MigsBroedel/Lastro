@@ -1,0 +1,165 @@
+"""Queries over the local CVM database."""
+
+import re
+from dataclasses import dataclass
+from datetime import date, datetime
+from decimal import Decimal
+from pathlib import Path
+from typing import Literal
+
+import duckdb
+
+Basis = Literal["consolidated", "individual"]
+Unit = Literal["BRL", "BRL_per_share"]
+
+
+class DatabaseMissing(Exception):
+    """The local database has not been built yet."""
+
+
+@dataclass(frozen=True, slots=True)
+class Company:
+    company_id: str
+    cnpj: str
+    name: str
+    trade_name: str | None
+    sector: str | None
+    is_active: bool | None  # None: not in CVM's registry of Brazilian companies
+    cvm_codes: list[str]
+    tickers: list[str]
+    former_tickers: list[str]
+
+
+@dataclass(frozen=True, slots=True)
+class Filing:
+    kind: str
+    reference_date: date
+    version: int
+    first_received_at: date
+    received_at: date
+    url: str
+
+
+@dataclass(frozen=True, slots=True)
+class StatementLine:
+    cd_cvm: str
+    basis: Basis
+    kind: str
+    reference_date: date
+    version: int
+    period_start: date | None  # None for balance sheets
+    period_end: date
+    account_code: str
+    account_name: str
+    is_fixed: bool
+    value: Decimal
+    unit: Unit
+
+
+@dataclass(frozen=True, slots=True)
+class FilingSource:
+    """Where the values of a filing came from."""
+
+    file_url: str
+    file_updated_at: datetime
+    ingested_at: datetime
+    filing_url: str
+
+
+def connect(path: Path) -> duckdb.DuckDBPyConnection:
+    """Open for one tool call, so a newly built database is picked up by the next one."""
+    if not path.exists():
+        raise DatabaseMissing
+    return duckdb.connect(path, read_only=True)
+
+
+_COMPANY = """
+SELECT company_id, cnpj, name, trade_name, sector, is_active,
+    ARRAY(SELECT cd_cvm FROM company_code WHERE company_id = company.company_id ORDER BY 1),
+    ARRAY(SELECT ticker FROM ticker WHERE company_id = company.company_id AND is_current ORDER BY 1),
+    ARRAY(SELECT ticker FROM ticker WHERE company_id = company.company_id AND NOT is_current ORDER BY 1)
+FROM company
+"""
+
+
+def find_by_identifier(connection: duckdb.DuckDBPyConnection, text: str) -> list[Company]:
+    """Match a ticker, CNPJ (full or first 8 characters), CVM code or company_id."""
+    key = re.sub(r"[^0-9A-Z]", "", text.upper().removeprefix("CNPJ:"))
+    query = f"""{_COMPANY}
+        WHERE cnpj = $key OR company_id = 'cnpj:' || $key
+           OR company_id IN (SELECT company_id FROM ticker WHERE ticker = $key)
+           OR company_id IN (SELECT company_id FROM company_code WHERE cd_cvm = $code)"""
+    # A CVM code has up to 6 digits; lpad would cut anything longer.
+    code = key.zfill(6) if key.isdigit() else ""
+    return [Company(*row) for row in connection.execute(query, {"key": key, "code": code}).fetchall()]
+
+
+def find_by_name(
+    connection: duckdb.DuckDBPyConnection, text: str, *, include_inactive: bool, limit: int
+) -> list[Company]:
+    """Companies whose names contain every word, ignoring accents and case."""
+    query = f"""{_COMPANY}
+        WHERE list_bool_and(list_transform(
+            string_split_regex(trim(strip_accents(lower($text))), '\\s+'),
+            lambda word: contains(strip_accents(lower(concat_ws(' ', name, trade_name))), word)
+        )) AND (coalesce(is_active, true) OR $include_inactive)
+        ORDER BY coalesce(is_active, true) DESC,
+                 greatest(jaro_winkler_similarity(strip_accents(lower(name)), strip_accents(lower($text))),
+                          jaro_winkler_similarity(strip_accents(lower(coalesce(trade_name, ''))),
+                                                  strip_accents(lower($text)))) DESC,
+                 company_id
+        LIMIT $limit"""
+    parameters = {"text": text, "include_inactive": include_inactive, "limit": limit}
+    return [Company(*row) for row in connection.execute(query, parameters).fetchall()]
+
+
+def list_filings(connection: duckdb.DuckDBPyConnection, company: Company, limit: int) -> list[Filing]:
+    """Latest version of each filing, newest first."""
+    query = """
+        SELECT kind, reference_date, max(version), min(received_at), max(received_at),
+               arg_max(url, (version, received_at))
+        FROM filing WHERE cd_cvm IN (SELECT unnest($codes))
+        GROUP BY kind, reference_date ORDER BY reference_date DESC, kind LIMIT $limit"""
+    rows = connection.execute(query, {"codes": company.cvm_codes, "limit": limit}).fetchall()
+    return [Filing(*row) for row in rows]
+
+
+def statement_lines(
+    connection: duckdb.DuckDBPyConnection, company: Company, basis: Basis, account_groups: list[str]
+) -> list[StatementLine]:
+    """Every value filed for the given account groups (first digit of the account code)."""
+    query = """
+        SELECT cd_cvm, basis, kind, reference_date, version, period_start, period_end,
+               account_code, account_name, is_fixed, value, unit
+        FROM statement_line
+        WHERE cd_cvm IN (SELECT unnest($codes)) AND basis = $basis
+          AND account_code[1] IN (SELECT unnest($groups))"""
+    parameters = {"codes": company.cvm_codes, "basis": basis, "groups": account_groups}
+    return [StatementLine(*row) for row in connection.execute(query, parameters).fetchall()]
+
+
+def conflicting_accounts(
+    connection: duckdb.DuckDBPyConnection, line: StatementLine, account_groups: list[str]
+) -> list[str]:
+    """Accounts left out of the same filing and period as `line`, because CVM published several values."""
+    query = """
+        SELECT DISTINCT account_code FROM statement_conflict
+        WHERE cd_cvm = ? AND basis = ? AND kind = ? AND reference_date = ?
+          AND period_start IS NOT DISTINCT FROM ? AND period_end = ?
+          AND account_code[1] IN (SELECT unnest(?)) ORDER BY 1"""
+    parameters = [
+        line.cd_cvm, line.basis, line.kind, line.reference_date,
+        line.period_start, line.period_end, account_groups,
+    ]  # fmt: skip
+    return [code for (code,) in connection.execute(query, parameters).fetchall()]
+
+
+def filing_source(connection: duckdb.DuckDBPyConnection, line: StatementLine) -> FilingSource:
+    query = """
+        SELECT file.url, file.updated_at, file.ingested_at, filing.url
+        FROM filing JOIN source_file AS file ON file.dataset = filing.kind AND file.year = year(reference_date)
+        WHERE kind = ? AND cd_cvm = ? AND reference_date = ? AND version = ?
+        ORDER BY received_at DESC LIMIT 1"""
+    row = connection.execute(query, [line.kind, line.cd_cvm, line.reference_date, line.version]).fetchone()
+    assert row, "every statement line belongs to an indexed filing"
+    return FilingSource(*row)

@@ -1,0 +1,27 @@
+[project]
+name = "lastro"
+version = "0.1.0"
+description = "Brazilian financial intelligence platform built on public data"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=2.0.1",
+    "httpx2>=2.17.0",
+    "mcp>=2.3.0",
+    "pydantic>=2.14.4",
+]
+
+[project.scripts]
+lastro-mcp = "lastro.mcp_server.server:main"
+lastro-ingest = "lastro.ingestion.cli:main"
+
+[dependency-groups]
+dev = ["pytest"]
+
+[build-system]
+requires = ["uv_build"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not live'"
+markers = ["live: calls real external APIs"]

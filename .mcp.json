@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lastro": {
+      "command": "uv",
+      "args": ["run", "--quiet", "lastro-mcp"]
+    }
+  }
+}

@@ -1,0 +1,276 @@
+"""Company and financial statement tools (CVM)."""
+
+from collections.abc import Iterator
+from contextlib import contextmanager
+from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
+from typing import Annotated, Literal
+
+import duckdb
+from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
+from mcp_types import ToolAnnotations
+from pydantic import Field
+
+from lastro.domain.statements import Statement, as_reported, statement_at, statement_for_period
+from lastro.mcp_server.contracts import (
+    AccountData,
+    CompanyData,
+    CompanyFilings,
+    FilingData,
+    FinancialStatementData,
+    SourceRef,
+    ToolResponse,
+    ToolWarning,
+)
+from lastro.mcp_server.tracing import trace_tool_call
+from lastro.storage import cvm
+from lastro.storage.cvm import Basis, Company, StatementLine
+
+StatementName = Literal["balance_sheet", "income_statement", "comprehensive_income", "cash_flow", "value_added"]
+# First digit of CVM account codes.
+ACCOUNT_GROUPS: dict[StatementName, list[str]] = {
+    "balance_sheet": ["1", "2"],
+    "income_statement": ["3"],
+    "comprehensive_income": ["4"],
+    "cash_flow": ["6"],
+    "value_added": ["7"],
+}
+REGISTRY_URL = "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"
+STALE_AFTER = timedelta(days=14)  # CVM updates its files weekly
+READ_ONLY = ToolAnnotations(read_only_hint=True, open_world_hint=False)
+CompanyArgument = Annotated[str, Field(description="Ticker, CNPJ, CVM code or name")]
+
+
+def register_company_tools(server: MCPServer, database: Path) -> None:
+    @server.tool(annotations=READ_ONLY)
+    def search_companies(
+        query: CompanyArgument,
+        include_inactive: Annotated[bool, Field(description="Include companies no longer registered")] = False,
+        limit: Annotated[int, Field(ge=1, le=50)] = 10,
+    ) -> ToolResponse[list[CompanyData]]:
+        """Find companies that file with CVM, the Brazilian securities regulator.
+
+        Tickers are known from 2018 on. A former ticker (ELET3) finds the company under its new name.
+        """
+        with trace_tool_call("search_companies", query=query) as trace, _open(database) as connection:
+            found = cvm.find_by_identifier(connection, query) or cvm.find_by_name(
+                connection, query, include_inactive=include_inactive, limit=limit
+            )
+            trace["companies"] = len(found)
+            ingested_at, updated_at = _registry_dates(connection)
+            return ToolResponse(
+                data=[
+                    CompanyData(
+                        company_id=company.company_id,
+                        name=company.name,
+                        trade_name=company.trade_name,
+                        cnpj=company.cnpj,
+                        tickers=company.tickers,
+                        former_tickers=company.former_tickers,
+                        sector=company.sector,
+                        is_active=company.is_active,
+                    )
+                    for company in found
+                ],
+                provenance=[_registry_source(ingested_at, updated_at)],
+                warnings=_staleness(ingested_at),
+                as_of=updated_at.date(),
+                trace_id=trace["trace_id"],
+            )
+
+    @server.tool(annotations=READ_ONLY)
+    def list_filings(
+        company: CompanyArgument,
+        limit: Annotated[int, Field(ge=1, le=100)] = 12,
+    ) -> ToolResponse[CompanyFilings]:
+        """List a company's annual (DFP) and quarterly (ITR) filings, newest first.
+
+        A version above 1 means the filing was resubmitted.
+        """
+        with trace_tool_call("list_filings", company=company) as trace, _open(database) as connection:
+            found = _resolve(connection, company)
+            filings = cvm.list_filings(connection, found, limit)
+            ingested_at, updated_at = _registry_dates(connection)
+            return ToolResponse(
+                data=CompanyFilings(
+                    company=found.name,
+                    filings=[
+                        FilingData(
+                            kind=filing.kind,
+                            reference_date=filing.reference_date,
+                            version=filing.version,
+                            first_received_at=filing.first_received_at,
+                            received_at=filing.received_at,
+                            url=filing.url,
+                        )
+                        for filing in filings
+                    ],
+                ),
+                provenance=[_registry_source(ingested_at, updated_at)],
+                warnings=_staleness(ingested_at),
+                as_of=filings[0].reference_date if filings else None,
+                trace_id=trace["trace_id"],
+            )
+
+    @server.tool(annotations=READ_ONLY)
+    def get_financial_statement(
+        company: CompanyArgument,
+        statement: StatementName,
+        end: Annotated[date, Field(description="Last day of the period, or the balance sheet date")],
+        start: Annotated[date | None, Field(description="First day. Required except for balance_sheet")] = None,
+        basis: Basis = "consolidated",
+        view: Annotated[
+            Literal["latest", "as_reported"],
+            Field(description="latest: includes later corrections. as_reported: from the period's own filing"),
+        ] = "latest",
+        max_depth: Annotated[int, Field(ge=1, le=6, description="Account detail: 3.01 is 2, 3.01.01 is 3")] = 3,
+    ) -> ToolResponse[FinancialStatementData]:
+        """Get a company's financial statement over exact dates, in BRL.
+
+        Any period made of whole filed quarters works: a year, a quarter, the last 12 months.
+        Periods that were not filed as such (the fourth quarter) are calculated from those that were.
+        Account codes mean different things per sector: go by the account name.
+        """
+        arguments = {"company": company, "statement": statement, "start": start, "end": end, "basis": basis}
+        with trace_tool_call("get_financial_statement", **arguments) as trace, _open(database) as connection:
+            if (start is None) != (statement == "balance_sheet"):
+                raise ToolError("balance_sheet takes only `end`; every other statement needs `start` and `end`")
+            if start and start > end:
+                raise ToolError(f"start ({start}) must not be after end ({end})")
+
+            found = _resolve(connection, company)
+            groups = ACCOUNT_GROUPS[statement]
+            lines = cvm.statement_lines(connection, found, basis, groups)
+            own_period = as_reported(lines)
+            result = _calculate(own_period if view == "as_reported" else lines, start, end)
+            if result is None:
+                raise ToolError(_explain_missing(found, basis, lines))
+
+            accounts = [a for a in result.accounts if a.code.count(".") < max_depth]
+            trace["accounts"] = len(accounts)
+            sources = [cvm.filing_source(connection, part.sample) for part in result.parts]
+            conflicts = [c for part in result.parts for c in cvm.conflicting_accounts(connection, part.sample, groups)]
+            warnings = _staleness(sources[0].ingested_at) + _statement_warnings(result, conflicts)
+            if view == "latest":
+                warnings += _restatement(result, _calculate(own_period, start, end))
+
+            return ToolResponse(
+                data=FinancialStatementData(
+                    company_id=found.company_id,
+                    company=found.name,
+                    statement=statement,
+                    basis=basis,
+                    period_start=start,
+                    period_end=end,
+                    accounts=[AccountData(code=a.code, name=a.name, value=a.value, unit=a.unit) for a in accounts],
+                ),
+                provenance=[
+                    SourceRef(
+                        id=f"src{number}",
+                        source="CVM",
+                        dataset=f"{part.sample.kind} {part.sample.reference_date}",
+                        url=source.file_url,
+                        period_start=part.sample.period_start,
+                        period_end=part.sample.period_end,
+                        retrieved_at=source.ingested_at,
+                        source_updated_at=source.file_updated_at,
+                        filing_url=source.filing_url,
+                        filing_version=part.sample.version,
+                    )
+                    for number, (part, source) in enumerate(zip(result.parts, sources, strict=True), start=1)
+                ],
+                warnings=warnings,
+                as_of=end,
+                trace_id=trace["trace_id"],
+            )
+
+
+@contextmanager
+def _open(database: Path) -> Iterator[duckdb.DuckDBPyConnection]:
+    try:
+        connection = cvm.connect(database)
+    except cvm.DatabaseMissing as error:
+        raise ToolError("No CVM data yet. Ask the user to run `uv run lastro-ingest` (about 1 minute).") from error
+    with connection:
+        yield connection
+
+
+def _resolve(connection: duckdb.DuckDBPyConnection, text: str) -> Company:
+    found = cvm.find_by_identifier(connection, text)
+    for include_inactive in (False, True):
+        found = found or cvm.find_by_name(connection, text, include_inactive=include_inactive, limit=6)
+    if len(found) == 1:
+        return found[0]
+    if not found:
+        raise ToolError(f"No company matches '{text}'. Try search_companies with part of the name.")
+    options = "; ".join(f"{c.name} ({', '.join(c.tickers) or c.company_id})" for c in found)
+    raise ToolError(f"'{text}' matches several companies. Use a ticker or company_id: {options}")
+
+
+def _calculate(lines: list[StatementLine], start: date | None, end: date) -> Statement | None:
+    return statement_for_period(lines, start, end) if start else statement_at(lines, end)
+
+
+def _explain_missing(company: Company, basis: Basis, lines: list[StatementLine]) -> str:
+    if not lines:
+        other = "individual" if basis == "consolidated" else "consolidated"
+        return f"{company.name} has no {basis} data for this statement. Try basis='{other}'."
+    periods = sorted({(line.period_end, line.period_start) for line in lines}, reverse=True)[:8]
+    listed = ", ".join(f"{start} to {end}" if start else f"{end}" for end, start in periods)
+    return f"{company.name} has no filings that produce exactly this period. Latest filed: {listed}"
+
+
+def _statement_warnings(result: Statement, conflicts: list[str]) -> list[ToolWarning]:
+    warnings = []
+    if len(result.parts) > 1:
+        steps = " ".join(
+            f"{'+' if part.sign > 0 else '-'} ({part.sample.period_start} to {part.sample.period_end})"
+            for part in result.parts
+        )
+        message = f"Calculated from filed periods: {steps}."
+        if result.omitted:
+            message += f" {result.omitted} accounts left out: the company renamed them between filings, or they are per share."
+        warnings.append(ToolWarning(code="derived_value", message=message))
+    if conflicts:
+        message = f"Left out because CVM published several values for them: {', '.join(sorted(set(conflicts)))}"
+        warnings.append(ToolWarning(code="partial_data", message=message))
+    return warnings
+
+
+def _restatement(latest: Statement, original: Statement | None) -> list[ToolWarning]:
+    if original is None:
+        return []
+    before = {(a.code, a.name): a.value for a in original.accounts}
+    changed = [a.code for a in latest.accounts if before.get((a.code, a.name), a.value) != a.value]
+    if not changed:
+        return []
+    message = f"{len(changed)} accounts were changed by later filings. Use view='as_reported' for the original values."
+    return [ToolWarning(code="restated", message=message)]
+
+
+def _registry_dates(connection: duckdb.DuckDBPyConnection) -> tuple[datetime, datetime]:
+    row = connection.execute("SELECT ingested_at, updated_at FROM source_file WHERE dataset = 'CAD'").fetchone()
+    assert row, "the registry is always loaded"
+    return row
+
+
+def _registry_source(ingested_at: datetime, updated_at: datetime) -> SourceRef:
+    return SourceRef(
+        id="src1",
+        source="CVM",
+        dataset="Company registry and filing index",
+        url=REGISTRY_URL,
+        period_start=None,
+        period_end=updated_at.date(),
+        retrieved_at=ingested_at,
+        source_updated_at=updated_at,
+    )
+
+
+def _staleness(ingested_at: datetime) -> list[ToolWarning]:
+    age = datetime.now(UTC) - ingested_at
+    if age < STALE_AFTER:
+        return []
+    message = f"Local CVM data is {age.days} days old. Newer filings may exist: run `uv run lastro-ingest`."
+    return [ToolWarning(code="stale_data", message=message)]
