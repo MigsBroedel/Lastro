@@ -12,3 +12,5 @@ Run `lastro-ingest` weekly: CVM updates its files on weekends. Data is kept in `
 (change it with `LASTRO_DATA_DIR`).
 
 Tests: `uv run pytest`, or `uv run pytest -m live` to call the real APIs. Design: `docs/`.
+
+License: [MIT](LICENSE).

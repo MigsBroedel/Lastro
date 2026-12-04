@@ -3,6 +3,8 @@ name = "lastro"
 version = "0.1.0"
 description = "Brazilian financial intelligence platform built on public data"
 requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = [
     "duckdb>=2.0.1",
     "httpx2>=2.17.0",
