@@ -34,6 +34,14 @@ CREATE TABLE statement_conflict (
     cd_cvm VARCHAR, basis VARCHAR, kind VARCHAR, reference_date DATE,
     period_start DATE, period_end DATE, account_code VARCHAR, candidates DECIMAL(38, 10)[]
 );
+CREATE TABLE blank_statement (
+    cd_cvm VARCHAR, basis VARCHAR, kind VARCHAR, reference_date DATE, version SMALLINT,
+    period_start DATE, period_end DATE, statement VARCHAR
+);
+CREATE TABLE scale_conflict (
+    cd_cvm VARCHAR, kind VARCHAR, reference_date DATE, version SMALLINT,
+    period_end DATE, total_assets DECIMAL(38, 10), other_total_assets DECIMAL(38, 10)
+);
 CREATE TABLE ticker (company_id VARCHAR, ticker VARCHAR, first_year SMALLINT, last_year SMALLINT, is_current BOOLEAN);
 """
 
@@ -133,16 +141,45 @@ SELECT 'cnpj:' || left(cnpj, 8) AS id, max(cnpj), arg_max(company_name, referenc
 FROM filing WHERE id NOT IN (SELECT company_id FROM company) GROUP BY id;
 """
 
+# A statement whose values are all zero was left blank, often as the previous-period column of a
+# later filing. Kept, it would read as "assets = 0" and replace the real values.
+_REMOVE_BLANK_STATEMENTS = """
+INSERT INTO blank_statement
+SELECT cd_cvm, basis, kind, reference_date, version, period_start, period_end, account_code[1]
+FROM statement_line GROUP BY ALL HAVING bool_and(value = 0);
+DELETE FROM statement_line AS line USING blank_statement AS blank
+WHERE line.cd_cvm = blank.cd_cvm AND line.basis = blank.basis AND line.kind = blank.kind
+  AND line.reference_date = blank.reference_date AND line.version = blank.version
+  AND line.period_start IS NOT DISTINCT FROM blank.period_start AND line.period_end = blank.period_end
+  AND line.account_code[1] = blank.statement;
+"""
+
+# Two filings that disagree about 1000 times on the total assets of the same date used different scales
+# (MIL, UNIDADE) for the same numbers. Which one is right cannot be told, so tools use neither.
+_FIND_SCALE_CONFLICTS = """
+INSERT INTO scale_conflict
+WITH assets AS (
+    SELECT cd_cvm, basis, kind, reference_date, version, period_end, value
+    FROM statement_line WHERE account_code = '1' AND value > 0
+)
+SELECT DISTINCT one.cd_cvm, one.kind, one.reference_date, one.version, one.period_end, one.value, other.value
+FROM assets AS one JOIN assets AS other USING (cd_cvm, basis, period_end)
+WHERE other.value / one.value BETWEEN 300 AND 3000 OR one.value / other.value BETWEEN 300 AND 3000
+"""
+
 # The ticker field is free text, so only well-formed tickers are kept. Current tickers are the ones
-# in the company's latest form.
+# in the company's latest form: a delisted company keeps filing forms, with the ticker left empty.
 _INSERT_TICKERS = f"""
 INSERT INTO ticker
-SELECT company_id, ticker, min(year), max(year), max(year) = max(max(year)) OVER (PARTITION BY company_id)
+SELECT company_id, ticker, min(year), max(year), max(year) = any_value(latest_form)
 FROM (
-    SELECT 'cnpj:' || left(regexp_replace(CNPJ_Companhia, '[^0-9A-Z]', '', 'g'), 8) AS company_id,
-           upper(trim(Codigo_Negociacao)) AS ticker,
-           year(Data_Referencia::DATE) AS year
-    FROM {_READ_CSV}
+    SELECT *, max(year) OVER (PARTITION BY company_id) AS latest_form
+    FROM (
+        SELECT 'cnpj:' || left(regexp_replace(CNPJ_Companhia, '[^0-9A-Z]', '', 'g'), 8) AS company_id,
+               upper(trim(Codigo_Negociacao)) AS ticker,
+               year(Data_Referencia::DATE) AS year
+        FROM {_READ_CSV}
+    )
 )
 WHERE regexp_full_match(ticker, '[A-Z][A-Z0-9]{{3}}[0-9]{{1,2}}B?')
 GROUP BY company_id, ticker
@@ -187,6 +224,11 @@ def _load(connection: duckdb.DuckDBPyConnection, files: Iterable[SourceFile], wo
                 Path(extracted).unlink()
         logger.info("loaded %s", file.path.name)
     connection.execute(_ADD_UNREGISTERED_COMPANIES)
+    connection.execute(_REMOVE_BLANK_STATEMENTS)
+    connection.execute(_FIND_SCALE_CONFLICTS)
+    for table in ("blank_statement", "scale_conflict"):
+        (count,) = connection.execute(f"SELECT count(*) FROM {table}").fetchone() or (0,)
+        logger.info("%s: %d rows", table, count)
     connection.execute(_INSERT_TICKERS, [securities])
 
 

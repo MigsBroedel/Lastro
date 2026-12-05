@@ -11,7 +11,16 @@ from pydantic import Field
 
 from lastro.domain.indicators import METHODOLOGY, Analysis, analyze
 from lastro.domain.statements import as_reported
-from lastro.mcp_server.company_access import READ_ONLY, CompanyArgument, open_database, resolve_company, staleness
+from lastro.mcp_server.company_access import (
+    READ_ONLY,
+    CompanyArgument,
+    open_database,
+    resolve_company,
+    scale_note,
+    scale_warnings,
+    staleness,
+    vintage_warnings,
+)
 from lastro.mcp_server.contracts import CompanyIndicators, ComparisonData, SourceRef, ToolResponse, ToolWarning
 from lastro.mcp_server.tracing import trace_tool_call
 from lastro.storage import cvm
@@ -93,7 +102,7 @@ def _analyze(
             return basis, lines, analysis
         periods |= {(line.period_end, line.period_start) for line in lines if line.period_start}
     latest = ", ".join(f"{first} to {last}" for last, first in sorted(periods, reverse=True)[:4])
-    return f"{company.name} (latest filed: {latest or 'none'})"
+    return f"{company.name} (latest filed: {latest or 'none'}.{scale_note(connection, company)})"
 
 
 def _sources(connection: duckdb.DuckDBPyConnection, analysis: Analysis, first_id: int) -> list[SourceRef]:
@@ -130,7 +139,7 @@ def _warnings(
     start: date,
     end: date,
 ) -> list[ToolWarning]:
-    warnings = []
+    warnings = vintage_warnings(company, analysis.vintage) + scale_warnings(connection, company, start)
     conflicts = {c for p in analysis.parts for c in cvm.conflicting_accounts(connection, p.sample, ACCOUNT_GROUPS)}
     if conflicts:
         message = f"{company.name}: left out because CVM published several values: {', '.join(sorted(conflicts))}"

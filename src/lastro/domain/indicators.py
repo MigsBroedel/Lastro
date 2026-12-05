@@ -1,12 +1,12 @@
 """Financial indicators with one definition for every company."""
 
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from decimal import Decimal
 from typing import Literal
 
-from lastro.domain.statements import Account, Concept, Part, Statement, statement_at, statement_for_period
+from lastro.domain.statements import Account, Concept, Part, Pieces, Vintage, pieces_for_period, statement_at
 from lastro.storage.cvm import StatementLine
 
 FigureName = Literal[
@@ -35,6 +35,9 @@ Values come from the statements filed with CVM: consolidated, or individual when
   unusual name can be missed. `leases_outside_loans` shows the amount added.
 - When a company does not split net income between controlling and other shareholders, ROE uses the totals.
 - Banks and insurers only get ROE and net income growth.
+- A calculated period (the fourth quarter, the last 12 months) uses the latest values, unless a later filing
+  restated some of its pieces but not the others yet: then it uses the values first filed, and says so.
+- Filings whose scale (units or thousands) contradicts another filing are not used.
 - An indicator that cannot be calculated is listed in `unavailable` with the reason.
 """
 
@@ -52,6 +55,7 @@ class Analysis:
     indicators: dict[IndicatorName, Decimal]
     unavailable: dict[IndicatorName, str]
     parts: list[Part]  # every filed statement used
+    vintage: Vintage  # "latest" unless some calculated period had to use original values
 
 
 @dataclass(frozen=True, slots=True)
@@ -87,23 +91,40 @@ def analyze(lines: Iterable[StatementLine], start: date, end: date) -> Analysis 
             groups[group].append(line)
 
     parts: list[Part] = []
+    vintages: set[Vintage] = set()
 
-    def use(statement: Statement | None) -> list[Account]:
-        parts.extend(statement.parts if statement else [])
-        return statement.accounts if statement else []
+    def use(found: Pieces | None) -> Pieces | None:
+        if found:
+            parts.extend(Part(piece.sign, piece.lines[0]) for piece in found.pieces)
+            vintages.add(found.vintage)
+        return found
 
     def income(first: date, last: date) -> Income | None:
-        statement = statement_for_period(groups["3"], first, last)
-        if statement is None:
+        found = use(pieces_for_period(groups["3"], first, last))
+        if found is None:
             return None
-        return read_income(use(statement), use(statement_for_period(groups["7"], first, last)))
+        # Each filing is read in its own layout before adding up: banks have renamed and moved accounts.
+        total = _add([(piece.sign, read_income(piece.accounts(), [])) for piece in found.pieces])
+        value_added = use(pieces_for_period(groups["7"], first, last))
+        depreciation = None
+        if value_added:
+            values = [(piece.sign, _depreciation(piece.accounts())) for piece in value_added.pieces]
+            depreciation = _sum(values)
+        return _with_ebitda(total, depreciation)
+
+    def balance(day: date) -> Balance:
+        statement = statement_at(groups["balance"], day)
+        if statement is None:
+            return Balance()
+        parts.extend(statement.parts)
+        return read_balance(statement.accounts)
 
     current = income(start, end)
     if current is None:
         return None
     previous = income(_year_before(start), _year_before(end + timedelta(days=1)) - timedelta(days=1))
-    closing = read_balance(use(statement_at(groups["balance"], end)))
-    opening = read_balance(use(statement_at(groups["balance"], start - timedelta(days=1))))
+    closing = balance(end)
+    opening = balance(start - timedelta(days=1))
     is_year = _year_before(end + timedelta(days=1)) == start
 
     figures: dict[FigureName, Decimal | None] = {
@@ -122,6 +143,7 @@ def analyze(lines: Iterable[StatementLine], start: date, end: date) -> Analysis 
         indicators={name: value for name, value in results.items() if isinstance(value, Decimal)},
         unavailable={name: value for name, value in results.items() if isinstance(value, str)},
         parts=parts,
+        vintage="mixed" if "mixed" in vintages else "original" if "original" in vintages else "latest",
     )
 
 
@@ -158,6 +180,7 @@ def calculate(
 
 
 def read_income(income: list[Account], value_added: list[Account]) -> Income:
+    """Figures of one filed period: an income statement and the value added statement of the same filing."""
     net = next((a for a in income if _is(a, Concept.NET_INCOME)), None)
     net_income = net.value if net else None
     owners = _owners_income(income, net) if net else None
@@ -165,21 +188,44 @@ def read_income(income: list[Account], value_added: list[Account]) -> Income:
     if revenue and not revenue.name.lower().startswith("receita de venda"):
         return Income(True, net_income=net_income, owners_income=owners)
 
-    ebit = next((a.value for a in income if _is(a, Concept.EBIT)), None)
-    depreciation = next((a.value for a in value_added if a.name.lower().startswith("depreciação")), None)
-    ebitda = None
-    # Filed as a negative number. Zero or positive means it was left blank or filed wrong.
-    if ebit is not None and depreciation is not None and depreciation < 0:
-        ebitda = ebit - depreciation
-    return Income(
+    found = Income(
         False,
         revenue=revenue.value if revenue else None,
         gross_profit=next((a.value for a in income if a.code == "3.03"), None),
-        ebit=ebit,
-        ebitda=ebitda,
+        ebit=next((a.value for a in income if _is(a, Concept.EBIT)), None),
         net_income=net_income,
         owners_income=owners,
     )
+    return _with_ebitda(found, _depreciation(value_added))
+
+
+def _depreciation(value_added: list[Account]) -> Decimal | None:
+    return next((a.value for a in value_added if a.name.lower().startswith("depreciação")), None)
+
+
+def _with_ebitda(income: Income, depreciation: Decimal | None) -> Income:
+    # Filed as a negative number. Zero or positive means it was left blank or filed wrong.
+    if income.is_bank_or_insurer or income.ebit is None or depreciation is None or depreciation >= 0:
+        return replace(income, ebitda=None)
+    return replace(income, ebitda=income.ebit - depreciation)
+
+
+def _add(readings: list[tuple[int, Income]]) -> Income:
+    """Adds and subtracts the figures of several periods. A figure missing from one of them is unknown."""
+
+    def total(field: str) -> Decimal | None:
+        return _sum([(sign, getattr(income, field)) for sign, income in readings])
+
+    return Income(
+        any(income.is_bank_or_insurer for _, income in readings),
+        **{field: total(field) for field in ("revenue", "gross_profit", "ebit", "net_income", "owners_income")},
+    )
+
+
+def _sum(values: list[tuple[int, Decimal | None]]) -> Decimal | None:
+    if any(value is None for _, value in values):
+        return None
+    return sum((sign * value for sign, value in values if value is not None), Decimal(0))
 
 
 def read_balance(accounts: list[Account]) -> Balance:

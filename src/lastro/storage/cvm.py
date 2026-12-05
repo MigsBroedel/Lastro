@@ -57,6 +57,26 @@ class StatementLine:
 
 
 @dataclass(frozen=True, slots=True)
+class ScaleConflict:
+    """A filing left out because its total assets differ about 1000 times from another filing's, same date."""
+
+    kind: str
+    reference_date: date
+    period_end: date
+    total_assets: Decimal
+    other_total_assets: Decimal
+
+
+@dataclass(frozen=True, slots=True)
+class SourceFile:
+    dataset: str  # CAD, FCA, DFP, ITR
+    year: int | None  # None: the registry, which is a single file
+    url: str
+    updated_at: datetime
+    ingested_at: datetime
+
+
+@dataclass(frozen=True, slots=True)
 class FilingSource:
     """Where the values of a filing came from."""
 
@@ -127,13 +147,21 @@ def list_filings(connection: duckdb.DuckDBPyConnection, company: Company, limit:
 def statement_lines(
     connection: duckdb.DuckDBPyConnection, company: Company, basis: Basis, account_groups: list[str]
 ) -> list[StatementLine]:
-    """Every value filed for the given account groups (first digit of the account code)."""
+    """Every value filed for the given account groups (first digit of the account code).
+
+    Filings with a scale conflict are left out: see `scale_conflicts`.
+    """
     query = """
         SELECT cd_cvm, basis, kind, reference_date, version, period_start, period_end,
                account_code, account_name, is_fixed, value, unit
-        FROM statement_line
+        FROM statement_line AS line
         WHERE cd_cvm IN (SELECT unnest($codes)) AND basis = $basis
-          AND account_code[1] IN (SELECT unnest($groups))"""
+          AND account_code[1] IN (SELECT unnest($groups))
+          AND NOT EXISTS (
+              SELECT 1 FROM scale_conflict AS conflict
+              WHERE conflict.cd_cvm = line.cd_cvm AND conflict.kind = line.kind
+                AND conflict.reference_date = line.reference_date AND conflict.version = line.version
+          )"""
     parameters = {"codes": company.cvm_codes, "basis": basis, "groups": account_groups}
     return [StatementLine(*row) for row in connection.execute(query, parameters).fetchall()]
 
@@ -163,3 +191,34 @@ def filing_source(connection: duckdb.DuckDBPyConnection, line: StatementLine) ->
     row = connection.execute(query, [line.kind, line.cd_cvm, line.reference_date, line.version]).fetchone()
     assert row, "every statement line belongs to an indexed filing"
     return FilingSource(*row)
+
+
+def scale_conflicts(connection: duckdb.DuckDBPyConnection, company: Company) -> list[ScaleConflict]:
+    """Filings left out of `statement_lines` because another filing shows the same date about 1000 times bigger
+    or smaller: one of them was filed with the wrong scale (thousands or units), and nothing tells which."""
+    query = """
+        SELECT kind, reference_date, min(period_end), arg_min(total_assets, period_end),
+               arg_min(other_total_assets, period_end)
+        FROM scale_conflict WHERE cd_cvm IN (SELECT unnest(?))
+        GROUP BY kind, reference_date ORDER BY reference_date DESC, kind"""
+    return [ScaleConflict(*row) for row in connection.execute(query, [company.cvm_codes]).fetchall()]
+
+
+def source_files(connection: duckdb.DuckDBPyConnection, files: list[tuple[str, int | None]]) -> list[SourceFile]:
+    """The ingested files for some (dataset, year) pairs, in the order asked."""
+    query = """
+        SELECT dataset, year, url, updated_at, ingested_at FROM source_file
+        WHERE dataset = ? AND year IS NOT DISTINCT FROM ?"""
+    found = []
+    for dataset, year in files:
+        row = connection.execute(query, [dataset, year]).fetchone()
+        if row:
+            found.append(SourceFile(*row))
+    return found
+
+
+def ticker_form_years(connection: duckdb.DuckDBPyConnection, companies: list[Company]) -> list[int]:
+    """Years of the registration forms (FCA) that last showed each ticker of these companies."""
+    query = "SELECT DISTINCT last_year FROM ticker WHERE company_id IN (SELECT unnest(?)) ORDER BY 1"
+    ids = [company.company_id for company in companies]
+    return [year for (year,) in connection.execute(query, [ids]).fetchall()]

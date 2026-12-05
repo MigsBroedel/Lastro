@@ -2,7 +2,7 @@
 
 from collections.abc import Iterator
 from contextlib import contextmanager
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Annotated
 
@@ -11,6 +11,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp_types import ToolAnnotations
 from pydantic import Field
 
+from lastro.domain.statements import Vintage
 from lastro.mcp_server.contracts import ToolWarning
 from lastro.storage import cvm
 from lastro.storage.cvm import Company
@@ -48,3 +49,32 @@ def staleness(ingested_at: datetime) -> list[ToolWarning]:
         return []
     message = f"Local CVM data is {age.days} days old. Newer filings may exist: run `uv run lastro-ingest`."
     return [ToolWarning(code="stale_data", message=message)]
+
+
+def scale_note(connection: duckdb.DuckDBPyConnection, company: Company, since: date | None = None) -> str:
+    """Explains filings left out for a scale conflict, or "" if there are none since `since`."""
+    conflicts = [c for c in cvm.scale_conflicts(connection, company) if since is None or c.reference_date >= since]
+    if not conflicts:
+        return ""
+    listed = ", ".join(f"{c.kind} {c.reference_date}" for c in conflicts[:6])
+    return (
+        f" Filings left out: {listed}. Their total assets differ about 1000 times from another filing's for the "
+        "same date, so one of them used the wrong scale (units or thousands), and the data does not tell which."
+    )
+
+
+def scale_warnings(connection: duckdb.DuckDBPyConnection, company: Company, since: date) -> list[ToolWarning]:
+    note = scale_note(connection, company, since)
+    return [ToolWarning(code="partial_data", message=f"{company.name}:{note}")] if note else []
+
+
+def vintage_warnings(company: Company, vintage: Vintage) -> list[ToolWarning]:
+    messages = {
+        "latest": "",
+        "original": "a later filing restated some of the periods used but not the others yet, so every period "
+        "uses the values first filed for it.",
+        "mixed": "the periods used come from filings with different restatements, and the values first filed are "
+        "not all available. The result may mix them.",
+    }
+    message = messages[vintage]
+    return [ToolWarning(code="restated", message=f"{company.name}: {message}")] if message else []

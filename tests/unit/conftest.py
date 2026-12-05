@@ -3,6 +3,7 @@
 import zipfile
 from collections.abc import Iterator
 from pathlib import Path
+from typing import cast
 
 import duckdb
 import pytest
@@ -23,8 +24,8 @@ ARCHIVES: dict[tuple[Dataset, int], dict[str, str]] = {
         "dfp_cia_aberta_2024.csv": "dfp_index_2024.csv",
         "dfp_cia_aberta_DRE_con_2024.csv": "dfp_DRE_con_2024.csv",
         "dfp_cia_aberta_BPA_con_2024.csv": "dfp_BPA_con_2024.csv",
+        "dfp_cia_aberta_BPA_ind_2024.csv": "dfp_BPA_ind_2024.csv",
     },
-    ("DFP", 2025): {path.name: f"dfp_2025/{path.name}" for path in (FIXTURES / "dfp_2025").iterdir()},
     ("ITR", 2024): {
         "itr_cia_aberta_2024.csv": "itr_index_2024.csv",
         "itr_cia_aberta_DRE_con_2024.csv": "itr_DRE_con_2024.csv",
@@ -32,6 +33,12 @@ ARCHIVES: dict[tuple[Dataset, int], dict[str, str]] = {
     },
     ("FCA", 2024): {"fca_cia_aberta_valor_mobiliario_2024.csv": "fca_valor_mobiliario_2024.csv"},
 }
+# Folders named after an archive (dfp_2025) hold its files under their original names.
+for folder in sorted(FIXTURES.glob("*_[0-9][0-9][0-9][0-9]")):
+    kind, year = folder.name.split("_")
+    ARCHIVES[cast(Dataset, kind.upper()), int(year)] = {
+        path.name: f"{folder.name}/{path.name}" for path in folder.glob("*.csv")
+    }
 
 
 @pytest.fixture(scope="session")

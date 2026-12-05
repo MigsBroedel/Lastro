@@ -61,6 +61,23 @@ drops the connection (HTTP/1.0 with retries worked), and 2011 uses an older file
 - ITR 2020 has a few garbled account names at the source.
 - A filing that uses both cash flow methods (2 found) can show false conflicts.
 
+## Found in code review (2026-12-05)
+- **Blank statements.** 16,993 statements are all zeros: consolidated statements of companies without
+  subsidiaries (TIM), and previous-period columns left empty (Banco do Brasil's 2024 balance sheet in its 2025
+  filing). The loader drops them and lists them in `blank_statement`.
+- **Wrong scale.** 1,036 filings of 124 companies show total assets about 1000 times off from another filing for
+  the same date: one side was filed in units, the other in thousands (Serena Geração's quarterly filings since
+  2023). Nothing tells which is right, so `scale_conflict` lists both and tools use neither. A 1000x jump between
+  *different* dates is not used as evidence: a new company can really grow that much.
+- **Restated pieces.** A later filing can restate nine months whose full year has not been restated yet (Raia
+  Drogasil, 2025). Subtracting them would mix the two; calculated periods then use the values first filed.
+- **Layout changes.** Santander's 2025 annual filing moved net income from 3.09 to 3.11 and renamed it. Indicators
+  read each filing in its own layout before adding periods up.
+- **Several CVM codes.** 5 companies filed under more than one code; one filed the same date under both.
+- **Delisted companies** keep filing registration forms with the ticker left empty.
+- **Odd fiscal years.** Some new companies start their first year on the founding date (2025-04-10), so January to
+  December cannot be calculated for them.
+
 ## Not checked
 - Balance-sheet layouts per sector.
 - Alphanumeric CNPJ: none in the registry today.

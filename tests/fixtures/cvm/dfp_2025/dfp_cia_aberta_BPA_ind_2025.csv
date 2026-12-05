@@ -113,3 +113,249 @@ CNPJ_CIA;DT_REFER;VERSAO;DENOM_CIA;CD_CVM;GRUPO_DFP;MOEDA;ESCALA_MOEDA;ORDEM_EXE
 12.300.288/0001-07;2025-12-31;2;NORTE ENERGIA S.A.;025097;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.01;Intangíveis;670987.0000000000;S
 12.300.288/0001-07;2025-12-31;2;NORTE ENERGIA S.A.;025097;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.01.01;Contrato de Concessão;0.0000000000;S
 12.300.288/0001-07;2025-12-31;2;NORTE ENERGIA S.A.;025097;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.01.01;Contrato de Concessão;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1;Ativo Total;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1;Ativo Total;2414775306.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01;Caixa e Equivalentes de Caixa;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01;Caixa e Equivalentes de Caixa;58474875.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.01;Caixa;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.01;Caixa;17192762.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02;Aplicações de Liquidez;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02;Aplicações de Liquidez;41282113.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02;Ativos Financeiros;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02;Ativos Financeiros;2151398200.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01;Depósito Compulsório Banco Central;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01;Depósito Compulsório Banco Central;120016133.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02;Ativos Financeiros Avaliados ao Valor Justo através do Resultado;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02;Ativos Financeiros Avaliados ao Valor Justo através do Resultado;8297752.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.01;Títulos e Valores Mobiliários;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.01;Títulos e Valores Mobiliários;3669173.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.02;Derivativos;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.02;Derivativos;4628579.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.03;Ativos Financeiros Avaliados ao Valor Justo através de Outros Resultados Abrangentes;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.03;Ativos Financeiros Avaliados ao Valor Justo através de Outros Resultados Abrangentes;631884974.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.03.01;Títulos e Valores Mobiliários;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.03.01;Títulos e Valores Mobiliários;631884974.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04;Ativos Financeiros ao Custo Amortizado;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04;Ativos Financeiros ao Custo Amortizado;1391199341.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.01;Aplicações em Depósitos Interfinanceiros;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.01;Aplicações em Depósitos Interfinanceiros;17610217.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.02;Aplicações no Mercado Aberto;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.02;Aplicações no Mercado Aberto;128120273.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.03;Títulos e Valores Mobiliários;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.03;Títulos e Valores Mobiliários;72422703.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.04;Operações de Crédito;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.04;Operações de Crédito;1204776235.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.05;Provisão para Perdas Esperadas Associadas ao Risco de Crédito;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.05;Provisão para Perdas Esperadas Associadas ao Risco de Crédito;-102776536.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.06;Operações de Arrendamento;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.06;Operações de Arrendamento;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.07;Provisão para Perdas Esperadas Associadas ao Risco de Crédito de Operações de Arrendamento;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.07;Provisão para Perdas Esperadas Associadas ao Risco de Crédito de Operações de Arrendamento;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.08;Outros Ativos Financeiros;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.08;Outros Ativos Financeiros;71046449.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.03;Tributos;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.03;Tributos;97419480.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.03.01;Imposto de Renda e Contribuição Social - Correntes;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.03.01;Imposto de Renda e Contribuição Social - Correntes;11548781.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.03.02;Imposto de Renda e Contribuição Social - Diferidos;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.03.02;Imposto de Renda e Contribuição Social - Diferidos;85870699.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.03.03;Outros;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.03.03;Outros;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.04;Outros Ativos;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.04;Outros Ativos;37388944.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.04.01;Ativos Não Correntes a Venda;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.04.01;Ativos Não Correntes a Venda;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.04.02;Ativos de Operações Descontinuadas;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.04.02;Ativos de Operações Descontinuadas;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.04.03;Outros;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.04.03;Outros;37388944.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.05;Investimentos;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.05;Investimentos;41173368.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.05.01;Participações em Coligadas;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.05.01;Participações em Coligadas;6729287.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.05.02;Participações em Controladas em Conjunto;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.05.02;Participações em Controladas em Conjunto;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.05.03;Participações em Controladas;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.05.03;Participações em Controladas;34300291.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.05.03.01;Investimentos em Controladas;0.0000000000;N
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.05.03.01;Investimentos em Controladas;34334944.0000000000;N
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.05.03.02;Perdas por Redução ao Valor Recuperável;0.0000000000;N
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.05.03.02;Perdas por Redução ao Valor Recuperável;-34653.0000000000;N
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.05.04;Propriedades para Investimento;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.05.04;Propriedades para Investimento;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.05.05;Outros Investimentos;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.05.05;Outros Investimentos;143790.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.06;Imobilizado;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.06;Imobilizado;16967411.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.06.01;Imobilizado de Uso;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.06.01;Imobilizado de Uso;27313300.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.06.01.01;Valor de Custo do Imobilizado de Uso;0.0000000000;N
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.06.01.01;Valor de Custo do Imobilizado de Uso;27335964.0000000000;N
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.06.01.02;Perdas por Redução ao Valor Recuperável;0.0000000000;N
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.06.01.02;Perdas por Redução ao Valor Recuperável;-22664.0000000000;N
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.06.02;Direito de Uso de Arrendamento;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.06.02;Direito de Uso de Arrendamento;4377166.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.06.03;Depreciação Acumulada;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.06.03;Depreciação Acumulada;-14723055.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.07;Intangível;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.07;Intangível;11953028.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.07.01;Intangíveis;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.07.01;Intangíveis;22212374.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.07.01.01;Valor de Custo dos Intangíveis;0.0000000000;N
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.07.01.01;Valor de Custo dos Intangíveis;22251907.0000000000;N
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.07.01.02;Perdas por Redução ao Valor Recuperável;0.0000000000;N
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.07.01.02;Perdas por Redução ao Valor Recuperável;-39533.0000000000;N
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.07.02;Goodwill;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.07.02;Goodwill;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.07.03;Amortização Acumulada;0.0000000000;S
+00.000.000/0001-91;2025-12-31;1;BCO BRASIL S.A.;001023;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.07.03;Amortização Acumulada;-10259346.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1;Ativo Total;56327311.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1;Ativo Total;56939179.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01;Ativo Circulante;12662929.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01;Ativo Circulante;13464205.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.01;Caixa e Equivalentes de Caixa;3258743.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.01;Caixa e Equivalentes de Caixa;3610324.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02;Aplicações Financeiras;2434441.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02;Aplicações Financeiras;2274316.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02.01;Aplicações Financeiras Avaliadas a Valor Justo através do Resultado;2434441.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02.01;Aplicações Financeiras Avaliadas a Valor Justo através do Resultado;2274316.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02.01.01;Títulos para Negociação;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02.01.01;Títulos para Negociação;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02.01.02;Títulos Designados a Valor Justo;2434441.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02.01.02;Títulos Designados a Valor Justo;2274316.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02.02;Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02.02;Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02.03;Aplicações Financeiras Avaliadas ao Custo Amortizado;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02.03;Aplicações Financeiras Avaliadas ao Custo Amortizado;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.03;Contas a Receber;4677935.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.03;Contas a Receber;4901777.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.03.01;Clientes;4677935.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.03.01;Clientes;4901777.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.03.02;Outras Contas a Receber;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.03.02;Outras Contas a Receber;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.04;Estoques;293529.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.04;Estoques;357204.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.05;Ativos Biológicos;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.05;Ativos Biológicos;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.06;Tributos a Recuperar;1057479.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.06;Tributos a Recuperar;1207657.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.06.01;Tributos Correntes a Recuperar;1057479.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.06.01;Tributos Correntes a Recuperar;1207657.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.06.01.01;Imposto de renda e contribuição social a recuperar;111376.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.06.01.01;Imposto de renda e contribuição social a recuperar;68769.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.06.01.02;Impostos, taxas e contribuições a recuperar;946103.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.06.01.02;Impostos, taxas e contribuições a recuperar;1138888.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.07;Despesas Antecipadas;280851.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.07;Despesas Antecipadas;329362.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08;Outros Ativos Circulantes;659951.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08;Outros Ativos Circulantes;783565.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.01;Ativos Não-Correntes a Venda;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.01;Ativos Não-Correntes a Venda;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.02;Ativos de Operações Descontinuadas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.02;Ativos de Operações Descontinuadas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.03;Outros;659951.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.03;Outros;783565.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.03.01;Operações com Derivativos;379888.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.03.01;Operações com Derivativos;452203.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.03.02;Outros Ativos;208313.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.03.02;Outros Ativos;264298.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.03.03;Arrendamento Mercantil;33717.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.03.03;Arrendamento Mercantil;34098.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.03.04;Outros Valores a Compensar;38033.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.03.04;Outros Valores a Compensar;32966.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02;Ativo Não Circulante;43664382.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02;Ativo Não Circulante;43474974.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01;Ativo Realizável a Longo Prazo;4625808.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01;Ativo Realizável a Longo Prazo;4450514.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.01;Aplicações Financeiras Avaliadas a Valor Justo através do Resultado;15241.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.01;Aplicações Financeiras Avaliadas a Valor Justo através do Resultado;26339.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.01.01;Títulos Designados a Valor Justo;15241.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.01.01;Títulos Designados a Valor Justo;26339.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.02;Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.02;Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.03;Aplicações Financeiras Avaliadas ao Custo Amortizado;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.03;Aplicações Financeiras Avaliadas ao Custo Amortizado;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.04;Contas a Receber;137815.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.04;Contas a Receber;137306.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.04.01;Clientes;137815.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.04.01;Clientes;137306.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.04.02;Outras Contas a Receber;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.04.02;Outras Contas a Receber;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.05;Estoques;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.05;Estoques;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.06;Ativos Biológicos;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.06;Ativos Biológicos;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.07;Tributos Diferidos;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.07;Tributos Diferidos;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.07.01;Imposto de Renda e Contribuição Social Diferidos;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.07.01;Imposto de Renda e Contribuição Social Diferidos;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.08;Despesas Antecipadas;281290.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.08;Despesas Antecipadas;340247.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.09;Créditos com Partes Relacionadas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.09;Créditos com Partes Relacionadas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.09.01;Créditos com Coligadas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.09.01;Créditos com Coligadas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.09.02;Créditos com Controladas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.09.02;Créditos com Controladas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.09.03;Créditos com Controladores;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.09.03;Créditos com Controladores;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.09.04;Créditos com Outras Partes Relacionadas;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.09.04;Créditos com Outras Partes Relacionadas;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10;Outros Ativos Não Circulantes;4191462.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10;Outros Ativos Não Circulantes;3946622.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.01;Ativos Não-Correntes a Venda;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.01;Ativos Não-Correntes a Venda;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.02;Ativos de Operações Descontinuadas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.02;Ativos de Operações Descontinuadas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.03;Operações com Derivativos;522822.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.03;Operações com Derivativos;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.04;Outros Aivos Não-Circulantes;29905.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.04;Outros Aivos Não-Circulantes;29492.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.05;Depósitos Judiciais;677530.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.05;Depósitos Judiciais;677150.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.06;Imposto, Taxas e Contribuições a recuperar;907353.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.06;Imposto, Taxas e Contribuições a recuperar;911704.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.07;Imposto de Renda a Recuperar;214880.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.07;Imposto de Renda a Recuperar;258415.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.08;Arrendamento Mercantil;206670.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.08;Arrendamento Mercantil;200148.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.09;Imposto de renda e contribuiçao social diferido;1081633.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.09;Imposto de renda e contribuiçao social diferido;1355604.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.10;Outros ativos financeiros;550669.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.10;Outros ativos financeiros;514109.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02;Investimentos;1368286.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02;Investimentos;1260486.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.01;Participações Societárias;1368286.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.01;Participações Societárias;1260486.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.01.01;Participações em Coligadas;1368286.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.01.01;Participações em Coligadas;1260486.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.01.02;Participações em Controladas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.01.02;Participações em Controladas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.01.03;Participações em Controladas em Conjunto;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.01.03;Participações em Controladas em Conjunto;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.01.04;Outros Investimentos;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.01.04;Outros Investimentos;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.02;Propriedades para Investimento;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.02;Propriedades para Investimento;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.03;Imobilizado;22815328.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.03;Imobilizado;23171451.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.03.01;Imobilizado em Operação;13226682.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.03.01;Imobilizado em Operação;12743378.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.03.02;Direito de Uso em Arrendamento;8948060.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.03.02;Direito de Uso em Arrendamento;9823792.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.03.03;Imobilizado em Andamento;640586.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.03.03;Imobilizado em Andamento;604281.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04;Intangível;14854960.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04;Intangível;14592523.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.01;Intangíveis;14854960.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.01;Intangíveis;14592523.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.01.01;Contrato de Concessão;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.01.01;Contrato de Concessão;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.01.02;Licença de uso de Softwares;2336003.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.01.02;Licença de uso de Softwares;2928718.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.01.03;Autorizações;8630978.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.01.03;Autorizações;7811231.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.01.04;Goodwill;3112169.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.01.04;Goodwill;3112169.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.01.05;Outros Intangíveis;775810.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.01.05;Outros Intangíveis;740405.0000000000;N

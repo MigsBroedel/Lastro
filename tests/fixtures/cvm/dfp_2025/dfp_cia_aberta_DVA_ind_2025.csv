@@ -77,3 +77,83 @@ CNPJ_CIA;DT_REFER;VERSAO;DENOM_CIA;CD_CVM;GRUPO_DFP;MOEDA;ESCALA_MOEDA;ORDEM_EXE
 12.300.288/0001-07;2025-12-31;2;NORTE ENERGIA S.A.;025097;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.08.04.03;Lucros Retidos / Prejuízo do Período;-1543674.0000000000;S
 12.300.288/0001-07;2025-12-31;2;NORTE ENERGIA S.A.;025097;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.08.05;Outros;0.0000000000;S
 12.300.288/0001-07;2025-12-31;2;NORTE ENERGIA S.A.;025097;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.08.05;Outros;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.01;Receitas;28769153.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.01;Receitas;29904083.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.01.01;Vendas de Mercadorias, Produtos e Serviços;29462275.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.01.01;Vendas de Mercadorias, Produtos e Serviços;30669866.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.01.02;Outras Receitas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.01.02;Outras Receitas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.01.03;Receitas refs. à Construção de Ativos Próprios;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.01.03;Receitas refs. à Construção de Ativos Próprios;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.01.04;Provisão/Reversão de Créds. Liquidação Duvidosa;-693122.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.01.04;Provisão/Reversão de Créds. Liquidação Duvidosa;-765783.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.02;Insumos Adquiridos de Terceiros;-8083797.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.02;Insumos Adquiridos de Terceiros;-8236334.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.02.01;Custos Prods., Mercs. e Servs. Vendidos;-4394555.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.02.01;Custos Prods., Mercs. e Servs. Vendidos;-4685143.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.02.02;Materiais, Energia, Servs. de Terceiros e Outros;-3689242.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.02.02;Materiais, Energia, Servs. de Terceiros e Outros;-3551191.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.02.03;Perda/Recuperação de Valores Ativos;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.02.03;Perda/Recuperação de Valores Ativos;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.02.04;Outros;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.02.04;Outros;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.03;Valor Adicionado Bruto;20685356.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.03;Valor Adicionado Bruto;21667749.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.04;Retenções;-7026035.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.04;Retenções;-7077687.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.04.01;Depreciação, Amortização e Exaustão;-7026035.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.04.01;Depreciação, Amortização e Exaustão;-7077687.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.04.02;Outras;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.04.02;Outras;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.05;Valor Adicionado Líquido Produzido;13659321.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.05;Valor Adicionado Líquido Produzido;14590062.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.06;Vlr Adicionado Recebido em Transferência;1084424.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.06;Vlr Adicionado Recebido em Transferência;1729341.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.06.01;Resultado de Equivalência Patrimonial;-82526.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.06.01;Resultado de Equivalência Patrimonial;-107800.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.06.02;Receitas Financeiras;1166950.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.06.02;Receitas Financeiras;1837141.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.06.03;Outros;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.06.03;Outros;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.07;Valor Adicionado Total a Distribuir;14743745.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.07;Valor Adicionado Total a Distribuir;16319403.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.08;Distribuição do Valor Adicionado;14743745.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.08;Distribuição do Valor Adicionado;16319403.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.08.01;Pessoal;1240361.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.08.01;Pessoal;1253233.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.08.01.01;Remuneração Direta;821211.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.08.01.01;Remuneração Direta;799707.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.08.01.02;Benefícios;278698.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.08.01.02;Benefícios;318603.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.08.01.03;F.G.T.S.;78741.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.08.01.03;F.G.T.S.;80258.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.08.01.04;Outros;61711.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.08.01.04;Outros;54665.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.08.02;Impostos, Taxas e Contribuições;6014076.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.08.02;Impostos, Taxas e Contribuições;5786434.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.08.02.01;Federais;2924712.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.08.02.01;Federais;2615964.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.08.02.02;Estaduais;2985924.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.08.02.02;Estaduais;3047800.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.08.02.03;Municipais;103440.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.08.02.03;Municipais;122670.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.08.03;Remuneração de Capitais de Terceiros;4326353.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.08.03;Remuneração de Capitais de Terceiros;4958799.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.08.03.01;Juros;3058095.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.08.03.01;Juros;3587269.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.08.03.02;Aluguéis;1268258.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.08.03.02;Aluguéis;1371530.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.08.03.03;Outras;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.08.03.03;Outras;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.08.04;Remuneração de Capitais Próprios;3153881.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.08.04;Remuneração de Capitais Próprios;4311984.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.08.04.01;Juros sobre o Capital Próprio;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.08.04.01;Juros sobre o Capital Próprio;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.08.04.02;Dividendos;1450000.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.08.04.02;Dividendos;3099192.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.08.04.03;Lucros Retidos / Prejuízo do Período;1703881.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.08.04.03;Lucros Retidos / Prejuízo do Período;1212792.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.08.05;Outros;9074.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.08.05;Outros;8953.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;PENÚLTIMO;2024-01-01;2024-12-31;7.08.05.01;Investimento Social;9074.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Individual - Demonstração de Valor Adicionado;REAL;MIL;ÚLTIMO;2025-01-01;2025-12-31;7.08.05.01;Investimento Social;8953.0000000000;N

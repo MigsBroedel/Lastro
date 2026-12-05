@@ -1,6 +1,6 @@
 """Company and financial statement tools (CVM)."""
 
-from datetime import date, datetime
+from datetime import date
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -15,7 +15,10 @@ from lastro.mcp_server.company_access import (
     CompanyArgument,
     open_database,
     resolve_company,
+    scale_note,
+    scale_warnings,
     staleness,
+    vintage_warnings,
 )
 from lastro.mcp_server.contracts import (
     AccountData,
@@ -40,7 +43,12 @@ ACCOUNT_GROUPS: dict[StatementName, list[str]] = {
     "cash_flow": ["6"],
     "value_added": ["7"],
 }
-REGISTRY_URL = "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv"
+DATASET_NAMES = {
+    "CAD": "Company registry",
+    "FCA": "Registration forms: securities and tickers",
+    "DFP": "Index of annual filings",
+    "ITR": "Index of quarterly filings",
+}
 
 
 def register_company_tools(server: MCPServer, database: Path) -> None:
@@ -59,7 +67,9 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
                 connection, query, include_inactive=include_inactive, limit=limit
             )
             trace["companies"] = len(found)
-            ingested_at, updated_at = _registry_dates(connection)
+            sources = _file_sources(
+                connection, [("CAD", None), *(("FCA", y) for y in cvm.ticker_form_years(connection, found))]
+            )
             return ToolResponse(
                 data=[
                     CompanyData(
@@ -74,9 +84,9 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
                     )
                     for company in found
                 ],
-                provenance=[_registry_source(ingested_at, updated_at)],
-                warnings=staleness(ingested_at),
-                as_of=updated_at.date(),
+                provenance=sources,
+                warnings=staleness(min(source.retrieved_at for source in sources)),
+                as_of=sources[0].period_end,
                 trace_id=trace["trace_id"],
             )
 
@@ -92,7 +102,10 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
         with trace_tool_call("list_filings", company=company) as trace, open_database(database) as connection:
             found = resolve_company(connection, company)
             filings = cvm.list_filings(connection, found, limit)
-            ingested_at, updated_at = _registry_dates(connection)
+            files = sorted(
+                {(filing.kind, filing.reference_date.year) for filing in filings}, key=lambda f: (-f[1], f[0])
+            )
+            sources = _file_sources(connection, [*files] or [("CAD", None)])
             return ToolResponse(
                 data=CompanyFilings(
                     company=found.name,
@@ -108,8 +121,8 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
                         for filing in filings
                     ],
                 ),
-                provenance=[_registry_source(ingested_at, updated_at)],
-                warnings=staleness(ingested_at),
+                provenance=sources,
+                warnings=staleness(min(source.retrieved_at for source in sources)),
                 as_of=filings[0].reference_date if filings else None,
                 trace_id=trace["trace_id"],
             )
@@ -144,15 +157,18 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
             groups = ACCOUNT_GROUPS[statement]
             lines = cvm.statement_lines(connection, found, basis, groups)
             own_period = as_reported(lines)
-            result = _calculate(own_period if view == "as_reported" else lines, start, end)
+            used = own_period if view == "as_reported" else lines
+            result = _calculate(used, start, end)
             if result is None:
-                raise ToolError(_explain_missing(found, basis, lines))
+                missing = _explain_missing(found, basis, used, lines, start, end) + scale_note(connection, found)
+                raise ToolError(missing)
 
             accounts = [a for a in result.accounts if a.code.count(".") < max_depth]
             trace["accounts"] = len(accounts)
             sources = [cvm.filing_source(connection, part.sample) for part in result.parts]
             conflicts = [c for part in result.parts for c in cvm.conflicting_accounts(connection, part.sample, groups)]
             warnings = staleness(sources[0].ingested_at) + _statement_warnings(result, conflicts)
+            warnings += vintage_warnings(found, result.vintage) + scale_warnings(connection, found, start or end)
             if view == "latest":
                 warnings += _restatement(result, _calculate(own_period, start, end))
 
@@ -191,10 +207,22 @@ def _calculate(lines: list[StatementLine], start: date | None, end: date) -> Sta
     return statement_for_period(lines, start, end) if start else statement_at(lines, end)
 
 
-def _explain_missing(company: Company, basis: Basis, lines: list[StatementLine]) -> str:
-    if not lines:
+def _explain_missing(
+    company: Company,
+    basis: Basis,
+    lines: list[StatementLine],
+    every: list[StatementLine],
+    start: date | None,
+    end: date,
+) -> str:
+    """`lines` were used for the calculation; `every` includes values later filings show for earlier periods."""
+    if not every:
         other = "individual" if basis == "consolidated" else "consolidated"
         return f"{company.name} has no {basis} data for this statement. Try basis='{other}'."
+    if len(lines) < len(every) and _calculate(every, start, end):
+        return (
+            f"{company.name} filed this period only as the previous-period column of a later filing. Use view='latest'."
+        )
     periods = sorted({(line.period_end, line.period_start) for line in lines}, reverse=True)[:8]
     listed = ", ".join(f"{start} to {end}" if start else f"{end}" for end, start in periods)
     return f"{company.name} has no filings that produce exactly this period. Latest filed: {listed}"
@@ -230,20 +258,22 @@ def _restatement(latest: Statement, original: Statement | None) -> list[ToolWarn
     return [ToolWarning(code="restated", message=message)]
 
 
-def _registry_dates(connection: duckdb.DuckDBPyConnection) -> tuple[datetime, datetime]:
-    row = connection.execute("SELECT ingested_at, updated_at FROM source_file WHERE dataset = 'CAD'").fetchone()
-    assert row, "the registry is always loaded"
-    return row
-
-
-def _registry_source(ingested_at: datetime, updated_at: datetime) -> SourceRef:
-    return SourceRef(
-        id="src1",
-        source="CVM",
-        dataset="Company registry and filing index",
-        url=REGISTRY_URL,
-        period_start=None,
-        period_end=updated_at.date(),
-        retrieved_at=ingested_at,
-        source_updated_at=updated_at,
-    )
+def _file_sources(connection: duckdb.DuckDBPyConnection, files: list[tuple[str, int | None]]) -> list[SourceRef]:
+    """References to the ingested files themselves: for data that is not a statement value."""
+    refs = []
+    for number, file in enumerate(cvm.source_files(connection, files), start=1):
+        refs.append(
+            SourceRef(
+                id=f"src{number}",
+                source="CVM",
+                dataset=f"{DATASET_NAMES[file.dataset]}{f' {file.year}' if file.year else ''}",
+                url=file.url,
+                period_start=date(file.year, 1, 1) if file.year else None,
+                period_end=min(date(file.year, 12, 31), file.updated_at.date())
+                if file.year
+                else file.updated_at.date(),
+                retrieved_at=file.ingested_at,
+                source_updated_at=file.updated_at,
+            )
+        )
+    return refs

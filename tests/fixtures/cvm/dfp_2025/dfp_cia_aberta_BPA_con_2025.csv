@@ -337,3 +337,271 @@ CNPJ_CIA;DT_REFER;VERSAO;DENOM_CIA;CD_CVM;GRUPO_DFP;MOEDA;ESCALA_MOEDA;ORDEM_EXE
 60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.07.02;Goodwill;0.0000000000;S
 60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.07.03;Amortização Acumulada;0.0000000000;S
 60.746.948/0001-12;2025-12-31;2;BCO BRADESCO S.A.;000906;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.07.03;Amortização Acumulada;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1;Ativo Total;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1;Ativo Total;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01;Ativo Circulante;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01;Ativo Circulante;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.01;Caixa e Equivalentes de Caixa;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.01;Caixa e Equivalentes de Caixa;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02;Aplicações Financeiras;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02;Aplicações Financeiras;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02.01;Aplicações Financeiras Avaliadas a Valor Justo através do Resultado;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02.01;Aplicações Financeiras Avaliadas a Valor Justo através do Resultado;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02.01.01;Títulos para Negociação;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02.01.01;Títulos para Negociação;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02.01.02;Títulos Designados a Valor Justo;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02.01.02;Títulos Designados a Valor Justo;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02.02;Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02.02;Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02.03;Aplicações Financeiras Avaliadas ao Custo Amortizado;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02.03;Aplicações Financeiras Avaliadas ao Custo Amortizado;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.03;Contas a Receber;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.03;Contas a Receber;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.03.01;Clientes;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.03.01;Clientes;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.03.02;Outras Contas a Receber;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.03.02;Outras Contas a Receber;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.04;Estoques;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.04;Estoques;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.05;Ativos Biológicos;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.05;Ativos Biológicos;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.06;Tributos a Recuperar;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.06;Tributos a Recuperar;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.06.01;Tributos Correntes a Recuperar;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.06.01;Tributos Correntes a Recuperar;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.06.01.01;Imposto de renda e contribuição social a recuperar;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.06.01.01;Imposto de renda e contribuição social a recuperar;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.06.01.02;Impostos, taxas e contribuições a recuperar;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.06.01.02;Impostos, taxas e contribuições a recuperar;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.07;Despesas Antecipadas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.07;Despesas Antecipadas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08;Outros Ativos Circulantes;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08;Outros Ativos Circulantes;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.01;Ativos Não-Correntes a Venda;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.01;Ativos Não-Correntes a Venda;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.02;Ativos de Operações Descontinuadas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.02;Ativos de Operações Descontinuadas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.03;Outros;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.03;Outros;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.03.01;Instrumentos financeiros derivativos;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.03.01;Instrumentos financeiros derivativos;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.03.02;Arrendamentos;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.03.02;Arrendamentos;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.03.03;Outros valores a compensar;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.03.03;Outros valores a compensar;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.03.04;Outros;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.03.04;Outros;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02;Ativo Não Circulante;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02;Ativo Não Circulante;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01;Ativo Realizável a Longo Prazo;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01;Ativo Realizável a Longo Prazo;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.01;Aplicações Financeiras Avaliadas a Valor Justo através do Resultado;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.01;Aplicações Financeiras Avaliadas a Valor Justo através do Resultado;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.01.01;Títulos Designados a Valor Justo;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.01.01;Títulos Designados a Valor Justo;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.02;Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.02;Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.03;Aplicações Financeiras Avaliadas ao Custo Amortizado;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.03;Aplicações Financeiras Avaliadas ao Custo Amortizado;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.04;Contas a Receber;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.04;Contas a Receber;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.04.01;Clientes;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.04.01;Clientes;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.04.02;Outras Contas a Receber;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.04.02;Outras Contas a Receber;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.05;Estoques;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.05;Estoques;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.06;Ativos Biológicos;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.06;Ativos Biológicos;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.07;Tributos Diferidos;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.07;Tributos Diferidos;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.07.01;Imposto de Renda e Contribuição Social Diferidos;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.07.01;Imposto de Renda e Contribuição Social Diferidos;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.08;Despesas Antecipadas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.08;Despesas Antecipadas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.09;Créditos com Partes Relacionadas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.09;Créditos com Partes Relacionadas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.09.01;Créditos com Coligadas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.09.01;Créditos com Coligadas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.09.03;Créditos com Controladores;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.09.03;Créditos com Controladores;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.09.04;Créditos com Outras Partes Relacionadas;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.09.04;Créditos com Outras Partes Relacionadas;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10;Outros Ativos Não Circulantes;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10;Outros Ativos Não Circulantes;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.01;Ativos Não-Correntes a Venda;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.01;Ativos Não-Correntes a Venda;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.02;Ativos de Operações Descontinuadas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.02;Ativos de Operações Descontinuadas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.03;Imposto de renda e contribuição social a recuperar;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.03;Imposto de renda e contribuição social a recuperar;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.04;Impostos, taxas e contribuições a recuperar;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.04;Impostos, taxas e contribuições a recuperar;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.05;Instrumentos financeiros derivativos;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.05;Instrumentos financeiros derivativos;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.06;Arrendamentos;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.06;Arrendamentos;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.07;Outros ativos;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.07;Outros ativos;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.08;Depósitos judiciais;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.08;Depósitos judiciais;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.10;Outros ativos financeiros;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.10;Outros ativos financeiros;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02;Investimentos;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02;Investimentos;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.01;Participações Societárias;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.01;Participações Societárias;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.01.01;Participações em Coligadas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.01.01;Participações em Coligadas;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.01.04;Participações em Controladas em Conjunto;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.01.04;Participações em Controladas em Conjunto;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.01.05;Outros Investimentos;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.01.05;Outros Investimentos;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.02;Propriedades para Investimento;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.02;Propriedades para Investimento;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.03;Imobilizado;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.03;Imobilizado;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.03.01;Imobilizado em Operação;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.03.01;Imobilizado em Operação;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.03.02;Direito de Uso em Arrendamento;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.03.02;Direito de Uso em Arrendamento;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.03.03;Imobilizado em Andamento;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.03.03;Imobilizado em Andamento;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04;Intangível;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04;Intangível;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.01;Intangíveis;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.01;Intangíveis;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.01.01;Contrato de Concessão;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.01.01;Contrato de Concessão;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.01.02;Direito de uso de softwares;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.01.02;Direito de uso de softwares;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.01.03;Autorizações;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.01.03;Autorizações;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.01.04;Outros intangíveis;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.01.04;Outros intangíveis;0.0000000000;N
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.02;Goodwill;0.0000000000;S
+02.421.421/0001-11;2025-12-31;1;TIM S.A.;024929;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.02;Goodwill;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1;Ativo Total;13344650.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1;Ativo Total;15205401.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01;Ativo Circulante;2866836.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01;Ativo Circulante;3383652.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.01;Caixa e Equivalentes de Caixa;1232089.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.01;Caixa e Equivalentes de Caixa;898446.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02;Aplicações Financeiras;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02;Aplicações Financeiras;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02.01;Aplicações Financeiras Avaliadas a Valor Justo através do Resultado;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02.01;Aplicações Financeiras Avaliadas a Valor Justo através do Resultado;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02.01.01;Títulos para Negociação;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02.01.01;Títulos para Negociação;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02.01.02;Títulos Designados a Valor Justo;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02.01.02;Títulos Designados a Valor Justo;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02.02;Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02.02;Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.02.03;Aplicações Financeiras Avaliadas ao Custo Amortizado;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.02.03;Aplicações Financeiras Avaliadas ao Custo Amortizado;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.03;Contas a Receber;876502.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.03;Contas a Receber;1934223.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.03.01;Clientes;512936.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.03.01;Clientes;847706.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.03.02;Outras Contas a Receber;363566.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.03.02;Outras Contas a Receber;1086517.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.03.02.02;Contratos futuros de energia;363566.0000000000;N
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.03.02.02;Contratos futuros de energia;1086517.0000000000;N
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.04;Estoques;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.04;Estoques;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.05;Ativos Biológicos;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.05;Ativos Biológicos;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.06;Tributos a Recuperar;104435.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.06;Tributos a Recuperar;93182.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.06.01;Tributos Correntes a Recuperar;104435.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.06.01;Tributos Correntes a Recuperar;93182.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.07;Despesas Antecipadas;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.07;Despesas Antecipadas;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08;Outros Ativos Circulantes;653810.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08;Outros Ativos Circulantes;457801.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.01;Ativos Não-Correntes a Venda;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.01;Ativos Não-Correntes a Venda;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.02;Ativos de Operações Descontinuadas;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.02;Ativos de Operações Descontinuadas;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.03;Outros;653810.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.03;Outros;457801.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.03.01;Outros créditos;156999.0000000000;N
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.03.01;Outros créditos;125732.0000000000;N
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.01.08.03.02;Partes relacionadas;496811.0000000000;N
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.01.08.03.02;Partes relacionadas;332069.0000000000;N
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02;Ativo Não Circulante;10477814.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02;Ativo Não Circulante;11821749.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01;Ativo Realizável a Longo Prazo;843151.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01;Ativo Realizável a Longo Prazo;2655002.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.01;Aplicações Financeiras Avaliadas a Valor Justo através do Resultado;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.01;Aplicações Financeiras Avaliadas a Valor Justo através do Resultado;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.01.01;Títulos Designados a Valor Justo;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.01.01;Títulos Designados a Valor Justo;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.02;Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.02;Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.03;Aplicações Financeiras Avaliadas ao Custo Amortizado;288135.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.03;Aplicações Financeiras Avaliadas ao Custo Amortizado;347354.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.04;Contas a Receber;41657.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.04;Contas a Receber;26991.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.04.01;Clientes;41657.0000000000;N
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.04.01;Clientes;26991.0000000000;N
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.04.02;Outras Contas a Receber;0.0000000000;N
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.04.02;Outras Contas a Receber;0.0000000000;N
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.05;Estoques;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.05;Estoques;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.06;Ativos Biológicos;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.06;Ativos Biológicos;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.07;Tributos Diferidos;2237.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.07;Tributos Diferidos;478.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.07.01;Imposto de Renda e Contribuição Social Diferidos;2237.0000000000;N
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.07.01;Imposto de Renda e Contribuição Social Diferidos;478.0000000000;N
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.08;Despesas Antecipadas;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.08;Despesas Antecipadas;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.09;Créditos com Partes Relacionadas;58159.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.09;Créditos com Partes Relacionadas;1226197.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.09.01;Créditos com Coligadas;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.09.01;Créditos com Coligadas;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.09.03;Créditos com Controladores;0.0000000000;N
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.09.03;Créditos com Controladores;0.0000000000;N
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.09.04;Créditos com Outras Partes Relacionadas;0.0000000000;N
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.09.04;Créditos com Outras Partes Relacionadas;0.0000000000;N
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10;Outros Ativos Não Circulantes;452963.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10;Outros Ativos Não Circulantes;1053982.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.01;Ativos Não-Correntes a Venda;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.01;Ativos Não-Correntes a Venda;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.02;Ativos de Operações Descontinuadas;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.02;Ativos de Operações Descontinuadas;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.03;Contratos futuros de energia;402154.0000000000;N
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.03;Contratos futuros de energia;970299.0000000000;N
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.04;Outros créditos;22205.0000000000;N
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.04;Outros créditos;46040.0000000000;N
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.01.10.05;Tributos a recuperar;28604.0000000000;N
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.01.10.05;Tributos a recuperar;37643.0000000000;N
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02;Investimentos;53280.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02;Investimentos;50713.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.01;Participações Societárias;53280.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.01;Participações Societárias;50713.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.01.01;Participações em Coligadas;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.01.01;Participações em Coligadas;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.01.04;Participações em Controladas em Conjunto;53280.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.01.04;Participações em Controladas em Conjunto;50713.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.01.05;Outros Investimentos;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.01.05;Outros Investimentos;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.02.02;Propriedades para Investimento;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.02.02;Propriedades para Investimento;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.03;Imobilizado;7810828.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.03;Imobilizado;7433323.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.03.01;Imobilizado em Operação;7606882.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.03.01;Imobilizado em Operação;7232949.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.03.02;Direito de Uso em Arrendamento;203946.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.03.02;Direito de Uso em Arrendamento;200374.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.03.03;Imobilizado em Andamento;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.03.03;Imobilizado em Andamento;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04;Intangível;1770555.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04;Intangível;1682711.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.01;Intangíveis;1770555.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.01;Intangíveis;1682711.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.01.01;Contrato de Concessão;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.01.01;Contrato de Concessão;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;PENÚLTIMO;2024-12-31;1.02.04.02;Goodwill;0.0000000000;S
+09.149.503/0001-06;2025-12-31;1;SERENA GERAÇÃO S.A.;023426;DF Consolidado - Balanço Patrimonial Ativo;REAL;MIL;ÚLTIMO;2025-12-31;1.02.04.02;Goodwill;0.0000000000;S

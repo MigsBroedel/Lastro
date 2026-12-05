@@ -103,3 +103,26 @@ def test_errors_tell_the_model_what_to_do(database: Path, arguments: dict[str, A
 
 def test_missing_database_explains_how_to_create_it(tmp_path: Path) -> None:
     assert "lastro-ingest" in error(call(tmp_path / "none.duckdb", "search_companies", query="PETR4"))
+
+
+def test_delisted_company_has_no_current_ticker(database: Path) -> None:
+    # Cielo's forms since 2024 leave the ticker empty.
+    [company] = answer(call(database, "search_companies", query="CIEL3"))["data"]
+    assert (company["tickers"], company["former_tickers"]) == ([], ["CIEL3"])
+
+
+def test_search_cites_the_registry_and_the_form_with_the_tickers(database: Path) -> None:
+    sources = answer(call(database, "search_companies", query="PETR4"))["provenance"]
+    assert [s["dataset"] for s in sources] == ["Company registry", "Registration forms: securities and tickers 2024"]
+
+
+def test_filings_cite_the_filing_indexes(database: Path) -> None:
+    sources = answer(call(database, "list_filings", company="PETR4"))["provenance"]
+    assert {s["dataset"] for s in sources} == {"Index of annual filings 2024", "Index of quarterly filings 2024"}
+    assert all(s["url"].endswith("_2024.zip") for s in sources)
+
+
+def test_period_only_filed_as_a_comparative_suggests_the_latest_view(database: Path) -> None:
+    arguments = {"company": "PETR4", "statement": "income_statement", "start": "2023-01-01", "end": "2023-12-31"}
+    assert answer(call(database, "get_financial_statement", **arguments))["data"]["accounts"]
+    assert "view='latest'" in error(call(database, "get_financial_statement", view="as_reported", **arguments))

@@ -138,3 +138,27 @@ def test_formulas_are_published_as_a_resource(database: Path) -> None:
             return getattr(result.contents[0], "text", "")
 
     assert "Net debt / EBITDA" in anyio.run(run)
+
+
+def test_blank_consolidated_statements_give_way_to_individual_ones(database: Path) -> None:
+    # TIM files consolidated statements full of zeros next to real individual ones.
+    [company] = compare(database, ["024929"], **YEAR_2025)["data"]["companies"]
+    assert company["basis"] == "individual"
+    assert company["figures"]["revenue"] > 0 and company["figures"]["equity"] > 0
+
+
+def test_bank_that_changed_layout_keeps_its_net_income(database: Path) -> None:
+    # Santander's 2025 annual filing moved net income from 3.09 to 3.11 and renamed it.
+    [bank] = compare(database, ["020532"], start="2025-07-01", end="2026-06-30")["data"]["companies"]
+    assert bank["figures"]["net_income"] > 0
+    assert "banks" in bank["unavailable"]["net_margin_pct"]
+
+
+def test_company_left_out_for_a_scale_conflict_is_explained(database: Path) -> None:
+    message = compare(database, ["023426"], **YEAR_2025)["error"]
+    assert "1000 times" in message and "DFP 2025-12-31" in message
+
+
+def test_restatement_not_yet_complete_is_reported(database: Path) -> None:
+    content = compare(database, ["005258"], start="2025-10-01", end="2025-12-31")
+    assert any(w["code"] == "restated" and "first filed" in w["message"] for w in content["warnings"])
