@@ -93,6 +93,19 @@ class FinancialStatementData(BaseModel):
     accounts: list[AccountData]
 
 
+class AdjustedValue(BaseModel):
+    date: dt.date
+    nominal: JsonDecimal
+    real: JsonDecimal  # in prices of the base month
+    factor: JsonDecimal  # real = nominal * factor
+
+
+class InflationAdjustment(BaseModel):
+    index: str
+    base_month: dt.date  # first day of the month whose prices `real` is in
+    values: list[AdjustedValue]
+
+
 class CompanyIndicators(BaseModel):
     company_id: str
     company: str

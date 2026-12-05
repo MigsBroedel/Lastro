@@ -244,7 +244,7 @@ Names and parameters are indicative; schemas come in `docs/schemas.md`.
 | Tool | Purpose |
 |---|---|
 | `compare_companies(companies, start, end)` ✅ | Margins, ROE, net debt/EBITDA and growth for 1 to 10 companies over the same period. Replaces the planned `compute_ratios` and `compute_growth` |
-| `deflate_series(values, index, base_date)` | Nominal → real using IPCA/IGP-M from BCB |
+| `adjust_for_inflation(values, index, base_month)` ✅ | Nominal → real using IPCA or IGP-M from BCB; each value at the prices of its month |
 
 **Market (B3)**
 | Tool | Purpose |
@@ -329,7 +329,7 @@ Dependency direction: `mcp_server → domain → storage/connectors`. Never the 
 | **0 — Spikes** | Script per source; record real responses as fixtures; document quirks; resolve all **[verify]** | Learn the data before modeling it |
 | **1 — Walking skeleton** ✅ | stdio MCP server, logging, provenance envelope, **one tool: `get_macro_series`** (BCB) | Smallest live API → learn MCP end-to-end without ingestion complexity |
 | **2 — CVM core** ✅ | Ingestion of cadastro + DFP/ITR into DuckDB; `search_companies`, `resolve_company`, `list_filings`, `get_financial_statements` | Core value of the product |
-| **3 — Analytics** (✅ except `deflate_series`) | `compare_companies`, `deflate_series`; methodology resource | Deterministic logic, heavy unit tests |
+| **3 — Analytics** ✅ | `compare_companies`, `adjust_for_inflation`; methodology resource | Deterministic logic, heavy unit tests |
 | **4 — B3** | COTAHIST ingestion, `get_price_history`, ticker bridge, multiples | Depends on identity from Phase 2 |
 | **5 — Receita + SQL** | CNPJ registry (subset strategy TBD), `get_cnpj_registry`, `query_sql` | Largest dataset, LGPD policy needed |
 | **6 — Resources & prompts** | Full resource catalog and prompts | Needs tools to exist first |
