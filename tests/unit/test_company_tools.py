@@ -58,7 +58,7 @@ def test_statement_cites_the_filing_it_came_from(database: Path) -> None:
     arguments = {"company": "PETR4", "statement": "income_statement", **YEAR_2024}
     content = answer(call(database, "get_financial_statement", **arguments))
     revenue = next(a for a in content["data"]["accounts"] if a["code"] == "3.01")
-    assert (revenue["value"], revenue["unit"]) == (490_829_000_000, "BRL")
+    assert (revenue["values"], revenue["unit"]) == ([490_829_000_000], "BRL")
     [source] = content["provenance"]
     assert source["dataset"] == "DFP 2024-12-31"
     assert "rad.cvm.gov.br" in source["filing_url"]

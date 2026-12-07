@@ -37,6 +37,7 @@ from lastro.mcp_server.contracts import (
     RemunerationData,
     ShareholderData,
     SourceRef,
+    StatementPeriod,
     ToolResponse,
     ToolWarning,
 )
@@ -278,61 +279,102 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
     @server.tool(annotations=READ_ONLY)
     def get_financial_statement(
         company: CompanyArgument,
-        statement: StatementName,
+        statement: Annotated[StatementName, Field(description="Which statement")],
         end: Annotated[date, Field(description="Last day of the period, or the balance sheet date")],
-        start: Annotated[date | None, Field(description="First day. Required except for balance_sheet")] = None,
-        basis: Basis = "consolidated",
+        start: Annotated[
+            date | None,
+            Field(description="First day. Required, except for a balance_sheet on one date (split_by='none')"),
+        ] = None,
+        split_by: Annotated[
+            Literal["none", "year"],
+            Field(description="year: one value per calendar year between start and end, in a single call"),
+        ] = "none",
+        basis: Annotated[
+            Basis, Field(description="consolidated: the group. individual: the parent company alone")
+        ] = "consolidated",
         view: Annotated[
             Literal["latest", "as_reported"],
             Field(description="latest: includes later corrections. as_reported: from the period's own filing"),
         ] = "latest",
         max_depth: Annotated[int, Field(ge=1, le=6, description="Account detail: 3.01 is 2, 3.01.01 is 3")] = 3,
     ) -> ToolResponse[FinancialStatementData]:
-        """Get a company's financial statement over exact dates, in BRL.
+        """Get a company's financial statement as filed with CVM, in BRL, over exact dates.
 
-        Any period made of whole filed quarters works: a year, a quarter, the last 12 months.
-        Periods that were not filed as such (the fourth quarter) are calculated from those that were.
-        Account codes mean different things per sector: go by the account name.
+        Use it for the numbers behind a question about one company: revenue, costs, financial income and expenses,
+        provisions, taxes, debt, cash. To compare companies or get ready-made indicators (margins, ROE, net debt),
+        use compare_companies. It does not return explanatory notes (debt by currency, the breakdown of financial
+        expenses, segments), stock prices or forecasts.
+
+        Any period made of whole filed quarters works: a year, a quarter, the last 12 months, the first nine
+        months. A period not filed as such (the fourth quarter) is calculated from those that were, and a warning
+        says how. For several years, pass split_by="year" with start and end: each account gets one value per
+        entry of `periods`. A year cut short by start, end or today covers only that part (2026-01-01 to
+        2026-09-30 is nine months). Each row is one code with one name: an account renamed between years shows up as
+        two rows with the same code, each with nulls in the other's years.
+
+        Account codes mean different things per sector (banks, insurers and other companies use different
+        layouts): go by the account name, and raise max_depth for more detail. With view="latest" a value may come
+        from a later filing that restated it, and a year-end balance sheet may come from the next quarterly filing,
+        which repeats it as its comparative column. `provenance` names the filing behind each period.
+
+        Values are nominal, as filed. To compare years in real terms, pass them to adjust_for_inflation.
         """
-        arguments = {"company": company, "statement": statement, "start": start, "end": end, "basis": basis}
+        arguments = {
+            "company": company,
+            "statement": statement,
+            "start": start,
+            "end": end,
+            "basis": basis,
+            "split_by": split_by,
+        }
         with trace_tool_call("get_financial_statement", **arguments) as trace, open_database(database) as connection:
-            if (start is None) != (statement == "balance_sheet"):
+            point_in_time = statement == "balance_sheet"
+            if split_by == "none" and (start is None) != point_in_time:
                 raise ToolError("balance_sheet takes only `end`; every other statement needs `start` and `end`")
+            if split_by == "year" and start is None:
+                raise ToolError("split_by='year' needs `start` and `end`: the first and last day to cover")
             if start and start > end:
                 raise ToolError(f"start ({start}) must not be after end ({end})")
+            periods = _periods(start, end, point_in_time, split_by)
+            if len(periods) > MAX_YEARS:
+                raise ToolError(f"split_by='year' covers at most {MAX_YEARS} years; this asks for {len(periods)}")
 
             found = resolve_company(connection, company)
             groups = ACCOUNT_GROUPS[statement]
             lines = cvm.statement_lines(connection, found, basis, groups)
             own_period = as_reported(lines)
             used = own_period if view == "as_reported" else lines
-            result = _calculate(used, start, end)
-            if result is None:
-                missing = _explain_missing(found, basis, used, lines, start, end) + scale_note(connection, found)
-                raise ToolError(missing)
 
-            accounts = [a for a in result.accounts if a.code.count(".") < max_depth]
-            trace["accounts"] = len(accounts)
-            sources = [cvm.filing_source(connection, part.sample) for part in result.parts]
-            conflicts = [c for part in result.parts for c in cvm.conflicting_accounts(connection, part.sample, groups)]
-            warnings = staleness(sources[0].ingested_at) + _statement_warnings(result, conflicts)
-            warnings += vintage_warnings(found, result.vintage) + scale_warnings(connection, found, start or end)
-            if view == "latest":
-                warnings += _restatement(result, _calculate(own_period, start, end))
+            labels = [str(e.year) if split_by == "year" else "" for _, e in periods]
+            results = [_calculate(used, s, e) for s, e in periods]
+            found_periods = [(label, period, r) for label, period, r in zip(labels, periods, results, strict=True) if r]
+            if not found_periods:
+                s, e = periods[0]
+                raise ToolError(_explain_missing(found, basis, used, lines, s, e) + scale_note(connection, found))
 
-            return ToolResponse(
-                data=FinancialStatementData(
-                    company_id=found.company_id,
-                    company=found.name,
-                    statement=statement,
-                    basis=basis,
-                    period_start=start,
-                    period_end=end,
-                    accounts=[AccountData(code=a.code, name=a.name, value=a.value, unit=a.unit) for a in accounts],
-                ),
-                provenance=[
+            warnings: list[ToolWarning] = []
+            missing = [label for label, r in zip(labels, results, strict=True) if r is None]
+            if missing:
+                message = f"Not filed for {', '.join(missing)}: those values are null. Ask for one year to see why"
+                warnings.append(ToolWarning(code="partial_data", message=message))
+            provenance: list[SourceRef] = []
+            for label, (s, e), result in found_periods:
+                sources = [cvm.filing_source(connection, part.sample) for part in result.parts]
+                conflicts = [
+                    c for part in result.parts for c in cvm.conflicting_accounts(connection, part.sample, groups)
+                ]
+                found_warnings = _statement_warnings(result, conflicts) + vintage_warnings(found, result.vintage)
+                if view == "latest":
+                    found_warnings += _restatement(result, _calculate(own_period, s, e))
+                if not provenance:
+                    warnings += staleness(sources[0].ingested_at) + scale_warnings(connection, found, s or e)
+                warnings += [
+                    ToolWarning(code=w.code, message=f"{label}: {w.message}" if label else w.message)
+                    for w in found_warnings
+                ]
+                provenance += [
                     SourceRef(
-                        id=f"src{number}",
+                        id=f"src{len(provenance) + number}",
                         source="CVM",
                         dataset=f"{part.sample.kind} {part.sample.reference_date}",
                         url=source.file_url,
@@ -344,11 +386,57 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
                         filing_version=part.sample.version,
                     )
                     for number, (part, source) in enumerate(zip(result.parts, sources, strict=True), start=1)
-                ],
+                ]
+
+            accounts = _account_rows(results, max_depth)
+            trace["accounts"] = len(accounts)
+            trace["periods"] = len(periods)
+            return ToolResponse(
+                data=FinancialStatementData(
+                    company_id=found.company_id,
+                    company=found.name,
+                    statement=statement,
+                    basis=basis,
+                    periods=[StatementPeriod(start=s, end=e) for s, e in periods],
+                    accounts=accounts,
+                ),
+                provenance=provenance,
                 warnings=warnings,
                 as_of=end,
                 trace_id=trace["trace_id"],
             )
+
+
+MAX_YEARS = 15
+
+
+def _periods(
+    start: date | None, end: date, point_in_time: bool, split_by: Literal["none", "year"]
+) -> list[tuple[date | None, date]]:
+    """The periods to calculate. A balance sheet is a date, so each period keeps only its last day."""
+    if split_by == "none" or start is None:
+        return [(start, end)]
+    years = [(max(start, date(y, 1, 1)), min(end, date(y, 12, 31))) for y in range(start.year, end.year + 1)]
+    return [(None if point_in_time else s, e) for s, e in years]
+
+
+def _account_rows(results: list[Statement | None], max_depth: int) -> list[AccountData]:
+    """One row per account, with a value per period.
+
+    Rows are keyed by code and name together. Below the standard levels, a company may reuse a code for a different
+    account from one year to the next, so a code alone could put two accounts on one row.
+    """
+    rows: dict[tuple[str, str], AccountData] = {}
+    for index, result in enumerate(results):
+        for account in result.accounts if result else []:
+            if account.code.count(".") >= max_depth:
+                continue
+            row = rows.setdefault(
+                (account.code, account.name),
+                AccountData(code=account.code, name=account.name, unit=account.unit, values=[None] * len(results)),
+            )
+            row.values[index] = account.value
+    return sorted(rows.values(), key=lambda row: ([int(part) for part in row.code.split(".")], row.name))
 
 
 def _calculate(lines: list[StatementLine], start: date | None, end: date) -> Statement | None:

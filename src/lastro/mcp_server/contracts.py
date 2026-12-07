@@ -104,8 +104,15 @@ class CompanyFilings(BaseModel):
 class AccountData(BaseModel):
     code: str
     name: str
-    value: JsonDecimal
     unit: str
+    values: list[JsonDecimal | None] = Field(
+        description="One per entry of `periods`, in the same order. null: the account is not in that period's filing"
+    )
+
+
+class StatementPeriod(BaseModel):
+    start: dt.date | None = Field(description="First day. null for a balance sheet, which is a single date")
+    end: dt.date
 
 
 class FinancialStatementData(BaseModel):
@@ -113,8 +120,7 @@ class FinancialStatementData(BaseModel):
     company: str
     statement: str
     basis: str
-    period_start: dt.date | None
-    period_end: dt.date
+    periods: list[StatementPeriod]
     accounts: list[AccountData]
 
 

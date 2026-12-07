@@ -213,7 +213,7 @@ The code is the contract: `src/lastro/mcp_server/company_tools.py`.
 |---|---|
 | `search_companies` | Also does what `resolve_company` was planned for; every tool accepts any identifier |
 | `list_filings` | Latest version of each filing, with first and last submission dates |
-| `get_financial_statement` | Takes exact dates instead of `fiscal_year` + `period`, so comparisons always use the same period |
+| `get_financial_statement` | Takes exact dates instead of `fiscal_year` + `period`, so comparisons always use the same period. `split_by="year"` (2026-12-07) returns every year between `start` and `end` in one call: `periods` plus one value per period in each account's `values`. Rows are keyed by code **and** name, because below the standard levels a company may reuse a code for another account; a renamed account therefore shows as two rows |
 | `list_disclosures` | IPE index, latest version of each document; links, not text |
 | `get_company_profile` | Reference form (FRE): capital, ownership tree, auditors, pay per body, related parties |
 
