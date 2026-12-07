@@ -38,14 +38,22 @@ def register_indicator_tools(server: MCPServer, database: Path) -> None:
 
     @server.tool(annotations=READ_ONLY)
     def compare_companies(
-        companies: Annotated[list[CompanyArgument], Field(min_length=1, max_length=10)],
+        companies: Annotated[
+            list[CompanyArgument], Field(min_length=1, max_length=10, description="Tickers, CNPJs or names")
+        ],
         start: Annotated[date, Field(description="First day of the period")],
         end: Annotated[date, Field(description="Last day of the period")],
     ) -> ToolResponse[ComparisonData]:
-        """Margins, ROE, net debt/EBITDA and growth of one or more companies over the same period.
+        """Margins, ROE, net debt/EBITDA and growth of one or more companies over exactly the same period.
 
-        Any period made of whole filed quarters works. ROE and net debt/EBITDA need 12 months.
-        Growth compares with the same period one year earlier. Formulas: lastro://methodology/indicators
+        Use it for ready-made indicators, of one company or to compare several. It covers one period per call; for
+        a company's history, call it once per year or use get_financial_statement with split_by="year". It does
+        not include the financial result (financial income minus expenses): take that from the income statement.
+        Banks and insurers get only ROE and net income growth, because margins and EBITDA do not apply to them.
+
+        Any period made of whole filed quarters works. ROE and net debt/EBITDA need 12 months. Growth compares with
+        the same period one year earlier. A balance sheet figure (equity, net debt) is taken at the period's last
+        day and may come from a later filing that repeats it. Formulas: lastro://methodology/indicators
         """
         arguments = {"companies": companies, "start": start, "end": end}
         with trace_tool_call("compare_companies", **arguments) as trace, open_database(database) as connection:

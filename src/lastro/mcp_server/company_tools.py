@@ -74,11 +74,16 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
     def search_companies(
         query: CompanyArgument,
         include_inactive: Annotated[bool, Field(description="Include companies no longer registered")] = False,
-        limit: Annotated[int, Field(ge=1, le=50)] = 10,
+        limit: Annotated[int, Field(ge=1, le=50, description="Most companies to return")] = 10,
     ) -> ToolResponse[list[CompanyData]]:
-        """Find companies that file with CVM, the Brazilian securities regulator.
+        """Find companies that file with CVM, the Brazilian securities regulator, by ticker, CNPJ, CVM code or name.
 
-        Tickers are known from 2018 on. A former ticker (ELET3) finds the company under its new name.
+        Use it when a name is ambiguous ("banco", "energia") or to check a company's identifiers, sector and
+        whether it is still registered. Other tools already accept a ticker, CNPJ or name directly, so there is no
+        need to call this first when the company is clear. It does not return financial data.
+
+        Tickers are known from 2018 on. A former ticker (ELET3) finds the company under its new name. Companies no
+        longer registered are left out unless include_inactive is true.
         """
         with trace_tool_call("search_companies", query=query) as trace, open_database(database) as connection:
             found = cvm.find_by_identifier(connection, query) or cvm.find_by_name(
@@ -111,11 +116,13 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
     @server.tool(annotations=READ_ONLY)
     def list_filings(
         company: CompanyArgument,
-        limit: Annotated[int, Field(ge=1, le=100)] = 12,
+        limit: Annotated[int, Field(ge=1, le=100, description="Most filings to return, newest first")] = 12,
     ) -> ToolResponse[CompanyFilings]:
-        """List a company's annual (DFP) and quarterly (ITR) filings, newest first.
+        """List a company's annual (DFP) and quarterly (ITR) financial statement filings, newest first.
 
-        A version above 1 means the filing was resubmitted.
+        Use it to see which periods exist before asking for statements, such as the latest quarter filed. It does
+        not return the numbers: use get_financial_statement for those. A version above 1 means the filing was
+        resubmitted, which may restate earlier values.
         """
         with trace_tool_call("list_filings", company=company) as trace, open_database(database) as connection:
             found = resolve_company(connection, company)
@@ -153,11 +160,13 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
         text: Annotated[
             str | None, Field(description="Words in the category or subject, e.g. 'fato relevante', 'dividendos'")
         ] = None,
-        limit: Annotated[int, Field(ge=1, le=100)] = 20,
+        limit: Annotated[int, Field(ge=1, le=100, description="Most documents to return, newest first")] = 20,
     ) -> ToolResponse[CompanyDisclosures]:
         """List documents a company delivered to CVM: material facts, notices to the market, meeting minutes.
 
-        Returns links to the documents, not their text. From 2010 on.
+        Use it to find events that explain a change in the numbers, such as an acquisition, a restructuring or a
+        dividend decision, by filtering on dates and words. It returns links to the documents with their category
+        and subject, not their text, so it cannot say what a document contains beyond its subject. From 2010 on.
         """
         arguments = {"company": company, "start": start, "end": end, "text": text}
         with trace_tool_call("list_disclosures", **arguments) as trace, open_database(database) as connection:

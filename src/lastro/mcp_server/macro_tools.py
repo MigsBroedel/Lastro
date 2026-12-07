@@ -160,16 +160,25 @@ def register_macro_tools(server: MCPServer, http: httpx2.Client) -> None:
 
     @server.tool(annotations=ToolAnnotations(read_only_hint=True))
     def adjust_for_inflation(
-        values: Annotated[list[NominalValue], Field(min_length=1, max_length=100)],
-        index: Literal["ipca", "igpm"] = "ipca",
+        values: Annotated[
+            list[NominalValue], Field(min_length=1, max_length=100, description="BRL amounts, each with its date")
+        ],
+        index: Annotated[
+            Literal["ipca", "igpm"],
+            Field(description="ipca: official consumer inflation. igpm: used in rent contracts"),
+        ] = "ipca",
         base_month: Annotated[
             date | None, Field(description="Any day of the month whose prices to use. Default: latest published")
         ] = None,
     ) -> ToolResponse[InflationAdjustment]:
         """Express BRL values from different dates in the prices of one month, to compare them in real terms.
 
-        Each value is taken at the prices of the month of its date. For a period's total (a year's revenue),
-        pass the period's last day. IPCA is the official consumer inflation; IGP-M is used in rent contracts.
+        Use it whenever money from different years is compared: revenue, profit, debt or pay. Over several years
+        inflation alone moves nominal values, so a revenue that stayed flat in nominal terms fell in real terms.
+        It does not adjust percentages (margins, ROE, growth rates), which have no currency.
+
+        Each value is taken at the prices of the month of its date. For a period's total (a year's revenue), pass
+        the period's last day. Up to 100 values per call: pass every year of a history at once.
         """
         with trace_tool_call("adjust_for_inflation", index=index, values=len(values), base_month=base_month) as trace:
             entry = CATALOG[PRICE_INDEXES[index]]
