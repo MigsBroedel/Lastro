@@ -71,6 +71,22 @@ class FilingData(BaseModel):
     url: str
 
 
+class DisclosureData(BaseModel):
+    reference_date: dt.date
+    received_at: dt.date
+    category: str
+    type: str | None
+    species: str | None
+    subject: str | None
+    version: int
+    url: str  # the document at CVM
+
+
+class CompanyDisclosures(BaseModel):
+    company: str
+    disclosures: list[DisclosureData]
+
+
 class CompanyFilings(BaseModel):
     company: str
     filings: list[FilingData]

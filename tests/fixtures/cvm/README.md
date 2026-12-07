@@ -27,3 +27,4 @@ Files published 2026-11-29, retrieved 2026-12-03. Rows are unmodified (Latin-1, 
 | Serena Geração (023426) | quarterly balance sheets 1000 times smaller than annual ones (also `itr_2025/`, `itr_2026/`) |
 | Banco do Brasil (001023) | 2024 individual balance sheet left as zeros in the 2025 filing (`dfp_BPA_ind_2024.csv`) |
 | Cielo (21733) | `fca_2023/` shows CIEL3; the 2024 form leaves the ticker empty after delisting |
+| Petrobras (009512) | `ipe_2024/`: every disclosure delivered in 2024 (IPE index) |

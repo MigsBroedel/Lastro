@@ -57,6 +57,19 @@ class StatementLine:
 
 
 @dataclass(frozen=True, slots=True)
+class Disclosure:
+    reference_date: date
+    received_at: date
+    category: str  # e.g. "Fato Relevante", "Assembleia", "Comunicado ao Mercado"
+    type: str | None
+    species: str | None
+    subject: str | None
+    version: int
+    url: str
+    file_year: int  # the yearly IPE file it came from
+
+
+@dataclass(frozen=True, slots=True)
 class ScaleConflict:
     """A filing left out because its total assets differ about 1000 times from another filing's, same date."""
 
@@ -222,3 +235,28 @@ def ticker_form_years(connection: duckdb.DuckDBPyConnection, companies: list[Com
     query = "SELECT DISTINCT last_year FROM ticker WHERE company_id IN (SELECT unnest(?)) ORDER BY 1"
     ids = [company.company_id for company in companies]
     return [year for (year,) in connection.execute(query, [ids]).fetchall()]
+
+
+def list_disclosures(
+    connection: duckdb.DuckDBPyConnection,
+    company: Company,
+    start: date | None,
+    end: date | None,
+    text: str | None,
+    limit: int,
+) -> list[Disclosure]:
+    """Latest version of each disclosure delivered between `start` and `end`, newest first.
+
+    `text` must appear (ignoring case and accents) in the category, type, species or subject.
+    """
+    query = """
+        SELECT reference_date, received_at, category, type, species, subject, version, url, file_year
+        FROM disclosure
+        WHERE cd_cvm IN (SELECT unnest($codes))
+          AND received_at BETWEEN coalesce($start, DATE '1900-01-01') AND coalesce($end, DATE '9999-12-31')
+          AND ($text IS NULL OR contains(strip_accents(lower(concat_ws(' ', category, type, species, subject))),
+                                         strip_accents(lower($text))))
+        QUALIFY row_number() OVER (PARTITION BY protocol ORDER BY version DESC) = 1
+        ORDER BY received_at DESC, protocol DESC LIMIT $limit"""
+    parameters = {"codes": company.cvm_codes, "start": start, "end": end, "text": text, "limit": limit}
+    return [Disclosure(*row) for row in connection.execute(query, parameters).fetchall()]

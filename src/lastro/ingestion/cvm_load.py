@@ -42,6 +42,11 @@ CREATE TABLE scale_conflict (
     cd_cvm VARCHAR, kind VARCHAR, reference_date DATE, version SMALLINT,
     period_end DATE, total_assets DECIMAL(38, 10), other_total_assets DECIMAL(38, 10)
 );
+CREATE TABLE disclosure (
+    cd_cvm VARCHAR, cnpj VARCHAR, company_name VARCHAR, reference_date DATE, category VARCHAR, type VARCHAR,
+    species VARCHAR, subject VARCHAR, received_at DATE, protocol VARCHAR, version SMALLINT, url VARCHAR,
+    file_year SMALLINT
+);
 CREATE TABLE ticker (company_id VARCHAR, ticker VARCHAR, first_year SMALLINT, last_year SMALLINT, is_current BOOLEAN);
 """
 
@@ -103,6 +108,16 @@ _INSERT_CONFLICTS = """
 INSERT INTO statement_conflict
 SELECT cd_cvm, basis, ?, reference_date, period_start, period_end, account_code, candidates
 FROM grouped WHERE len(candidates) > 1
+"""
+
+# Periodic and occasional disclosures (IPE): material facts, notices, minutes. Only the index: the documents
+# themselves stay at CVM and are linked.
+_INSERT_DISCLOSURES = f"""
+INSERT INTO disclosure
+SELECT lpad(Codigo_CVM, 6, '0'), regexp_replace(CNPJ_Companhia, '[^0-9A-Z]', '', 'g'), Nome_Companhia,
+       Data_Referencia::DATE, Categoria, nullif(Tipo, ''), nullif(Especie, ''), nullif(Assunto, ''),
+       Data_Entrega::DATE, Protocolo_Entrega, Versao::SMALLINT, Link_Download, ?
+FROM {_READ_CSV}
 """
 
 _INSERT_FILINGS = f"""
@@ -211,6 +226,10 @@ def _load(connection: duckdb.DuckDBPyConnection, files: Iterable[SourceFile], wo
                 registry = _to_utf8(source, workspace / file.path.name)
             connection.execute(_CREATE_COMPANIES, [registry])
             connection.execute(_CREATE_COMPANY_TABLES)
+        elif file.dataset == "IPE":
+            index = _extract(file.path, re.compile(r"^ipe_cia_aberta_\d{4}\.csv$"), workspace)
+            connection.execute(_INSERT_DISCLOSURES, [file.year, index[0]])
+            Path(index[0]).unlink()
         elif file.dataset == "FCA":
             securities += _extract(file.path, re.compile("_valor_mobiliario_"), workspace)
         else:

@@ -23,7 +23,9 @@ from lastro.mcp_server.company_access import (
 from lastro.mcp_server.contracts import (
     AccountData,
     CompanyData,
+    CompanyDisclosures,
     CompanyFilings,
+    DisclosureData,
     FilingData,
     FinancialStatementData,
     SourceRef,
@@ -48,6 +50,7 @@ DATASET_NAMES = {
     "FCA": "Registration forms: securities and tickers",
     "DFP": "Index of annual filings",
     "ITR": "Index of quarterly filings",
+    "IPE": "Index of disclosures (IPE)",
 }
 
 
@@ -124,6 +127,54 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
                 provenance=sources,
                 warnings=staleness(min(source.retrieved_at for source in sources)),
                 as_of=filings[0].reference_date if filings else None,
+                trace_id=trace["trace_id"],
+            )
+
+    @server.tool(annotations=READ_ONLY)
+    def list_disclosures(
+        company: CompanyArgument,
+        start: Annotated[date | None, Field(description="Delivered on or after this day")] = None,
+        end: Annotated[date | None, Field(description="Delivered on or before this day")] = None,
+        text: Annotated[
+            str | None, Field(description="Words in the category or subject, e.g. 'fato relevante', 'dividendos'")
+        ] = None,
+        limit: Annotated[int, Field(ge=1, le=100)] = 20,
+    ) -> ToolResponse[CompanyDisclosures]:
+        """List documents a company delivered to CVM: material facts, notices to the market, meeting minutes.
+
+        Returns links to the documents, not their text. From 2010 on.
+        """
+        arguments = {"company": company, "start": start, "end": end, "text": text}
+        with trace_tool_call("list_disclosures", **arguments) as trace, open_database(database) as connection:
+            if start and end and start > end:
+                raise ToolError(f"start ({start}) must not be after end ({end})")
+            found = resolve_company(connection, company)
+            disclosures = cvm.list_disclosures(connection, found, start, end, text, limit)
+            trace["disclosures"] = len(disclosures)
+            years = sorted({d.file_year for d in disclosures}, reverse=True)
+            sources = _file_sources(connection, [("IPE", year) for year in years]) or _file_sources(
+                connection, [("CAD", None)]
+            )
+            return ToolResponse(
+                data=CompanyDisclosures(
+                    company=found.name,
+                    disclosures=[
+                        DisclosureData(
+                            reference_date=d.reference_date,
+                            received_at=d.received_at,
+                            category=d.category,
+                            type=d.type,
+                            species=d.species,
+                            subject=d.subject,
+                            version=d.version,
+                            url=d.url,
+                        )
+                        for d in disclosures
+                    ],
+                ),
+                provenance=sources,
+                warnings=staleness(min(source.retrieved_at for source in sources)),
+                as_of=disclosures[0].received_at if disclosures else None,
                 trace_id=trace["trace_id"],
             )
 

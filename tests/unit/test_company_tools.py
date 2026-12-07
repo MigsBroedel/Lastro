@@ -126,3 +126,21 @@ def test_period_only_filed_as_a_comparative_suggests_the_latest_view(database: P
     arguments = {"company": "PETR4", "statement": "income_statement", "start": "2023-01-01", "end": "2023-12-31"}
     assert answer(call(database, "get_financial_statement", **arguments))["data"]["accounts"]
     assert "view='latest'" in error(call(database, "get_financial_statement", view="as_reported", **arguments))
+
+
+def test_disclosures_are_listed_newest_first_with_links(database: Path) -> None:
+    content = answer(call(database, "list_disclosures", company="PETR4", limit=100))
+    disclosures = content["data"]["disclosures"]
+    assert len(disclosures) == 100
+    dates = [d["received_at"] for d in disclosures]
+    assert dates == sorted(dates, reverse=True)
+    assert all(d["url"].startswith("https://www.rad.cvm.gov.br/") for d in disclosures)
+    assert [s["dataset"] for s in content["provenance"]] == ["Index of disclosures (IPE) 2024"]
+
+
+def test_disclosures_can_be_filtered_by_words_and_dates(database: Path) -> None:
+    arguments = {"company": "PETR4", "text": "fato relevante", "limit": 100}
+    facts = answer(call(database, "list_disclosures", **arguments))["data"]["disclosures"]
+    assert facts and {d["category"] for d in facts} == {"Fato Relevante"}
+    november = answer(call(database, "list_disclosures", start="2024-11-01", end="2024-11-30", **arguments))
+    assert [d["received_at"][:7] for d in november["data"]["disclosures"]] == ["2024-11"] * 6

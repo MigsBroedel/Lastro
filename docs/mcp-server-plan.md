@@ -262,7 +262,7 @@ Names and parameters are indicative; schemas come in `docs/schemas.md`.
 **Disclosures / RAG (later)**
 | Tool | Purpose |
 |---|---|
-| `list_disclosures(company, category, start, end)` | IPE index: material facts, notices |
+| `list_disclosures(company, start, end, text)` ✅ | IPE index (2010+): material facts, notices, minutes; links to the documents |
 | `search_disclosures(query, company, start, end)` | Semantic + keyword search over disclosure text |
 
 **Power-user (later, see D5)**
