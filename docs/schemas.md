@@ -210,7 +210,11 @@ The code is the contract: `src/lastro/mcp_server/company_tools.py`.
 | `list_disclosures` | IPE index, latest version of each document; links, not text |
 | `get_company_profile` | Reference form (FRE): capital, ownership tree, auditors, pay per body, related parties |
 
-`get_company_profile` uses the most recently delivered form of the year asked (or of any year). Pay for the
+`get_company_profile` uses the most recently delivered form of the year asked (or of any year). `sections`
+picks the parts returned (the others are `null`) and `ownership_depth` (default 2) cuts the ownership tree, each
+kept row saying how many rows below it were left out. Before them, 44 of the 659 companies with a 2026 form
+gave answers over 40,000 characters, too big for a client such as Claude Code; with the defaults, 8 do, all
+companies with many direct shareholders. Pay for the
 fiscal year that contains the form's reference date is the year's budget (Resolução CVM 80, Anexo C, item 8.2:
 "prevista para o exercício social corrente") and is marked `forecast`; the delivery date cannot be used, because
 many forms are resubmitted after that year has ended. Checked on the 2010, 2016, 2022 and 2025 files: no form

@@ -4,7 +4,7 @@ import datetime as dt
 from decimal import Decimal
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, PlainSerializer
+from pydantic import BaseModel, Field, PlainSerializer
 
 from lastro.domain.indicators import FigureName, IndicatorName
 
@@ -157,16 +157,21 @@ class CapitalData(BaseModel):
 class ShareholderData(BaseModel):
     name: str | None  # None: individuals CVM does not require to be named, summed into one row
     person_type: Literal["individual", "entity"] | None  # None: a label such as "Outros" or "Ações Tesouraria"
-    common_pct: JsonDecimal  # percent (0 to 100) of the shares of the company or owner above
-    preferred_pct: JsonDecimal
-    total_pct: JsonDecimal
-    common_shares: int
+    common_pct: Annotated[
+        JsonDecimal, Field(description="Percent (0 to 100) of the common shares of the owner directly above")
+    ]
+    preferred_pct: Annotated[JsonDecimal, Field(description="Percent of the preferred shares of the owner above")]
+    total_pct: Annotated[JsonDecimal, Field(description="Percent of all shares of the owner above")]
+    common_shares: Annotated[int, Field(description="Shares of the owner directly above, not of the company")]
     preferred_shares: int
     total_shares: int
     is_controller: bool | None  # None: not stated in the form
     in_shareholder_agreement: bool | None
-    individuals_aggregated: int | None  # how many individuals this row sums
+    individuals_aggregated: Annotated[int | None, Field(description="How many unnamed individuals this row sums")]
     owners: list["ShareholderData"]  # who owns this shareholder, down to the individuals who control it
+    owners_not_shown: Annotated[
+        int, Field(description="Rows below this one left out by ownership_depth. Raise it to see them")
+    ] = 0
 
 
 class AuditorData(BaseModel):
@@ -210,13 +215,18 @@ class RelatedPartyData(BaseModel):
     interest_rate_as_reported: str | None
 
 
+ProfileSection = Literal["capital", "ownership", "auditors", "remuneration", "related_parties"]
+
+
 class CompanyProfile(BaseModel):
+    """Sections not asked for are None; an empty list means the form has none."""
+
     company_id: str
     company: str
     form: ReferenceFormData
-    capital: list[CapitalData]
-    shareholders: list[ShareholderData]
-    auditors: list[AuditorData]
-    remuneration: list[RemunerationData]
-    related_party_transactions: list[RelatedPartyData]  # biggest first
-    related_party_transactions_total: int
+    capital: list[CapitalData] | None
+    shareholders: list[ShareholderData] | None
+    auditors: list[AuditorData] | None
+    remuneration: list[RemunerationData] | None
+    related_party_transactions: list[RelatedPartyData] | None  # biggest first
+    related_party_transactions_total: int | None

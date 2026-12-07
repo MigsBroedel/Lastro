@@ -72,13 +72,14 @@ def test_current_year_pay_is_a_forecast(database: Path) -> None:
 
 
 def test_related_party_transactions_are_the_biggest_first(database: Path) -> None:
-    content = profile(database, "PETR4", max_transactions=5)
+    content = profile(database, "PETR4", sections=["related_parties"], max_transactions=5)
     data = content["data"]
     amounts = [t["amount"] for t in data["related_party_transactions"]]
     assert len(amounts) == 5
     assert amounts == sorted(amounts, reverse=True)
     assert data["related_party_transactions_total"] == 60
-    assert [w["code"] for w in content["warnings"] if w["code"] != "stale_data"] == ["truncated"]
+    [truncated] = [w["message"] for w in content["warnings"] if w["code"] != "stale_data"]
+    assert truncated.startswith("Showing the 5 biggest of 60 related-party transactions")
 
 
 def test_personal_data_never_reaches_the_answer(database: Path) -> None:
@@ -117,3 +118,36 @@ def test_small_labels_are_kept(database: Path) -> None:
     shareholders = profile(database, "BMG")["data"]["shareholders"]
     treasury = next(s for s in shareholders if s["name"] == "Ações Tesouraria")
     assert (treasury["person_type"], treasury["total_pct"]) == (None, 0.02)
+
+
+def test_only_the_sections_asked_for_are_returned(database: Path) -> None:
+    data = profile(database, "PETR4", sections=["remuneration"])["data"]
+    assert data["remuneration"]
+    assert [key for key, value in data.items() if value is None] == [
+        "capital",
+        "shareholders",
+        "auditors",
+        "related_party_transactions",
+        "related_party_transactions_total",
+    ]
+
+
+def test_ownership_stops_at_the_depth_asked_and_says_what_it_left_out(database: Path) -> None:
+    # BMG > JERA2026 > BMG Participações > the family: four levels.
+    full = profile(database, "BMG", sections=["ownership"], ownership_depth=20)
+    shallow = profile(database, "BMG", sections=["ownership"], ownership_depth=1)
+    assert all(not s["owners"] for s in shallow["data"]["shareholders"])
+    hidden = sum(s["owners_not_shown"] for s in shallow["data"]["shareholders"])
+    assert hidden == len(walk(full["data"]["shareholders"])) - len(shallow["data"]["shareholders"])
+    assert [w["message"] for w in shallow["warnings"] if w["code"] == "truncated"] == [
+        f"{hidden} ownership rows below level 1 left out. Raise ownership_depth."
+    ]
+    assert not [w for w in full["warnings"] if w["code"] == "truncated"]
+
+
+def test_default_depth_shows_who_owns_the_shareholders(database: Path) -> None:
+    shareholders = profile(database, "BMG", sections=["ownership"])["data"]["shareholders"]
+    jera = next(s for s in shareholders if (s["name"] or "").startswith("JERA2026"))
+    holding = next(o for o in jera["owners"] if o["name"] == "BMG Participações S.A.")
+    assert holding["owners"] == []
+    assert holding["owners_not_shown"] > 0

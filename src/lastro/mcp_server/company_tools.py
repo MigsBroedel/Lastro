@@ -2,7 +2,7 @@
 
 from datetime import date
 from pathlib import Path
-from typing import Annotated, Literal
+from typing import Annotated, Literal, get_args
 
 import duckdb
 from mcp.server.mcpserver import MCPServer
@@ -31,6 +31,7 @@ from lastro.mcp_server.contracts import (
     DisclosureData,
     FilingData,
     FinancialStatementData,
+    ProfileSection,
     ReferenceFormData,
     RelatedPartyData,
     RemunerationData,
@@ -197,17 +198,26 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
         year: Annotated[
             int | None, Field(ge=2010, description="Year of the reference form. Default: the latest delivered")
         ] = None,
+        sections: Annotated[
+            list[ProfileSection] | None,
+            Field(description="Parts to return. Default: all. Ask only for what is needed: ownership can be large"),
+        ] = None,
+        ownership_depth: Annotated[
+            int, Field(ge=1, le=20, description="Ownership levels: 1 is the company's own shareholders, 2 adds theirs")
+        ] = 2,
         max_transactions: Annotated[int, Field(ge=1, le=100, description="Related-party transactions to list")] = 20,
     ) -> ToolResponse[CompanyProfile]:
         """Get a company's reference form (Formulário de Referência): share capital, ownership, auditors,
         management pay per body, and related-party transactions. From 2010 on.
 
         Ownership is a tree: each shareholder lists its own owners, down to the individuals who control it.
+        Percentages and share counts below the first level are of the owner directly above, not of the company.
         Individuals are named only when CVM requires it (controllers, holders of 5% or more of a class); the
         others under the same owner are summed into one unnamed row.
         Pay marked "forecast" is the current year's budget, not what was paid.
         """
-        arguments = {"company": company, "year": year}
+        wanted = set(sections or get_args(ProfileSection))
+        arguments = {"company": company, "year": year, "sections": sorted(wanted), "ownership_depth": ownership_depth}
         with trace_tool_call("get_company_profile", **arguments) as trace, open_database(database) as connection:
             found = resolve_company(connection, company)
             form = cvm.reference_form(connection, found, year)
@@ -218,83 +228,49 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
                 listed = ", ".join(str(y) for y in years[:15])
                 raise ToolError(f"{found.name} has no reference form for {year}. Years available: {listed}")
             trace["form"] = f"{form.document_id} v{form.version}"
-            transactions, total = cvm.form_related_parties(connection, form, max_transactions)
+            warnings = _version_warnings(form)
+            profile = CompanyProfile(
+                company_id=found.company_id,
+                company=found.name,
+                form=ReferenceFormData(
+                    reference_date=form.reference_date, version=form.version, received_at=form.received_at, url=form.url
+                ),
+                capital=None,
+                shareholders=None,
+                auditors=None,
+                remuneration=None,
+                related_party_transactions=None,
+                related_party_transactions_total=None,
+            )
+            if "capital" in wanted:
+                profile.capital = _capital(cvm.form_capital(connection, form))
+            if "ownership" in wanted:
+                tree = _ownership_tree(cvm.form_shareholders(connection, form))
+                profile.shareholders, hidden = _cut_ownership(tree, ownership_depth)
+                if hidden:
+                    message = f"{hidden} ownership rows below level {ownership_depth} left out. Raise ownership_depth."
+                    warnings.append(ToolWarning(code="truncated", message=message))
+            if "auditors" in wanted:
+                profile.auditors = _auditors(cvm.form_auditors(connection, form))
+            if "remuneration" in wanted:
+                profile.remuneration = _remuneration(cvm.form_remuneration(connection, form))
+            if "related_parties" in wanted:
+                transactions, total = cvm.form_related_parties(connection, form, max_transactions)
+                profile.related_party_transactions = _related_parties(transactions)
+                profile.related_party_transactions_total = total
+                if len(transactions) < total:
+                    message = (
+                        f"Showing the {len(transactions)} biggest of {total} related-party transactions. "
+                        "Raise max_transactions."
+                    )
+                    warnings.append(ToolWarning(code="truncated", message=message))
             source = _file_sources(connection, [("FRE", form.file_year)])[0].model_copy(
                 update={"filing_url": form.url, "filing_version": form.version}
             )
             return ToolResponse(
-                data=CompanyProfile(
-                    company_id=found.company_id,
-                    company=found.name,
-                    form=ReferenceFormData(
-                        reference_date=form.reference_date,
-                        version=form.version,
-                        received_at=form.received_at,
-                        url=form.url,
-                    ),
-                    capital=[
-                        CapitalData(
-                            type=c.capital_type,
-                            approved_at=c.approved_at,
-                            amount=c.amount,
-                            common_shares=c.common_shares,
-                            preferred_shares=c.preferred_shares,
-                            total_shares=c.total_shares,
-                        )
-                        for c in cvm.form_capital(connection, form)
-                    ],
-                    shareholders=_ownership_tree(cvm.form_shareholders(connection, form)),
-                    auditors=[
-                        AuditorData(
-                            name=a.name,
-                            cnpj=a.cnpj,
-                            cvm_code=a.cvm_code,
-                            hired_at=a.hired_at,
-                            ended_at=a.ended_at,
-                            services=a.services,
-                            fees_as_reported=a.fees_as_reported,
-                        )
-                        for a in cvm.form_auditors(connection, form)
-                    ],
-                    remuneration=[
-                        RemunerationData(
-                            period_start=r.period_start,
-                            period_end=r.period_end,
-                            status="forecast" if r.is_forecast else "actual",
-                            body=r.body,
-                            members=r.members,
-                            paid_members=r.paid_members,
-                            salary=r.salary,
-                            benefits=r.benefits,
-                            committees=r.committees,
-                            other_fixed=r.other_fixed,
-                            bonus=r.bonus,
-                            profit_sharing=r.profit_sharing,
-                            meetings=r.meetings,
-                            commissions=r.commissions,
-                            other_variable=r.other_variable,
-                            post_employment=r.post_employment,
-                            termination=r.termination,
-                            share_based=r.share_based,
-                            total=r.total,
-                        )
-                        for r in cvm.form_remuneration(connection, form)
-                    ],
-                    related_party_transactions=[
-                        RelatedPartyData(
-                            counterparty=t.counterparty,
-                            transaction_date=t.transaction_date,
-                            subject=t.subject,
-                            amount=t.amount,
-                            balance_as_reported=t.balance_as_reported,
-                            interest_rate_as_reported=t.interest_rate_as_reported,
-                        )
-                        for t in transactions
-                    ],
-                    related_party_transactions_total=total,
-                ),
+                data=profile,
                 provenance=[source],
-                warnings=_form_warnings(form, len(transactions), total) + staleness(source.retrieved_at),
+                warnings=warnings + staleness(source.retrieved_at),
                 as_of=form.reference_date,
                 trace_id=trace["trace_id"],
             )
@@ -467,18 +443,102 @@ def _ownership_tree(rows: list[Shareholder]) -> list[ShareholderData]:
     return build(None, frozenset())
 
 
-def _form_warnings(form: cvm.ReferenceForm, shown: int, total: int) -> list[ToolWarning]:
-    warnings = []
-    if form.newest_version > form.version:
-        message = (
-            f"CVM's index lists version {form.newest_version} of this form, but its data files still hold version "
-            f"{form.version}, which is what is shown."
+def _cut_ownership(nodes: list[ShareholderData], depth: int) -> tuple[list[ShareholderData], int]:
+    """Keep `depth` levels. Each kept row says how many rows below it were left out."""
+    kept, hidden = [], 0
+    for node in nodes:
+        if depth == 1:
+            below = _count(node.owners)
+            kept.append(node.model_copy(update={"owners": [], "owners_not_shown": below}))
+        else:
+            owners, below = _cut_ownership(node.owners, depth - 1)
+            kept.append(node.model_copy(update={"owners": owners, "owners_not_shown": below}))
+        hidden += below
+    return kept, hidden
+
+
+def _count(nodes: list[ShareholderData]) -> int:
+    return sum(1 + _count(node.owners) for node in nodes)
+
+
+def _version_warnings(form: cvm.ReferenceForm) -> list[ToolWarning]:
+    if form.newest_version <= form.version:
+        return []
+    message = (
+        f"CVM's index lists version {form.newest_version} of this form, but its data files still hold version "
+        f"{form.version}, which is what is shown."
+    )
+    return [ToolWarning(code="partial_data", message=message)]
+
+
+def _capital(rows: list[cvm.Capital]) -> list[CapitalData]:
+    return [
+        CapitalData(
+            type=c.capital_type,
+            approved_at=c.approved_at,
+            amount=c.amount,
+            common_shares=c.common_shares,
+            preferred_shares=c.preferred_shares,
+            total_shares=c.total_shares,
         )
-        warnings.append(ToolWarning(code="partial_data", message=message))
-    if shown < total:
-        message = f"Showing the {shown} biggest of {total} related-party transactions. Raise max_transactions."
-        warnings.append(ToolWarning(code="truncated", message=message))
-    return warnings
+        for c in rows
+    ]
+
+
+def _auditors(rows: list[cvm.Auditor]) -> list[AuditorData]:
+    return [
+        AuditorData(
+            name=a.name,
+            cnpj=a.cnpj,
+            cvm_code=a.cvm_code,
+            hired_at=a.hired_at,
+            ended_at=a.ended_at,
+            services=a.services,
+            fees_as_reported=a.fees_as_reported,
+        )
+        for a in rows
+    ]
+
+
+def _remuneration(rows: list[cvm.Remuneration]) -> list[RemunerationData]:
+    return [
+        RemunerationData(
+            period_start=r.period_start,
+            period_end=r.period_end,
+            status="forecast" if r.is_forecast else "actual",
+            body=r.body,
+            members=r.members,
+            paid_members=r.paid_members,
+            salary=r.salary,
+            benefits=r.benefits,
+            committees=r.committees,
+            other_fixed=r.other_fixed,
+            bonus=r.bonus,
+            profit_sharing=r.profit_sharing,
+            meetings=r.meetings,
+            commissions=r.commissions,
+            other_variable=r.other_variable,
+            post_employment=r.post_employment,
+            termination=r.termination,
+            share_based=r.share_based,
+            total=r.total,
+        )
+        for r in rows
+    ]
+
+
+def _related_parties(rows: list[cvm.RelatedPartyTransaction]) -> list[RelatedPartyData]:
+    return [
+        RelatedPartyData(
+            counterparty=t.counterparty,
+            transaction_date=t.transaction_date,
+            subject=t.subject,
+            amount=t.amount,
+            balance_as_reported=t.balance_as_reported,
+            interest_rate_as_reported=t.interest_rate_as_reported,
+        )
+        for t in rows
+    ]
 
 
 def _file_sources(connection: duckdb.DuckDBPyConnection, files: list[tuple[str, int | None]]) -> list[SourceRef]:
