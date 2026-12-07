@@ -48,6 +48,35 @@ CREATE TABLE disclosure (
     file_year SMALLINT
 );
 CREATE TABLE ticker (company_id VARCHAR, ticker VARCHAR, first_year SMALLINT, last_year SMALLINT, is_current BOOLEAN);
+CREATE TABLE reference_form (
+    cd_cvm VARCHAR, cnpj VARCHAR, company_name VARCHAR, reference_date DATE, version SMALLINT, received_at DATE,
+    document_id VARCHAR, url VARCHAR, file_year SMALLINT, has_details BOOLEAN DEFAULT false
+);
+CREATE TABLE fre_capital (
+    document_id VARCHAR, version SMALLINT, capital_type VARCHAR, approved_at DATE, amount DECIMAL(20, 2),
+    common_shares BIGINT, preferred_shares BIGINT, total_shares BIGINT
+);
+CREATE TABLE fre_shareholder (
+    document_id VARCHAR, version SMALLINT, shareholder_id VARCHAR, parent_id VARCHAR, name VARCHAR,
+    person_type VARCHAR, common_shares BIGINT, common_pct DECIMAL(9, 6), preferred_shares BIGINT,
+    preferred_pct DECIMAL(9, 6), total_shares BIGINT, total_pct DECIMAL(9, 6), is_controller BOOLEAN,
+    in_shareholder_agreement BOOLEAN, individuals_aggregated INTEGER
+);
+CREATE TABLE fre_auditor (
+    document_id VARCHAR, version SMALLINT, name VARCHAR, cnpj VARCHAR, cvm_code VARCHAR, hired_at DATE,
+    ended_at DATE, services VARCHAR, fees_as_reported VARCHAR
+);
+CREATE TABLE fre_remuneration (
+    document_id VARCHAR, version SMALLINT, period_start DATE, period_end DATE, is_forecast BOOLEAN, body VARCHAR,
+    members DECIMAL(10, 2), paid_members DECIMAL(10, 2), salary DECIMAL(20, 2), benefits DECIMAL(20, 2),
+    committees DECIMAL(20, 2), other_fixed DECIMAL(20, 2), bonus DECIMAL(20, 2), profit_sharing DECIMAL(20, 2),
+    meetings DECIMAL(20, 2), commissions DECIMAL(20, 2), other_variable DECIMAL(20, 2),
+    post_employment DECIMAL(20, 2), termination DECIMAL(20, 2), share_based DECIMAL(20, 2), total DECIMAL(20, 2)
+);
+CREATE TABLE fre_related_party (
+    document_id VARCHAR, version SMALLINT, counterparty VARCHAR, transaction_date DATE, subject VARCHAR,
+    amount DECIMAL(20, 2), balance_as_reported VARCHAR, interest_rate_as_reported VARCHAR
+);
 """
 
 # One row per account and period, with every distinct value published for it.
@@ -125,6 +154,107 @@ INSERT INTO filing
 SELECT ?, CD_CVM, regexp_replace(CNPJ_CIA, '[^0-9A-Z]', '', 'g'), DENOM_CIA,
        DT_REFER::DATE, VERSAO::SMALLINT, DT_RECEB::DATE, LINK_DOC
 FROM {_READ_CSV}
+"""
+
+# Reference form (FRE): one ZIP per year with 36 CSVs. Each detail CSV holds only the latest version of each
+# company's form; the index lists every version. Only the columns selected below are read: CPFs, birth dates,
+# nationality, state, legal representatives, managers' names and free-text descriptions of related parties never
+# reach the database (LGPD, data minimization). See docs/sources.md.
+_FRE_FILES = {
+    "index": re.compile(r"^fre_cia_aberta_\d{4}\.csv$"),
+    "capital": re.compile(r"^fre_cia_aberta_capital_social_\d{4}\.csv$"),
+    "shareholders": re.compile(r"^fre_cia_aberta_posicao_acionaria_\d{4}\.csv$"),
+    "auditors": re.compile(r"^fre_cia_aberta_auditor_\d{4}\.csv$"),
+    "remuneration": re.compile(r"^fre_cia_aberta_remuneracao_total_orgao_\d{4}\.csv$"),
+    "related_parties": re.compile(r"^fre_cia_aberta_transacao_parte_relacionada_\d{4}\.csv$"),
+}
+_FRE_INSERTS = {
+    "index": f"""
+INSERT INTO reference_form (cd_cvm, cnpj, company_name, reference_date, version, received_at, document_id, url,
+                            file_year)
+SELECT lpad(CD_CVM, 6, '0'), regexp_replace(CNPJ_CIA, '[^0-9A-Z]', '', 'g'), DENOM_CIA, DT_REFER::DATE,
+       VERSAO::SMALLINT, DT_RECEB::DATE, ID_DOC, LINK_DOC, ?
+FROM {_READ_CSV}
+""",
+    "capital": f"""
+INSERT INTO fre_capital
+SELECT ID_Documento, Versao::SMALLINT, Tipo_Capital, nullif(Data_Autorizacao_Aprovacao, '')::DATE,
+       nullif(Valor_Capital, '')::DECIMAL(20, 2), nullif(Quantidade_Acoes_Ordinarias, '')::BIGINT,
+       nullif(Quantidade_Acoes_Preferenciais, '')::BIGINT, nullif(Quantidade_Total_Acoes, '')::BIGINT
+FROM {_READ_CSV}
+""",
+    # Individuals are named only when CVM requires it (Resolução CVM 80, Anexo C, items 6.1 and 6.2): controllers,
+    # down to the individuals who control them, and holders of 5% or more of a class. The other individuals
+    # under the same owner become one row with their summed holdings.
+    "shareholders": f"""
+INSERT INTO fre_shareholder
+WITH holder AS (
+    SELECT ID_Documento AS document_id, Versao::SMALLINT AS version, ID_Acionista AS shareholder_id,
+           nullif(ID_Acionista_Relacionado, '') AS parent_id, Acionista AS name,
+           nullif(Tipo_Pessoa_Acionista, '') AS person_type,
+           Quantidade_Acao_Ordinaria_Circulacao::BIGINT AS common_shares,
+           Percentual_Acao_Ordinaria_Circulacao::DECIMAL(9, 6) AS common_pct,
+           Quantidade_Acao_Preferencial_Circulacao::BIGINT AS preferred_shares,
+           Percentual_Acao_Preferencial_Circulacao::DECIMAL(9, 6) AS preferred_pct,
+           Quantidade_Total_Acoes_Circulacao::BIGINT AS total_shares,
+           Percentual_Total_Acoes_Circulacao::DECIMAL(9, 6) AS total_pct,
+           Acionista_Controlador = 'S' AS is_controller,
+           Participante_Acordo_Acionistas = 'S' AS in_shareholder_agreement
+    FROM {_READ_CSV}
+),
+-- Empty fields read as NULL: written so that every row lands on exactly one side. An individual whose
+-- controller flag is missing is not taken as a controller.
+classified AS (
+    SELECT *, person_type IS NOT DISTINCT FROM 'PF' AND is_controller IS DISTINCT FROM true
+              AND coalesce(greatest(common_pct, preferred_pct, total_pct), 0) < 5 AS undisclosed
+    FROM holder
+)
+SELECT document_id, version, shareholder_id, parent_id, name, person_type, common_shares, common_pct,
+       preferred_shares, preferred_pct, total_shares, total_pct, is_controller, in_shareholder_agreement, NULL
+FROM classified WHERE NOT undisclosed
+UNION ALL
+SELECT document_id, version, NULL, parent_id, NULL, 'PF', sum(common_shares), sum(common_pct),
+       sum(preferred_shares), sum(preferred_pct), sum(total_shares), sum(total_pct), false, NULL, count(*)
+FROM classified WHERE undisclosed
+GROUP BY document_id, version, parent_id
+""",
+    "auditors": f"""
+INSERT INTO fre_auditor
+SELECT ID_Documento, Versao::SMALLINT, Auditor, nullif(CNPJ_Auditor, ''), nullif(Codigo_CVM_Auditor, ''),
+       nullif(Data_Inicio_Contratacao, '')::DATE, nullif(Data_Fim_Contratacao, '')::DATE,
+       nullif(Servico_Contratado, ''), nullif(Remuneracao_Auditor, '')
+FROM {_READ_CSV}
+""",
+    # The form shows the last three fiscal years as recognized in the results, and the current one as planned
+    # (Resolução CVM 80, Anexo C, item 8.2). The current one is the year that contains the reference date.
+    "remuneration": f"""
+INSERT INTO fre_remuneration
+SELECT ID_Documento, Versao::SMALLINT, Data_Inicio_Exercicio_Social::DATE, Data_Fim_Exercicio_Social::DATE,
+       Data_Referencia::DATE BETWEEN Data_Inicio_Exercicio_Social::DATE AND Data_Fim_Exercicio_Social::DATE,
+       Orgao_Administracao, Numero_Membros::DECIMAL(10, 2), Numero_Membros_Remunerados::DECIMAL(10, 2),
+       Salario::DECIMAL(20, 2), Beneficios_Diretos_Indiretos::DECIMAL(20, 2), Participacoes_Comites::DECIMAL(20, 2),
+       Outros_Valores_Fixos::DECIMAL(20, 2), Bonus::DECIMAL(20, 2), Participacao_Resultados::DECIMAL(20, 2),
+       Participacao_Reunioes::DECIMAL(20, 2), Comissoes::DECIMAL(20, 2), Outros_Valores_Variaveis::DECIMAL(20, 2),
+       Pos_emprego::DECIMAL(20, 2), Cessacao_Cargo::DECIMAL(20, 2), Baseada_Acoes::DECIMAL(20, 2),
+       Total_Remuneracao_Orgao::DECIMAL(20, 2)
+FROM {_READ_CSV}
+""",
+    # Balance and interest rate are free text ("1.234,56", "N/A", "CDI + 1%"), so they are kept as written.
+    "related_parties": f"""
+INSERT INTO fre_related_party
+SELECT ID_Documento, Versao::SMALLINT, Parte_Relacionada, nullif(Data_Transacao, '')::DATE,
+       nullif(Objeto_Contrato, ''), nullif(Montante_Envolvido, '')::DECIMAL(20, 2), nullif(Saldo_Existente, ''),
+       nullif(Taxa_Juros, '')
+FROM {_READ_CSV}
+""",
+}
+_MARK_FRE_DETAILS = """
+UPDATE reference_form SET has_details = true
+WHERE (document_id, version) IN (
+    SELECT document_id, version FROM fre_capital UNION SELECT document_id, version FROM fre_shareholder
+    UNION SELECT document_id, version FROM fre_auditor UNION SELECT document_id, version FROM fre_remuneration
+    UNION SELECT document_id, version FROM fre_related_party
+)
 """
 
 # A company can have had several CVM registrations. The current one gives its name and status.
@@ -230,6 +360,8 @@ def _load(connection: duckdb.DuckDBPyConnection, files: Iterable[SourceFile], wo
             index = _extract(file.path, re.compile(r"^ipe_cia_aberta_\d{4}\.csv$"), workspace)
             connection.execute(_INSERT_DISCLOSURES, [file.year, index[0]])
             Path(index[0]).unlink()
+        elif file.dataset == "FRE":
+            _load_reference_forms(connection, file, workspace)
         elif file.dataset == "FCA":
             securities += _extract(file.path, re.compile("_valor_mobiliario_"), workspace)
         else:
@@ -249,6 +381,17 @@ def _load(connection: duckdb.DuckDBPyConnection, files: Iterable[SourceFile], wo
         (count,) = connection.execute(f"SELECT count(*) FROM {table}").fetchone() or (0,)
         logger.info("%s: %d rows", table, count)
     connection.execute(_INSERT_TICKERS, [securities])
+    connection.execute(_MARK_FRE_DETAILS)
+
+
+def _load_reference_forms(connection: duckdb.DuckDBPyConnection, file: SourceFile, workspace: Path) -> None:
+    for table, pattern in _FRE_FILES.items():
+        extracted = _extract(file.path, pattern, workspace)
+        if not extracted:  # a year can lack a table: nothing to load
+            continue
+        parameters = [file.year, extracted[0]] if table == "index" else [extracted[0]]
+        connection.execute(_FRE_INSERTS[table], parameters)
+        Path(extracted[0]).unlink()
 
 
 def _extract(archive: Path, pattern: re.Pattern[str], workspace: Path) -> list[str]:

@@ -230,7 +230,7 @@ Names and parameters are indicative; schemas come in `docs/schemas.md`.
 |---|---|---|
 | `search_companies(query, limit)` | Fuzzy search by name, ticker, CNPJ | CVM cadastro + FCA |
 | `resolve_company(identifier)` | Canonical identity: CNPJ, CD_CVM, tickers, name, status | CVM, (B3) |
-| `get_company_profile(company)` | Sector, registration status, auditor, listing segment, CNAE | CVM, RFB |
+| `get_company_profile(company, year)` ✅ | Reference form (FRE, 2010+): share capital, ownership tree, auditors, management pay per body, related-party transactions. Registry data (CNAE, listing segment) still to come | CVM (RFB later) |
 | `get_cnpj_registry(cnpj)` | Receita registry data for any CNPJ (not only listed companies) | RFB |
 
 **Financial statements (CVM)**

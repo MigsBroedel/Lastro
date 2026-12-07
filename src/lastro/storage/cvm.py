@@ -82,7 +82,7 @@ class ScaleConflict:
 
 @dataclass(frozen=True, slots=True)
 class SourceFile:
-    dataset: str  # CAD, FCA, DFP, ITR
+    dataset: str  # CAD, FCA, DFP, ITR, IPE, FRE
     year: int | None  # None: the registry, which is a single file
     url: str
     updated_at: datetime
@@ -260,3 +260,151 @@ def list_disclosures(
         ORDER BY received_at DESC, protocol DESC LIMIT $limit"""
     parameters = {"codes": company.cvm_codes, "start": start, "end": end, "text": text, "limit": limit}
     return [Disclosure(*row) for row in connection.execute(query, parameters).fetchall()]
+
+
+@dataclass(frozen=True, slots=True)
+class ReferenceForm:
+    document_id: str
+    reference_date: date
+    version: int  # the version whose data CVM's files hold
+    newest_version: int  # the newest version in CVM's index; above `version` while the files catch up
+    received_at: date
+    url: str
+    file_year: int
+
+
+@dataclass(frozen=True, slots=True)
+class Capital:
+    capital_type: str  # e.g. "Capital Integralizado", "Capital Autorizado"
+    approved_at: date | None
+    amount: Decimal | None  # BRL
+    common_shares: int | None
+    preferred_shares: int | None
+    total_shares: int | None
+
+
+@dataclass(frozen=True, slots=True)
+class Shareholder:
+    shareholder_id: str | None  # None: individuals summed into one row
+    parent_id: str | None  # the shareholder this one owns part of; None: owns the company itself
+    name: str | None  # None: individuals CVM does not require to be named, summed
+    person_type: str | None  # PF: individual, PJ: entity, None: a label such as "Outros"
+    common_shares: int
+    common_pct: Decimal
+    preferred_shares: int
+    preferred_pct: Decimal
+    total_shares: int
+    total_pct: Decimal
+    is_controller: bool | None
+    in_shareholder_agreement: bool | None
+    individuals_aggregated: int | None
+
+
+@dataclass(frozen=True, slots=True)
+class Auditor:
+    name: str
+    cnpj: str | None
+    cvm_code: str | None
+    hired_at: date | None
+    ended_at: date | None
+    services: str | None
+    fees_as_reported: str | None  # free text
+
+
+@dataclass(frozen=True, slots=True)
+class Remuneration:
+    period_start: date
+    period_end: date
+    is_forecast: bool  # the current fiscal year, as planned when the form was filed
+    body: str | None  # Conselho de Administração, Diretoria Estatutária, Conselho Fiscal
+    members: Decimal  # yearly average, so it can be fractional
+    paid_members: Decimal | None
+    salary: Decimal
+    benefits: Decimal
+    committees: Decimal
+    other_fixed: Decimal
+    bonus: Decimal
+    profit_sharing: Decimal
+    meetings: Decimal
+    commissions: Decimal
+    other_variable: Decimal
+    post_employment: Decimal
+    termination: Decimal
+    share_based: Decimal
+    total: Decimal
+
+
+@dataclass(frozen=True, slots=True)
+class RelatedPartyTransaction:
+    counterparty: str
+    transaction_date: date | None
+    subject: str | None
+    amount: Decimal | None  # BRL
+    balance_as_reported: str | None  # free text
+    interest_rate_as_reported: str | None  # free text
+
+
+def reference_form(connection: duckdb.DuckDBPyConnection, company: Company, year: int | None) -> ReferenceForm | None:
+    """The company's most recently delivered reference form with data, from the yearly file `year` or any."""
+    query = """
+        SELECT document_id, reference_date, version,
+               (SELECT max(version) FROM reference_form AS every WHERE every.document_id = form.document_id),
+               received_at, url, file_year
+        FROM reference_form AS form
+        WHERE has_details AND cd_cvm IN (SELECT unnest($codes)) AND ($year IS NULL OR file_year = $year)
+        ORDER BY received_at DESC, reference_date DESC, version DESC LIMIT 1"""
+    row = connection.execute(query, {"codes": company.cvm_codes, "year": year}).fetchone()
+    return ReferenceForm(*row) if row else None
+
+
+def reference_form_years(connection: duckdb.DuckDBPyConnection, company: Company) -> list[int]:
+    query = """
+        SELECT DISTINCT file_year FROM reference_form
+        WHERE has_details AND cd_cvm IN (SELECT unnest(?)) ORDER BY 1 DESC"""
+    return [year for (year,) in connection.execute(query, [company.cvm_codes]).fetchall()]
+
+
+def form_capital(connection: duckdb.DuckDBPyConnection, form: ReferenceForm) -> list[Capital]:
+    query = """
+        SELECT capital_type, approved_at, amount, common_shares, preferred_shares, total_shares
+        FROM fre_capital WHERE document_id = ? AND version = ? ORDER BY capital_type, approved_at"""
+    return [Capital(*row) for row in connection.execute(query, [form.document_id, form.version]).fetchall()]
+
+
+def form_shareholders(connection: duckdb.DuckDBPyConnection, form: ReferenceForm) -> list[Shareholder]:
+    """Every row of the ownership tree, biggest holdings first within each owner."""
+    query = """
+        SELECT shareholder_id, parent_id, name, person_type, common_shares, common_pct, preferred_shares,
+               preferred_pct, total_shares, total_pct, is_controller, in_shareholder_agreement, individuals_aggregated
+        FROM fre_shareholder WHERE document_id = ? AND version = ?
+        ORDER BY parent_id NULLS FIRST, total_pct DESC, name NULLS LAST, shareholder_id"""
+    return [Shareholder(*row) for row in connection.execute(query, [form.document_id, form.version]).fetchall()]
+
+
+def form_auditors(connection: duckdb.DuckDBPyConnection, form: ReferenceForm) -> list[Auditor]:
+    query = """
+        SELECT name, cnpj, cvm_code, hired_at, ended_at, services, fees_as_reported
+        FROM fre_auditor WHERE document_id = ? AND version = ? ORDER BY hired_at DESC NULLS LAST, name"""
+    return [Auditor(*row) for row in connection.execute(query, [form.document_id, form.version]).fetchall()]
+
+
+def form_remuneration(connection: duckdb.DuckDBPyConnection, form: ReferenceForm) -> list[Remuneration]:
+    query = """
+        SELECT period_start, period_end, is_forecast, body, members, paid_members, salary, benefits, committees,
+               other_fixed, bonus, profit_sharing, meetings, commissions, other_variable, post_employment,
+               termination, share_based, total
+        FROM fre_remuneration WHERE document_id = ? AND version = ? ORDER BY period_end DESC, body"""
+    return [Remuneration(*row) for row in connection.execute(query, [form.document_id, form.version]).fetchall()]
+
+
+def form_related_parties(
+    connection: duckdb.DuckDBPyConnection, form: ReferenceForm, limit: int
+) -> tuple[list[RelatedPartyTransaction], int]:
+    """The `limit` biggest transactions, and how many there are in all."""
+    query = """
+        SELECT counterparty, transaction_date, subject, amount, balance_as_reported, interest_rate_as_reported,
+               count(*) OVER ()
+        FROM fre_related_party WHERE document_id = ? AND version = ?
+        ORDER BY amount DESC NULLS LAST, transaction_date DESC NULLS LAST, counterparty LIMIT ?"""
+    rows = connection.execute(query, [form.document_id, form.version, limit]).fetchall()
+    return [RelatedPartyTransaction(*row[:-1]) for row in rows], rows[0][-1] if rows else 0

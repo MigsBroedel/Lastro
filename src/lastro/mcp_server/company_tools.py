@@ -22,19 +22,26 @@ from lastro.mcp_server.company_access import (
 )
 from lastro.mcp_server.contracts import (
     AccountData,
+    AuditorData,
+    CapitalData,
     CompanyData,
     CompanyDisclosures,
     CompanyFilings,
+    CompanyProfile,
     DisclosureData,
     FilingData,
     FinancialStatementData,
+    ReferenceFormData,
+    RelatedPartyData,
+    RemunerationData,
+    ShareholderData,
     SourceRef,
     ToolResponse,
     ToolWarning,
 )
 from lastro.mcp_server.tracing import trace_tool_call
 from lastro.storage import cvm
-from lastro.storage.cvm import Basis, Company, StatementLine
+from lastro.storage.cvm import Basis, Company, Shareholder, StatementLine
 
 StatementName = Literal["balance_sheet", "income_statement", "comprehensive_income", "cash_flow", "value_added"]
 # First digit of CVM account codes.
@@ -51,6 +58,12 @@ DATASET_NAMES = {
     "DFP": "Index of annual filings",
     "ITR": "Index of quarterly filings",
     "IPE": "Index of disclosures (IPE)",
+    "FRE": "Reference forms (FRE)",
+}
+PERSON_TYPES: dict[str | None, Literal["individual", "entity"] | None] = {
+    "PF": "individual",
+    "PJ": "entity",
+    None: None,
 }
 
 
@@ -175,6 +188,114 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
                 provenance=sources,
                 warnings=staleness(min(source.retrieved_at for source in sources)),
                 as_of=disclosures[0].received_at if disclosures else None,
+                trace_id=trace["trace_id"],
+            )
+
+    @server.tool(annotations=READ_ONLY)
+    def get_company_profile(
+        company: CompanyArgument,
+        year: Annotated[
+            int | None, Field(ge=2010, description="Year of the reference form. Default: the latest delivered")
+        ] = None,
+        max_transactions: Annotated[int, Field(ge=1, le=100, description="Related-party transactions to list")] = 20,
+    ) -> ToolResponse[CompanyProfile]:
+        """Get a company's reference form (Formulário de Referência): share capital, ownership, auditors,
+        management pay per body, and related-party transactions. From 2010 on.
+
+        Ownership is a tree: each shareholder lists its own owners, down to the individuals who control it.
+        Individuals are named only when CVM requires it (controllers, holders of 5% or more of a class); the
+        others under the same owner are summed into one unnamed row.
+        Pay marked "forecast" is the current year's budget, not what was paid.
+        """
+        arguments = {"company": company, "year": year}
+        with trace_tool_call("get_company_profile", **arguments) as trace, open_database(database) as connection:
+            found = resolve_company(connection, company)
+            form = cvm.reference_form(connection, found, year)
+            if form is None:
+                years = cvm.reference_form_years(connection, found)
+                if not years:
+                    raise ToolError(f"{found.name} has no reference form (FRE) in the local CVM data.")
+                listed = ", ".join(str(y) for y in years[:15])
+                raise ToolError(f"{found.name} has no reference form for {year}. Years available: {listed}")
+            trace["form"] = f"{form.document_id} v{form.version}"
+            transactions, total = cvm.form_related_parties(connection, form, max_transactions)
+            source = _file_sources(connection, [("FRE", form.file_year)])[0].model_copy(
+                update={"filing_url": form.url, "filing_version": form.version}
+            )
+            return ToolResponse(
+                data=CompanyProfile(
+                    company_id=found.company_id,
+                    company=found.name,
+                    form=ReferenceFormData(
+                        reference_date=form.reference_date,
+                        version=form.version,
+                        received_at=form.received_at,
+                        url=form.url,
+                    ),
+                    capital=[
+                        CapitalData(
+                            type=c.capital_type,
+                            approved_at=c.approved_at,
+                            amount=c.amount,
+                            common_shares=c.common_shares,
+                            preferred_shares=c.preferred_shares,
+                            total_shares=c.total_shares,
+                        )
+                        for c in cvm.form_capital(connection, form)
+                    ],
+                    shareholders=_ownership_tree(cvm.form_shareholders(connection, form)),
+                    auditors=[
+                        AuditorData(
+                            name=a.name,
+                            cnpj=a.cnpj,
+                            cvm_code=a.cvm_code,
+                            hired_at=a.hired_at,
+                            ended_at=a.ended_at,
+                            services=a.services,
+                            fees_as_reported=a.fees_as_reported,
+                        )
+                        for a in cvm.form_auditors(connection, form)
+                    ],
+                    remuneration=[
+                        RemunerationData(
+                            period_start=r.period_start,
+                            period_end=r.period_end,
+                            status="forecast" if r.is_forecast else "actual",
+                            body=r.body,
+                            members=r.members,
+                            paid_members=r.paid_members,
+                            salary=r.salary,
+                            benefits=r.benefits,
+                            committees=r.committees,
+                            other_fixed=r.other_fixed,
+                            bonus=r.bonus,
+                            profit_sharing=r.profit_sharing,
+                            meetings=r.meetings,
+                            commissions=r.commissions,
+                            other_variable=r.other_variable,
+                            post_employment=r.post_employment,
+                            termination=r.termination,
+                            share_based=r.share_based,
+                            total=r.total,
+                        )
+                        for r in cvm.form_remuneration(connection, form)
+                    ],
+                    related_party_transactions=[
+                        RelatedPartyData(
+                            counterparty=t.counterparty,
+                            transaction_date=t.transaction_date,
+                            subject=t.subject,
+                            amount=t.amount,
+                            balance_as_reported=t.balance_as_reported,
+                            interest_rate_as_reported=t.interest_rate_as_reported,
+                        )
+                        for t in transactions
+                    ],
+                    related_party_transactions_total=total,
+                ),
+                provenance=[source],
+                warnings=_form_warnings(form, len(transactions), total) + staleness(source.retrieved_at),
+                as_of=form.reference_date,
                 trace_id=trace["trace_id"],
             )
 
@@ -307,6 +428,57 @@ def _restatement(latest: Statement, original: Statement | None) -> list[ToolWarn
         return []
     message = f"{len(changed)} accounts were changed by later filings. Use view='as_reported' for the original values."
     return [ToolWarning(code="restated", message=message)]
+
+
+def _ownership_tree(rows: list[Shareholder]) -> list[ShareholderData]:
+    """Nest each shareholder under the one it owns part of. Labels ("Outros", "Ações Tesouraria") holding
+    nothing are left out: CVM repeats them, empty, under every owner."""
+    children: dict[str | None, list[Shareholder]] = {}
+    for row in rows:
+        children.setdefault(row.parent_id, []).append(row)
+
+    def build(parent_id: str | None, seen: frozenset[str]) -> list[ShareholderData]:
+        nodes = []
+        for row in children.get(parent_id, []):
+            if row.shareholder_id in seen:  # a malformed form could loop
+                continue
+            owners = build(row.shareholder_id, seen | {row.shareholder_id}) if row.shareholder_id else []
+            empty = row.common_shares == row.preferred_shares == row.total_shares == 0 and row.total_pct == 0
+            if row.person_type is None and row.individuals_aggregated is None and empty and not owners:
+                continue
+            nodes.append(
+                ShareholderData(
+                    name=row.name,
+                    person_type=PERSON_TYPES.get(row.person_type),
+                    common_pct=row.common_pct,
+                    preferred_pct=row.preferred_pct,
+                    total_pct=row.total_pct,
+                    common_shares=row.common_shares,
+                    preferred_shares=row.preferred_shares,
+                    total_shares=row.total_shares,
+                    is_controller=row.is_controller,
+                    in_shareholder_agreement=row.in_shareholder_agreement,
+                    individuals_aggregated=row.individuals_aggregated,
+                    owners=owners,
+                )
+            )
+        return nodes
+
+    return build(None, frozenset())
+
+
+def _form_warnings(form: cvm.ReferenceForm, shown: int, total: int) -> list[ToolWarning]:
+    warnings = []
+    if form.newest_version > form.version:
+        message = (
+            f"CVM's index lists version {form.newest_version} of this form, but its data files still hold version "
+            f"{form.version}, which is what is shown."
+        )
+        warnings.append(ToolWarning(code="partial_data", message=message))
+    if shown < total:
+        message = f"Showing the {shown} biggest of {total} related-party transactions. Raise max_transactions."
+        warnings.append(ToolWarning(code="truncated", message=message))
+    return warnings
 
 
 def _file_sources(connection: duckdb.DuckDBPyConnection, files: list[tuple[str, int | None]]) -> list[SourceRef]:

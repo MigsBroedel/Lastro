@@ -11,9 +11,9 @@ from typing import Literal
 import httpx2
 
 BASE_URL = "https://dados.cvm.gov.br/dados/CIA_ABERTA"
-FIRST_YEARS: dict["Dataset", int] = {"DFP": 2010, "ITR": 2011, "FCA": 2010, "IPE": 2010}
+FIRST_YEARS: dict["Dataset", int] = {"DFP": 2010, "ITR": 2011, "FCA": 2010, "IPE": 2010, "FRE": 2010}
 
-Dataset = Literal["DFP", "ITR", "FCA", "IPE", "CAD"]
+Dataset = Literal["DFP", "ITR", "FCA", "IPE", "FRE", "CAD"]
 logger = logging.getLogger(__name__)
 
 

@@ -108,6 +108,10 @@ on every ingestion and replaces the old one only when complete, so `source_snaps
 Ticker links need no validity dates: from 2018 (first year with tickers) to 2026, no ticker ever pointed
 to two companies.
 
+Reference form (FRE): `reference_form` holds every version CVM's index lists; the `fre_*` tables hold the
+details, which CVM's yearly files carry only for each company's latest version (`has_details` marks it).
+The columns read, and why the others are not: `docs/sources.md`.
+
 ### 3.4 BCB cache (live source, D2)
 
 ```sql
@@ -203,6 +207,14 @@ The code is the contract: `src/lastro/mcp_server/company_tools.py`.
 | `search_companies` | Also does what `resolve_company` was planned for; every tool accepts any identifier |
 | `list_filings` | Latest version of each filing, with first and last submission dates |
 | `get_financial_statement` | Takes exact dates instead of `fiscal_year` + `period`, so comparisons always use the same period |
+| `list_disclosures` | IPE index, latest version of each document; links, not text |
+| `get_company_profile` | Reference form (FRE): capital, ownership tree, auditors, pay per body, related parties |
+
+`get_company_profile` uses the most recently delivered form of the year asked (or of any year). Pay for the
+fiscal year that contains the form's reference date is the year's budget (Resolução CVM 80, Anexo C, item 8.2:
+"prevista para o exercício social corrente") and is marked `forecast`; the delivery date cannot be used, because
+many forms are resubmitted after that year has ended. Checked on the 2010, 2016, 2022 and 2025 files: no form
+has more than one such year.
 
 Statements with a period are calculated from whole filed periods. Detail accounts that a company renames
 between filings are left out of calculated periods; standard totals are kept.

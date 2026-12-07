@@ -136,3 +136,87 @@ class ComparisonData(BaseModel):
     period_start: dt.date
     period_end: dt.date
     companies: list[CompanyIndicators]
+
+
+class ReferenceFormData(BaseModel):
+    reference_date: dt.date
+    version: int
+    received_at: dt.date
+    url: str  # the form at CVM
+
+
+class CapitalData(BaseModel):
+    type: str  # as CVM names it: Capital Integralizado, Subscrito, Emitido, Autorizado
+    approved_at: dt.date | None
+    amount: JsonDecimal | None  # BRL
+    common_shares: int | None
+    preferred_shares: int | None
+    total_shares: int | None
+
+
+class ShareholderData(BaseModel):
+    name: str | None  # None: individuals CVM does not require to be named, summed into one row
+    person_type: Literal["individual", "entity"] | None  # None: a label such as "Outros" or "Ações Tesouraria"
+    common_pct: JsonDecimal  # percent (0 to 100) of the shares of the company or owner above
+    preferred_pct: JsonDecimal
+    total_pct: JsonDecimal
+    common_shares: int
+    preferred_shares: int
+    total_shares: int
+    is_controller: bool | None  # None: not stated in the form
+    in_shareholder_agreement: bool | None
+    individuals_aggregated: int | None  # how many individuals this row sums
+    owners: list["ShareholderData"]  # who owns this shareholder, down to the individuals who control it
+
+
+class AuditorData(BaseModel):
+    name: str
+    cnpj: str | None
+    cvm_code: str | None
+    hired_at: dt.date | None
+    ended_at: dt.date | None
+    services: str | None
+    fees_as_reported: str | None  # free text from the form
+
+
+class RemunerationData(BaseModel):
+    period_start: dt.date
+    period_end: dt.date
+    status: Literal["actual", "forecast"]  # forecast: the current year's budget when the form was filed
+    body: str | None
+    members: JsonDecimal  # yearly average
+    paid_members: JsonDecimal | None  # None: not stated (older forms)
+    salary: JsonDecimal
+    benefits: JsonDecimal
+    committees: JsonDecimal
+    other_fixed: JsonDecimal
+    bonus: JsonDecimal
+    profit_sharing: JsonDecimal
+    meetings: JsonDecimal
+    commissions: JsonDecimal
+    other_variable: JsonDecimal
+    post_employment: JsonDecimal
+    termination: JsonDecimal
+    share_based: JsonDecimal
+    total: JsonDecimal  # BRL, as filed
+
+
+class RelatedPartyData(BaseModel):
+    counterparty: str
+    transaction_date: dt.date | None
+    subject: str | None
+    amount: JsonDecimal | None  # BRL
+    balance_as_reported: str | None  # free text from the form
+    interest_rate_as_reported: str | None
+
+
+class CompanyProfile(BaseModel):
+    company_id: str
+    company: str
+    form: ReferenceFormData
+    capital: list[CapitalData]
+    shareholders: list[ShareholderData]
+    auditors: list[AuditorData]
+    remuneration: list[RemunerationData]
+    related_party_transactions: list[RelatedPartyData]  # biggest first
+    related_party_transactions_total: int
