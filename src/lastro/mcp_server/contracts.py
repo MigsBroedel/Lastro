@@ -43,12 +43,21 @@ class MacroObservation(BaseModel):
     value: JsonDecimal
 
 
+class PeriodObservation(BaseModel):
+    period: str = Field(description="The year (2024) or month (2024-03)")
+    value: JsonDecimal = Field(description="The last value published in the period, or the mean of its values")
+    observed_on: dt.date | None = Field(default=None, description="Day of the value, when it is the last one")
+    points: int = Field(description="Published values in the period, within the dates asked for")
+    partial: bool = Field(description="True if the dates asked for, or today, cut the period short")
+
+
 class MacroSeriesData(BaseModel):
     series: str
     name: str
     unit: str
-    frequency: str
-    observations: list[MacroObservation]
+    frequency: str = Field(description="How often BCB publishes the series")
+    observations: list[MacroObservation] | None = Field(default=None, description="Values as published")
+    periods: list[PeriodObservation] | None = Field(default=None, description="One value per period, with group_by")
 
 
 class CompanyData(BaseModel):

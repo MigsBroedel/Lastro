@@ -121,3 +121,49 @@ def test_each_call_is_logged_with_its_trace_id(caplog: pytest.LogCaptureFixture)
     [record] = [json.loads(r.message) for r in caplog.records if r.name == "lastro.tools"]
     assert result.structured_content and record["trace_id"] == result.structured_content["trace_id"]
     assert record["values"] == 12
+
+
+def daily(values: dict[str, str]) -> bytes:
+    """A BCB response with these values, keyed by ISO date."""
+    rows = [{"data": date.fromisoformat(day).strftime("%d/%m/%Y"), "valor": value} for day, value in values.items()]
+    return json.dumps(rows).encode()
+
+
+DOLLAR = daily({"2023-12-28": "4.8607", "2023-12-29": "4.8413", "2024-06-03": "5.2", "2024-12-31": "6.1923"})
+
+
+def test_grouping_by_year_keeps_the_last_value_and_its_day() -> None:
+    arguments = {"series": "usd_brl", "start": "2023-12-01", "end": "2024-12-31", "group_by": "year"}
+    content = call(arguments, body=DOLLAR)[0].structured_content
+    assert content and content["data"]["observations"] is None
+    assert content["data"]["periods"] == [
+        {"period": "2023", "value": 4.8413, "observed_on": "2023-12-29", "points": 2, "partial": True},
+        {"period": "2024", "value": 6.1923, "observed_on": "2024-12-31", "points": 2, "partial": False},
+    ]
+
+
+def test_grouping_can_average_the_period() -> None:
+    arguments = {
+        "series": "usd_brl",
+        "start": "2024-01-01",
+        "end": "2024-12-31",
+        "group_by": "year",
+        "aggregate": "mean",
+    }
+    body = daily({"2024-06-03": "5.2", "2024-12-31": "6.1923"})
+    [period] = (call(arguments, body=body)[0].structured_content or {})["data"]["periods"]
+    assert (period["value"], period["observed_on"], period["points"]) == (5.6962, None, 2)
+
+
+def test_grouped_periods_are_truncated_like_values() -> None:
+    arguments = {"series": "usd_brl", "start": "2023-01-01", "end": "2024-12-31", "group_by": "year", "max_points": 1}
+    content = call(arguments, body=DOLLAR)[0].structured_content
+    assert content and [p["period"] for p in content["data"]["periods"]] == ["2024"]
+    assert content["warnings"][0]["message"].startswith("Showing the latest 1 of 2 periods")
+
+
+@pytest.mark.parametrize(("series", "hint"), [("ipca_monthly", "ipca_12_months"), ("selic_daily", "selic_target")])
+def test_rates_per_day_or_month_are_never_grouped(series: str, hint: str) -> None:
+    result, requests = call({"series": series, "start": "2020-01-01", "group_by": "year"})
+    assert result.is_error and hint in text(result)
+    assert requests == []

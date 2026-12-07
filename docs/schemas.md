@@ -198,6 +198,13 @@ class MacroSeriesData(BaseModel):
 Returns `ToolResponse[MacroSeriesData]`. If more than `max_points` observations exist, returns the
 most recent ones plus a `TRUNCATED` warning (see S6).
 
+**Grouping (2026-12-07, phase 6).** `group_by` (`month` | `year`) with `aggregate` (`last` | `mean`) returns
+`periods` instead of `observations`: one value per period with `observed_on` (for `last`), `points` and
+`partial`. Added because the baseline eval (`docs/evals/2026-12-07-macro-impact-baseline.md`) needed 5 to 6
+calls per series, and selic_target over 6 years was 78k characters; grouped by year it is 1.3k. Rates per day
+or per month cannot be grouped (neither the mean nor the last value of a flow describes a longer period); the
+error names the series that does. The grouping is a pure function, `lastro.domain.macro.group_values`.
+
 ### 4.2 Phase 2 — companies and statements (implemented)
 
 The code is the contract: `src/lastro/mcp_server/company_tools.py`.
