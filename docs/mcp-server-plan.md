@@ -330,7 +330,7 @@ Dependency direction: `mcp_server → domain → storage/connectors`. Never the 
 | **1 — Walking skeleton** ✅ | stdio MCP server, logging, provenance envelope, **one tool: `get_macro_series`** (BCB) | Smallest live API → learn MCP end-to-end without ingestion complexity |
 | **2 — CVM core** ✅ | Ingestion of cadastro + DFP/ITR into DuckDB; `search_companies`, `resolve_company`, `list_filings`, `get_financial_statements` | Core value of the product |
 | **3 — Analytics** ✅ | `compare_companies`, `adjust_for_inflation`; methodology resource | Deterministic logic, heavy unit tests |
-| **4 — B3** | COTAHIST ingestion, `get_price_history`, ticker bridge, multiples | Depends on identity from Phase 2 |
+| **4 — B3** ❌ dropped (2026-12-07) | Lastro will be hosted, and serving B3 quotes to others needs B3's written consent (see `docs/sources.md`). Yahoo Finance and brapi.dev restrict redistribution too. No price data for now | — |
 | **5 — Receita + SQL** | CNPJ registry (subset strategy TBD), `get_cnpj_registry`, `query_sql` | Largest dataset, LGPD policy needed |
 | **6 — Resources & prompts** | Full resource catalog and prompts | Needs tools to exist first |
 | **7 — RAG** | Disclosure ingestion, embeddings, `search_disclosures` | Separate design doc |
