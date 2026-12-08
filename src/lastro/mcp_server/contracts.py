@@ -25,7 +25,7 @@ class SourceRef(BaseModel):
     filing_version: int | None = None
 
 
-WarningCode = Literal["truncated", "partial_data", "derived_value", "restated", "stale_data"]
+WarningCode = Literal["truncated", "partial_data", "derived_value", "restated", "stale_data", "nominal_values"]
 
 
 class ToolWarning(BaseModel):
@@ -249,3 +249,37 @@ class CompanyProfile(BaseModel):
     remuneration: list[RemunerationData] | None
     related_party_transactions: list[RelatedPartyData] | None  # biggest first
     related_party_transactions_total: int | None
+
+
+class ChartSeries(BaseModel):
+    label: str = Field(min_length=1, description="What the line or bars show: 'Despesas financeiras (3.06.02)'")
+    values: list[float | None] = Field(description="One per entry of the chart's `periods`. null: no value")
+    real_terms: bool = Field(description="True if adjusted for inflation with adjust_for_inflation")
+    source: str = Field(min_length=1, description="The `dataset` in provenance it came from: 'DFP 2024-12-31'")
+
+
+class Chart(BaseModel):
+    title: str = Field(min_length=1)
+    kind: Literal["line", "bar"] = Field(description="line: a path over time. bar: amounts side by side")
+    unit: str = Field(min_length=1, description="Of every series: 'R$ bilhões', '% ao ano', 'R$ por US$'")
+    periods: list[str] = Field(min_length=1, max_length=30, description="Labels of the x axis: '2021', '2026-09'")
+    series: list[ChartSeries] = Field(min_length=1, max_length=6)
+
+
+UnknownReason = Literal["not_in_lastro", "not_fetched", "evidence_conflicts"]
+
+
+class Unknown(BaseModel):
+    what: str = Field(min_length=1, description="What the answer cannot tell")
+    reason: UnknownReason = Field(
+        description="not_in_lastro: no Lastro tool has it (notes to the statements, prices). not_fetched: a tool "
+        "has it but it was not asked for. evidence_conflicts: the data points both ways"
+    )
+    would_settle_it: str = Field(min_length=1, description="The data or document that would answer it")
+
+
+class PresentedAnalysis(BaseModel):
+    question: str
+    conclusion: str
+    charts: list[Chart]
+    unknowns: list[Unknown]

@@ -230,6 +230,17 @@ has more than one such year.
 Statements with a period are calculated from whole filed periods. Detail accounts that a company renames
 between filings are left out of calculated periods; standard totals are kept.
 
+### 4.2.1 Phase 6 — presenting an answer (implemented 2026-12-08)
+
+`present_analysis` (`src/lastro/mcp_server/answer_tools.py`) is a structured-output tool: the model ends an analysis
+by sending `charts` (series by period, each naming its `source` dataset and whether it is in `real_terms`), a
+`conclusion` of at most two paragraphs and `unknowns`, each with a `reason`: `not_in_lastro`, `not_fetched` or
+`evidence_conflicts`. The reason is the point: "not fetched" can no longer hide behind "missing". It fetches
+nothing and is stateless, so it cannot prove that a number came from Lastro; it checks the shape (one value per
+period, a source per series, two paragraphs), refuses with what to fix, and warns (`nominal_values`, `partial_data`)
+about reais compared across years in nominal terms and about unknowns a tool could answer. A hosted front end can
+draw the charts from the call itself.
+
 ### 4.3 Phase 3 — indicators (implemented)
 
 `compare_companies`: `src/lastro/mcp_server/indicator_tools.py`. Formulas and their reasons:

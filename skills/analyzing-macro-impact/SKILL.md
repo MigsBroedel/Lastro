@@ -27,7 +27,7 @@ Copy this checklist and tick it as you go:
 - [ ] 5. Drill into each channel's accounts
 - [ ] 6. Adjust for inflation
 - [ ] 7. Run the sufficiency check (loop back if it fails)
-- [ ] 8. Write the answer
+- [ ] 8. Present the answer with present_analysis (loop back on its warnings)
 ```
 
 **1. Read the methodology.** Read the MCP resource `lastro://methodology/macro-transmission` from the `lastro`
@@ -49,7 +49,9 @@ years. Never use 2020 alone as the base.
   the years that matter: it takes one period per call.
 
 **5. Drill into the channels.** For every channel you will mention, find the account that carries it. If the account
-is not visible, call again with `max_depth` 4 or 5 before saying the data is missing. Examples: a bank's credit loss
+is not visible, call again with `codes` (the branch, such as `3.06.02`) or `names` (such as `perda esperada`),
+which return only those accounts at full depth, before saying the data is missing. Search by name when the account
+may have moved between layouts. Examples: a bank's credit loss
 provision under `3.02`; interest against FX variation under `3.06.02`.
 
 **6. Adjust for inflation.** Whenever you compare money in reais across years, run `lastro:adjust_for_inflation` on
@@ -68,14 +70,18 @@ inflation is a fall in real terms, and the answer must say so. Ratios and margin
 If any answer is no, fetch what is missing and run the check again. Stop when all are yes, or when the only gaps
 left are data Lastro does not have (notes to the statements, debt by currency, commodity prices, share prices).
 
-**8. Write the answer**, in this order:
+**8. Present the answer** with `lastro:present_analysis`:
 
-1. **Resumo**: the effect in two or three sentences, with its size.
-2. **Contexto macro**: a table of the series by year.
-3. **Números da empresa**: a table of the accounts by year, nominal and real where relevant.
-4. **O que os números mostram**: each channel with its numbers and the calculation shown.
-5. **Interpretação**: the mechanism, labelled as general knowledge where it is.
-6. **Ressalvas**: always say that moving together over a few years does not prove cause, and name the other forces
-   acting in the same years. Add every trap found in step 7.
-7. **O que faltou**: data that would settle the open points and that Lastro does not have.
-8. **Fontes**: the datasets and filings from `provenance`.
+- `charts`: one to four charts with the numbers that carry the answer, usually the macro series and the accounts of
+  each channel, by year. Mark `real_terms` on series adjusted for inflation; `source` is the `dataset` in
+  `provenance`.
+- `conclusion`: one or two paragraphs. Say the effect and its size, the channel, the interpretation (labelled as
+  general knowledge where it is), and that moving together over a few years does not prove cause, naming the other
+  forces acting in the same years and the traps found in step 7.
+- `unknowns`: what the answer cannot tell. Use `not_fetched` honestly: it means a Lastro tool has the data.
+
+An error says what to fix: fix it and call again. A `nominal_values` warning or an unknown marked `not_fetched`
+sends you back to step 4 or 6; present again after fetching, or say in the conclusion why it is not needed.
+
+Then give the user, in this order: the conclusion, each chart as a table, the unknowns with what would settle them,
+and the sources.
