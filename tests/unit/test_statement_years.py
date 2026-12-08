@@ -5,6 +5,7 @@ from pathlib import Path
 
 from test_company_tools import answer, call, error
 
+from lastro.domain.accounts import Selection
 from lastro.domain.statements import Account, Statement
 from lastro.mcp_server.company_tools import _account_rows
 
@@ -75,5 +76,5 @@ def test_a_reused_code_never_shares_a_row() -> None:
     def statement(name: str) -> Statement:
         return Statement(accounts=[Account("3.04.09", name, Decimal(1), "BRL")], parts=[], omitted=0)
 
-    rows = _account_rows([statement("Outras despesas"), statement("Impairment")], max_depth=6)
+    rows, _ = _account_rows([statement("Outras despesas"), statement("Impairment")], Selection(), 6, True)
     assert [(r.name, r.values) for r in rows] == [("Impairment", [None, 1]), ("Outras despesas", [1, None])]

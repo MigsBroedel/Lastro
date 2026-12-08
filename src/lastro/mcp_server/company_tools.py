@@ -9,6 +9,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import Field
 
+from lastro.domain.accounts import Selection, breakdown_issues
 from lastro.domain.statements import Statement, as_reported, statement_at, statement_for_period
 from lastro.mcp_server.company_access import (
     READ_ONLY,
@@ -305,7 +306,34 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
             Literal["latest", "as_reported"],
             Field(description="latest: includes later corrections. as_reported: from the period's own filing"),
         ] = "latest",
-        max_depth: Annotated[int, Field(ge=1, le=6, description="Account detail: 3.01 is 2, 3.01.01 is 3")] = 3,
+        codes: Annotated[
+            list[str] | None,
+            Field(max_length=20, description="Only these accounts and everything below them: ['3.06', '2.01.04']"),
+        ] = None,
+        names: Annotated[
+            list[str] | None,
+            Field(
+                max_length=20,
+                description="Only accounts whose name has all these words, in any order, ignoring accents and case: "
+                "['perda esperada'] finds '(Perda) de Crédito Esperada'. Combined with codes, an account matching "
+                "either is kept",
+            ),
+        ] = None,
+        max_depth: Annotated[
+            int | None,
+            Field(
+                ge=1,
+                le=6,
+                description="Account detail: 3.01 is 2, 3.01.01 is 3. Default 3, or no limit with codes or names",
+            ),
+        ] = None,
+        omit_zero_rows: Annotated[
+            bool,
+            Field(
+                description="Leave out accounts that are 0 or null in every period, except those named in codes "
+                "or names. Warnings still report breakdowns the company left blank"
+            ),
+        ] = True,
     ) -> ToolResponse[FinancialStatementData]:
         """Get a company's financial statement as filed with CVM, in BRL, over exact dates.
 
@@ -322,7 +350,8 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
         two rows with the same code, each with nulls in the other's years.
 
         Account codes mean different things per sector (banks, insurers and other companies use different
-        layouts): go by the account name, and raise max_depth for more detail. With view="latest" a value may come
+        layouts), and an account can move to another code between years: go by the account name. To get a few
+        accounts at full detail without the rest, pass codes or names; otherwise raise max_depth for more detail. With view="latest" a value may come
         from a later filing that restated it, and a year-end balance sheet may come from the next quarterly filing,
         which repeats it as its comparative column. `provenance` names the filing behind each period.
 
@@ -335,6 +364,9 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
             "end": end,
             "basis": basis,
             "split_by": split_by,
+            "codes": codes,
+            "names": names,
+            "max_depth": max_depth,
         }
         with trace_tool_call("get_financial_statement", **arguments) as trace, open_database(database) as connection:
             point_in_time = statement == "balance_sheet"
@@ -361,7 +393,12 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
                 s, e = periods[0]
                 raise ToolError(_explain_missing(found, basis, used, lines, s, e) + scale_note(connection, found))
 
-            warnings: list[ToolWarning] = []
+            selection = Selection.of(codes, names)
+            depth = max_depth or (99 if selection else 3)
+            accounts, omitted_zero = _account_rows(results, selection, depth, omit_zero_rows)
+            shown = {(a.code, a.name) for a in accounts}
+
+            warnings: list[ToolWarning] = _unmatched(codes, names, accounts)
             missing = [label for label, r in zip(labels, results, strict=True) if r is None]
             if missing:
                 message = f"Not filed for {', '.join(missing)}: those values are null. Ask for one year to see why"
@@ -374,7 +411,7 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
                 ]
                 found_warnings = _statement_warnings(result, conflicts) + vintage_warnings(found, result.vintage)
                 if view == "latest":
-                    found_warnings += _restatement(result, _calculate(own_period, s, e))
+                    found_warnings += _restatement(result, _calculate(own_period, s, e), shown)
                 if not provenance:
                     warnings += staleness(sources[0].ingested_at) + scale_warnings(connection, found, s or e)
                 warnings += [
@@ -397,7 +434,7 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
                     for number, (part, source) in enumerate(zip(result.parts, sources, strict=True), start=1)
                 ]
 
-            accounts = _account_rows(results, max_depth)
+            warnings += _breakdown_warnings(labels, results, {code for code, _ in shown})
             trace["accounts"] = len(accounts)
             trace["periods"] = len(periods)
             return ToolResponse(
@@ -408,6 +445,7 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
                     basis=basis,
                     periods=[StatementPeriod(start=s, end=e) for s, e in periods],
                     accounts=accounts,
+                    zero_rows_omitted=omitted_zero,
                 ),
                 provenance=provenance,
                 warnings=warnings,
@@ -417,6 +455,7 @@ def register_company_tools(server: MCPServer, database: Path) -> None:
 
 
 MAX_YEARS = 15
+RESTATED_LISTED = 10
 
 
 def _periods(
@@ -429,8 +468,10 @@ def _periods(
     return [(None if point_in_time else s, e) for s, e in years]
 
 
-def _account_rows(results: list[Statement | None], max_depth: int) -> list[AccountData]:
-    """One row per account, with a value per period.
+def _account_rows(
+    results: list[Statement | None], selection: Selection, max_depth: int, omit_zero_rows: bool
+) -> tuple[list[AccountData], int]:
+    """One row per account, with a value per period, and how many all-zero rows were left out.
 
     Rows are keyed by code and name together. Below the standard levels, a company may reuse a code for a different
     account from one year to the next, so a code alone could put two accounts on one row.
@@ -440,12 +481,62 @@ def _account_rows(results: list[Statement | None], max_depth: int) -> list[Accou
         for account in result.accounts if result else []:
             if account.code.count(".") >= max_depth:
                 continue
+            if selection and not (selection.code_matches(account.code) or selection.name_matches(account.name)):
+                continue
             row = rows.setdefault(
                 (account.code, account.name),
                 AccountData(code=account.code, name=account.name, unit=account.unit, values=[None] * len(results)),
             )
             row.values[index] = account.value
-    return sorted(rows.values(), key=lambda row: ([int(part) for part in row.code.split(".")], row.name))
+    kept = [
+        row for row in rows.values() if not omit_zero_rows or any(row.values) or selection.asked_for(row.code, row.name)
+    ]
+    kept.sort(key=lambda row: ([int(part) for part in row.code.split(".")], row.name))
+    return kept, len(rows) - len(kept)
+
+
+def _unmatched(codes: list[str] | None, names: list[str] | None, accounts: list[AccountData]) -> list[ToolWarning]:
+    """A selector that found nothing must say so: an empty list would read as "the company has none"."""
+    missed = [c for c in codes or [] if not any(Selection.of([c], None).code_matches(a.code) for a in accounts)]
+    missed += [n for n in names or [] if not any(Selection.of(None, [n]).name_matches(a.name) for a in accounts)]
+    if not missed:
+        return []
+    message = f"Nothing matched {', '.join(missed)}. Look the account up by name without codes, or with fewer words"
+    return [ToolWarning(code="partial_data", message=message)]
+
+
+def _breakdown_warnings(labels: list[str], results: list[Statement | None], shown: set[str]) -> list[ToolWarning]:
+    """Breakdowns of the accounts shown that do not add up to them, with the years where that happens."""
+    blank: dict[str, list[str]] = {}
+    inconsistent: dict[str, list[str]] = {}
+    for label, result in zip(labels, results, strict=True):
+        if result is None:
+            continue
+        issues = breakdown_issues(result.accounts)
+        for code in issues.blank:
+            if code in shown:
+                blank.setdefault(code, []).append(label)
+        for code in issues.inconsistent:
+            if code in shown:
+                inconsistent.setdefault(code, []).append(label)
+
+    def listed(found: dict[str, list[str]]) -> str:
+        return ", ".join(f"{code} ({', '.join(years)})" if any(years) else code for code, years in found.items())
+
+    warnings = []
+    if inconsistent:
+        message = (
+            f"The accounts below {listed(inconsistent)} do not add up to it in the company's filing. "
+            "Use the account itself and say the filing is inconsistent"
+        )
+        warnings.append(ToolWarning(code="partial_data", message=message))
+    if blank:
+        message = (
+            f"The breakdown of {listed(blank)} is all 0 while the account is not: the company did not fill it in. "
+            "Use the account itself; its parts are unknown, not zero"
+        )
+        warnings.append(ToolWarning(code="partial_data", message=message))
+    return warnings
 
 
 def _calculate(lines: list[StatementLine], start: date | None, end: date) -> Statement | None:
@@ -492,14 +583,22 @@ def _statement_warnings(result: Statement, conflicts: list[str]) -> list[ToolWar
     return warnings
 
 
-def _restatement(latest: Statement, original: Statement | None) -> list[ToolWarning]:
+def _restatement(latest: Statement, original: Statement | None, shown: set[tuple[str, str]]) -> list[ToolWarning]:
+    """Restated accounts among those shown, named, so the model knows whether the ones it uses changed."""
     if original is None:
         return []
     before = {(a.code, a.name): a.value for a in original.accounts}
-    changed = [a.code for a in latest.accounts if before.get((a.code, a.name), a.value) != a.value]
+    changed = [
+        a.code
+        for a in latest.accounts
+        if (a.code, a.name) in shown and before.get((a.code, a.name), a.value) != a.value
+    ]
     if not changed:
         return []
-    message = f"{len(changed)} accounts were changed by later filings. Use view='as_reported' for the original values."
+    listed = ", ".join(changed[:RESTATED_LISTED]) + (
+        f" and {len(changed) - RESTATED_LISTED} more" if len(changed) > RESTATED_LISTED else ""
+    )
+    message = f"Changed by later filings: {listed}. Use view='as_reported' for the original values."
     return [ToolWarning(code="restated", message=message)]
 
 

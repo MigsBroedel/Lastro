@@ -25,8 +25,11 @@ class SourceRef(BaseModel):
     filing_version: int | None = None
 
 
+WarningCode = Literal["truncated", "partial_data", "derived_value", "restated", "stale_data"]
+
+
 class ToolWarning(BaseModel):
-    code: Literal["truncated", "partial_data", "derived_value", "restated", "stale_data"]
+    code: WarningCode
     message: str
 
 
@@ -122,6 +125,7 @@ class FinancialStatementData(BaseModel):
     basis: str
     periods: list[StatementPeriod]
     accounts: list[AccountData]
+    zero_rows_omitted: int = Field(default=0, description="Accounts left out because they are 0 in every period")
 
 
 class AdjustedValue(BaseModel):

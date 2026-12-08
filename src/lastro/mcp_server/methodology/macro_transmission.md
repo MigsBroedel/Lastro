@@ -39,7 +39,8 @@ Banks, income statement:
 - `compare_companies` gives banks only ROE and earnings growth
 
 Codes below the standard levels are chosen by each company. Find accounts by name, not by code, and check the name in
-every year.
+every year. `get_financial_statement` takes `codes` (a branch at full depth, such as `3.06`) and `names` (words in
+any order, such as `perda esperada`) to return only those accounts.
 
 ## Channels by sector
 
@@ -92,8 +93,8 @@ or three observations of a pattern are an anecdote: widen the window before clai
 - **2020** was a pandemic year for every company: do not use it alone as a base.
 - **`restated` warnings:** the values are the latest view. Say so; use `view="as_reported"` if the change matters.
 - **Renamed accounts** show as two rows with the same code. Join them by hand and say you did.
-- **Child accounts that do not add up to their parent** are errors in the company's filing at CVM. Use the parent
-  and mention the gap.
+- **Breakdowns that do not add up**: a `partial_data` warning names accounts whose breakdown the company left
+  blank (its parts are unknown, not zero) or filed inconsistently. Use the parent and mention it.
 - **Income tax credits** (a positive `3.08`) can turn a pre-tax loss into a profit. Say so before reading net income.
 - **The latest balance sheet** may come from a later quarterly filing (ITR); `provenance` says which.
 - **Notes to the financial statements** (debt by currency, hedges, segment data) are not in Lastro. Name what they
