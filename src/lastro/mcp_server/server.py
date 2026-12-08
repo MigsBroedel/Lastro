@@ -12,7 +12,9 @@ from lastro.storage.paths import database_path
 
 INSTRUCTIONS = """Official Brazilian financial data.
 Only state numbers that came from a tool result, and cite the source in `provenance`.
-To compare companies, use exactly the same dates for all of them."""
+To compare companies, use exactly the same dates for all of them.
+Before explaining how interest rates, inflation or the dollar affected a company, read the resource
+lastro://methodology/macro-transmission."""
 
 
 def create_server(http: httpx2.Client, database: Path) -> MCPServer:

@@ -2,6 +2,7 @@
 
 from datetime import date
 from decimal import Decimal
+from importlib.resources import files
 from typing import Annotated, Literal
 
 import httpx2
@@ -67,7 +68,15 @@ class NominalValue(BaseModel):
     value: Annotated[Decimal, Field(description="BRL, as filed")]
 
 
+MACRO_TRANSMISSION = "lastro://methodology/macro-transmission"
+
+
 def register_macro_tools(server: MCPServer, http: httpx2.Client) -> None:
+    @server.resource(MACRO_TRANSMISSION, mime_type="text/markdown")
+    def macro_transmission() -> str:
+        """How rates, inflation and the dollar reach each sector's statements: series and accounts to compare."""
+        return (files(__package__) / "methodology" / "macro_transmission.md").read_text(encoding="utf-8")
+
     @server.tool(
         description=MACRO_SERIES_DESCRIPTION,
         annotations=ToolAnnotations(read_only_hint=True),
