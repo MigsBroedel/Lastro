@@ -33,8 +33,9 @@ Non-financial companies, balance sheet:
 
 Banks, income statement:
 - `3.01` revenue from financial intermediation, `3.02` expenses of financial intermediation
-- The expected credit loss (provision for bad loans) sits under `3.02`, at `max_depth` 3. Its code and name vary by
-  bank and year (for example `(Perda) Esperada com Operações de Crédito`)
+- The expected credit loss (provision for bad loans) moves between layouts: Itaú Unibanco (ITUB4) files it under
+  `3.04.05` up to 2021 and under `3.02.02` from 2022. Find it by name (`Perda Esperada`, `Provisão para Créditos`)
+  at `max_depth` 3 in every year, and join the rows
 - `compare_companies` gives banks only ROE and earnings growth
 
 Codes below the standard levels are chosen by each company. Find accounts by name, not by code, and check the name in
