@@ -36,7 +36,7 @@ that it does not have to:
 ## Install
 
 You need [uv](https://docs.astral.sh/uv/) and git. The first load downloads about 750 MB from CVM, uses about
-1.7 GB of disk and 1.3 GB of RAM at peak, and took under 2 minutes on the author's machine. Only Linux has been
+1.7 GB of disk and 1.3 GB of RAM at peak, and took 2 to 3 minutes on the author's machine. Only Linux has been
 tested.
 
 **1. Build the local database**
