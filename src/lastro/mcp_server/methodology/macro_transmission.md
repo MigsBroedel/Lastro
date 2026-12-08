@@ -83,6 +83,9 @@ Compare money across years in real terms whenever inflation in the window is mat
 about. Use `adjust_for_inflation` on the values you compare. A revenue that is "flat" in reais over years of 5%
 inflation is a fall in real terms. Margins and ratios need no adjustment.
 
+A total over a period (revenue, profit, costs, cash flow) and an amount at a date (debt, cash, equity) are adjusted
+differently: for the first kind only, give the period's first day as well as its last.
+
 ## Window
 
 Cover the years before the shock, the shock, and after it. A shock year compared only with itself shows nothing. Two

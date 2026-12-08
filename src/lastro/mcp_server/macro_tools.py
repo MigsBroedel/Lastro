@@ -1,5 +1,6 @@
 """Macroeconomic tools (Central Bank)."""
 
+import datetime as dt
 from datetime import date
 from decimal import Decimal
 from importlib.resources import files
@@ -12,7 +13,7 @@ from mcp_types import ToolAnnotations
 from pydantic import BaseModel, Field
 
 from lastro.connectors.bcb import SourceUnavailable, fetch_series
-from lastro.domain.inflation import MissingMonths, MonthlyRate, factor, month_of, next_month
+from lastro.domain.inflation import MissingMonths, MonthlyRate, factor, month_of, next_month, period_factor
 from lastro.domain.macro import CATALOG, NOT_AGGREGABLE, SeriesAlias, group_values
 from lastro.mcp_server.contracts import (
     AdjustedValue,
@@ -66,6 +67,13 @@ CENTS = Decimal("0.01")
 class NominalValue(BaseModel):
     date: date
     value: Annotated[Decimal, Field(description="BRL, as filed")]
+    period_start: Annotated[
+        dt.date | None,
+        Field(
+            description="Set it when the value is a total over a period (revenue, profit, costs, cash flow): the "
+            "period's first day, with `date` as its last. Leave it out for an amount at one date (debt, cash, equity)"
+        ),
+    ] = None
 
 
 MACRO_TRANSMISSION = "lastro://methodology/macro-transmission"
@@ -186,12 +194,16 @@ def register_macro_tools(server: MCPServer, http: httpx2.Client) -> None:
         inflation alone moves nominal values, so a revenue that stayed flat in nominal terms fell in real terms.
         It does not adjust percentages (margins, ROE, growth rates), which have no currency.
 
-        Each value is taken at the prices of the month of its date. For a period's total (a year's revenue), pass
-        the period's last day. Up to 100 values per call: pass every year of a history at once.
+        There are two kinds of value, and mixing them up changes the result by several points:
+        - A total over a period (a year's revenue or profit) was earned at the prices of every month in it. Pass
+          period_start and, as date, the period's last day: it is adjusted from the period's average price level.
+        - An amount at a date (debt, cash, equity at 31 December) is at that month's prices. Pass only the date.
+        So the real value of the latest year's total differs from its nominal value even with base_month at its end.
+        Up to 100 values per call: pass every year of a history at once.
         """
         with trace_tool_call("adjust_for_inflation", index=index, values=len(values), base_month=base_month) as trace:
             entry = CATALOG[PRICE_INDEXES[index]]
-            first = next_month(month_of(min(value.date for value in values)))
+            first = next_month(month_of(min(value.period_start or value.date for value in values)))
             today = date.today()
             last = min(base_month or today, today)
             try:
@@ -203,7 +215,12 @@ def register_macro_tools(server: MCPServer, http: httpx2.Client) -> None:
                 raise ToolError(f"BCB has published no {index.upper()} up to {last}")
             base = month_of(base_month) if base_month else max(rate.month for rate in rates)
             try:
-                factors = [factor(rates, month_of(value.date), base) for value in values]
+                factors = [
+                    period_factor(rates, month_of(value.period_start), month_of(value.date), base)
+                    if value.period_start
+                    else factor(rates, month_of(value.date), base)
+                    for value in values
+                ]
             except MissingMonths as error:
                 raise ToolError(f"{index.upper()} is not published yet for every month needed: {error}") from error
             except ValueError as error:
@@ -216,6 +233,7 @@ def register_macro_tools(server: MCPServer, http: httpx2.Client) -> None:
                     values=[
                         AdjustedValue(
                             date=value.date,
+                            period_start=value.period_start,
                             nominal=value.value,
                             real=(value.value * f).quantize(CENTS),
                             factor=round(f, 6),

@@ -44,3 +44,20 @@ def factor(rates: Iterable[MonthlyRate], month: date, base: date) -> Decimal:
     if missing:
         raise MissingMonths(f"no index for {', '.join(missing[:6])}")
     return result
+
+
+def period_factor(rates: Iterable[MonthlyRate], first: date, last: date, base: date) -> Decimal:
+    """The factor for a total earned from `first` to `last` (a year's revenue), not for an amount at one date.
+
+    Such a total was collected at the prices of every month in the period, so it is divided by their average price
+    level: base level / mean(level of each month). It assumes the total was spread evenly over the months.
+    """
+    if first > last:
+        raise ValueError(f"the period starts ({first:%Y-%m}) after it ends ({last:%Y-%m})")
+    rates = list(rates)
+    levels = []  # price level of each month, with the base month as 1
+    month = first
+    while month <= last:
+        levels.append(1 / factor(rates, month, base))
+        month = next_month(month)
+    return len(levels) / sum(levels, Decimal(0))

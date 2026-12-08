@@ -120,6 +120,10 @@ descontinuadas, bancos só com ROE e crescimento) estão em `METHODOLOGY`, que �
 **6.3 Inflação (`inflation.py`).** O fator de correção multiplica os meses **depois** do mês do valor até o mês
 base. Um valor de março está a preços de março, então a inflação de março não entra.
 
+Isso vale para um **saldo** numa data. Um **total** de um período (a receita de um ano) entrou aos preços de cada
+mês, então `period_factor` o divide pelo nível médio de preços do período. Na receita da Ambev (ABEV3) de 2021 a
+2025, usar o fator de dezembro dava +0,1% de crescimento real; pela média, dá -3,3%.
+
 ## 7. A camada MCP: o que é do framework e o que é nosso
 
 | Do framework (SDK `mcp`, Pydantic) | Nosso |

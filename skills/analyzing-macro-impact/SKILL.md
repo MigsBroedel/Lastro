@@ -56,7 +56,8 @@ provision under `3.02`; interest against FX variation under `3.06.02`.
 
 **6. Adjust for inflation.** Whenever you compare money in reais across years, run `lastro:adjust_for_inflation` on
 the values you compare, even when the question is about rates or the dollar. A flat nominal line over years of
-inflation is a fall in real terms, and the answer must say so. Ratios and margins need no adjustment.
+inflation is a fall in real terms, and the answer must say so. Ratios and margins need no adjustment. For totals over
+a period (revenue, profit, costs, cash flow) pass `period_start` too; for balances (debt, cash) pass only the date.
 
 **7. Sufficiency check.** Before writing, answer each question:
 

@@ -130,6 +130,7 @@ class FinancialStatementData(BaseModel):
 
 class AdjustedValue(BaseModel):
     date: dt.date
+    period_start: dt.date | None  # set: `nominal` is a total over the period, adjusted from its average prices
     nominal: JsonDecimal
     real: JsonDecimal  # in prices of the base month
     factor: JsonDecimal  # real = nominal * factor
