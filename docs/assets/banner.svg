@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Lastro: official Brazilian financial data for AI agents">
+  <rect width="1200" height="320" rx="20" fill="#0f1b2d"/>
+  <g stroke="#1d2e47" stroke-width="1">
+    <path d="M0 80H1200M0 160H1200M0 240H1200"/>
+  </g>
+  <g fill="#1f9d7a">
+    <rect x="860" y="200" width="44" height="60" rx="4" opacity="0.45"/>
+    <rect x="924" y="165" width="44" height="95" rx="4" opacity="0.6"/>
+    <rect x="988" y="130" width="44" height="130" rx="4" opacity="0.8"/>
+    <rect x="1052" y="80" width="44" height="180" rx="4"/>
+  </g>
+  <path d="M882 180L946 148L1010 108L1074 56" fill="none" stroke="#f2c14e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#f2c14e">
+    <circle cx="882" cy="180" r="7"/><circle cx="946" cy="148" r="7"/><circle cx="1010" cy="108" r="7"/><circle cx="1074" cy="56" r="7"/>
+  </g>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="80" y="150" font-size="92" font-weight="700" fill="#ffffff">Lastro</text>
+    <text x="84" y="204" font-size="30" fill="#c9d4e5">Official Brazilian financial data for AI agents</text>
+    <text x="84" y="250" font-size="22" fill="#7f93b2">MCP server · CVM filings · Central Bank series · every number with its source</text>
+  </g>
+</svg>

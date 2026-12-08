@@ -159,7 +159,7 @@ sessão: só afirmar números vindos de tools e comparar empresas nas mesmas dat
 
 ## 9. Testes
 
-- `uv run pytest`: 112 testes offline. `conftest.py` monta um banco pequeno **com o loader real**, a partir de
+- `uv run pytest`: os testes offline. `conftest.py` monta um banco pequeno **com o loader real**, a partir de
   linhas reais da CVM em `tests/fixtures/cvm/`. Assim, o teste exercita o SQL de verdade, não uma imitação.
 - `uv run pytest -m live`: chama o BCB de verdade (`tests/live/`).
 - As fixtures do FRE têm CPFs e nomes trocados por marcadores; dois testes provam que esses marcadores não chegam
