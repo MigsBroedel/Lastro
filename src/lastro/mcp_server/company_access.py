@@ -17,6 +17,9 @@ from lastro.storage import cvm
 from lastro.storage.cvm import Company
 
 STALE_AFTER = timedelta(days=14)  # CVM updates its files weekly
+INGEST_COMMAND = (
+    "`uvx --from git+https://github.com/MigsBroedel/Lastro lastro-ingest` (from a clone: `uv run lastro-ingest`)"
+)
 READ_ONLY = ToolAnnotations(read_only_hint=True, open_world_hint=False)
 CompanyArgument = Annotated[str, Field(description="Ticker, CNPJ, CVM code or name")]
 
@@ -26,7 +29,8 @@ def open_database(database: Path) -> Iterator[duckdb.DuckDBPyConnection]:
     try:
         connection = cvm.connect(database)
     except cvm.DatabaseMissing as error:
-        raise ToolError("No CVM data yet. Ask the user to run `uv run lastro-ingest` (about 1 minute).") from error
+        message = f"No CVM data yet. Ask the user to run {INGEST_COMMAND} (a few minutes the first time)."
+        raise ToolError(message) from error
     with connection:
         yield connection
 
@@ -47,7 +51,7 @@ def staleness(ingested_at: datetime) -> list[ToolWarning]:
     age = datetime.now(UTC) - ingested_at
     if age < STALE_AFTER:
         return []
-    message = f"Local CVM data is {age.days} days old. Newer filings may exist: run `uv run lastro-ingest`."
+    message = f"Local CVM data is {age.days} days old. Newer filings may exist: run {INGEST_COMMAND}."
     return [ToolWarning(code="stale_data", message=message)]
 
 
