@@ -21,6 +21,12 @@ Did Ambev's revenue really grow, or was it just inflation?
 Compare the margins and leverage of Ambev and Magazine Luiza in 2025.
 ```
 
+<p align="center">
+  <img src="docs/assets/demo.gif" alt="Replay of a real run: asked whether Ambev's revenue grew from 2021 to 2025 or it was only inflation, the agent reads the CVM statements, adjusts by IPCA and answers with a table, a caveat and sources" width="860">
+</p>
+
+<p align="center"><sub>A real Claude Code run, animated from its log (in Portuguese). It took 14 seconds.</sub></p>
+
 ## Why
 
 A language model asked about a company's results will happily produce plausible numbers. Lastro is built so
@@ -89,7 +95,7 @@ with `LASTRO_DATA_DIR` (set it for both commands).
 | `get_company_profile` | Share capital, ownership, auditors, management pay, related-party transactions |
 | `list_filings` / `list_disclosures` | What was filed, and links to material facts and notices |
 | `get_macro_series` | Selic, CDI, IPCA, IGP-M, dollar, activity, unemployment, public debt |
-| `adjust_for_inflation` | Nominal to real values with IPCA or IGP-M |
+| `adjust_for_inflation` | Nominal to real values with IPCA or IGP-M, treating balances and period totals differently |
 | `present_analysis` | The final answer in a fixed shape: charts, a short conclusion and what is still unknown |
 
 Two resources document the method: `lastro://methodology/indicators` (the exact formulas) and
@@ -107,26 +113,9 @@ A real result, from `compare_companies` for the 2025 fiscal year, consolidated:
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    client["MCP client<br/>(Claude Code, Claude Desktop)"]
-    subgraph lastro["Lastro, on your machine"]
-        server["mcp_server<br/>tools, resources, contracts"]
-        domain["domain<br/>periods, indicators, inflation"]
-        storage["storage<br/>read-only SQL"]
-        db[("DuckDB")]
-        connector["connectors<br/>BCB client"]
-        ingest["ingestion<br/>download, clean, load"]
-    end
-    cvm["CVM open data<br/>yearly ZIPs of CSVs"]
-    bcb["BCB SGS API"]
-
-    client <-- "JSON-RPC over stdio" --> server
-    server --> domain
-    server --> storage --> db
-    server --> connector --> bcb
-    cvm --> ingest --> db
-```
+<p align="center">
+  <img src="docs/assets/architecture.svg" alt="The MCP client talks to the Lastro server over stdio. The server reads DuckDB, which ingestion builds from CVM files, and calls the BCB API" width="860">
+</p>
 
 The model decides **what** to ask. Everything that has to be right (which filing, which period, which formula)
 is decided by code. The domain layer does no I/O and does not know MCP exists, so it is tested on its own.
@@ -141,13 +130,9 @@ is decided by code. The domain layer does no I/O and does not know MCP exists, s
 
 ### 1. Ingestion
 
-```mermaid
-flowchart LR
-    list["List files<br/>registry, DFP, ITR, FCA, IPE, FRE"] --> get{"Changed since<br/>last download?"}
-    get -- "no (HTTP 304)" --> build
-    get -- yes --> part["Download to .part,<br/>rename when complete"] --> build
-    build["Build a new database<br/>Latin-1 to UTF-8, clean in SQL"] --> swap["Replace the old database<br/>only if everything loaded"]
-```
+<p align="center">
+  <img src="docs/assets/ingestion.svg" alt="Ingestion in four steps: list files, download what changed, clean and load, then swap the database" width="860">
+</p>
 
 A load that fails never leaves a half-updated database, and a running server picks up the new one on its next
 call.
@@ -164,21 +149,9 @@ The raw files have traps. Some of the rules the loader applies:
 
 ### 2. One tool call
 
-```mermaid
-sequenceDiagram
-    participant M as Model
-    participant T as Tool
-    participant D as DuckDB
-    participant L as Domain
-
-    M->>T: compare_companies(ABEV3, MGLU3, 2025)
-    T->>T: validate arguments, open a trace
-    T->>D: resolve companies, read statement lines
-    D-->>T: rows with filing and version
-    T->>L: build the period, compute indicators
-    L-->>T: values and what could not be computed
-    T-->>M: data, provenance, warnings, trace_id
-```
+<p align="center">
+  <img src="docs/assets/tool-call.svg" alt="One tool call: validate, read DuckDB, compute in the domain layer, return data with provenance and warnings" width="860">
+</p>
 
 Errors are written for the model to act on: an ambiguous name returns the candidates, a missing database
 returns the command to run.
@@ -213,12 +186,9 @@ Each call also writes one JSON log line to stderr (stdout carries the protocol),
 Companies file cumulative periods, and the fourth quarter is never filed on its own. Lastro treats each filed
 period as a step between two dates and finds the shortest path to the one requested:
 
-```mermaid
-flowchart LR
-    a(("1 Jan")) -- "ITR: 9 months (subtract)" --- b(("30 Sep"))
-    a -- "DFP: full year (add)" --- c(("31 Dec"))
-    b -. "Q4 = year - 9 months" .-> c
-```
+<p align="center">
+  <img src="docs/assets/periods.svg" alt="The fourth quarter is the full year minus the first nine months" width="860">
+</p>
 
 Derived values are flagged. If a later filing restated only some of the pieces, Lastro does not mix restated and
 original numbers.
